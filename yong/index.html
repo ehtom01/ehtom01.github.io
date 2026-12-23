@@ -1562,6 +1562,31 @@ body.mo #mapwrap #hud .abar .ahint{display:none!important}}
 @media(max-height:480px) and (orientation:landscape){body.mo:has(#coach:not(.hide)) #hud #toast{left:auto!important;right:8px!important;transform:none!important;margin:0!important;max-width:calc(100vw - 330px)!important}}
 #side .row>span:last-child{white-space:nowrap;margin-left:8px}
 body:not(.mo) #box .wxrow{display:flex;align-items:center;gap:12px;margin:10px 0}body:not(.mo) #box .wxrow>b{font:400 24px/1 var(--ft);color:var(--ir)}body:not(.mo) #box .wxrow small{display:block}
+/* 성 안 화면 (배치 GPT: PC 72/28, 세로 위아래, 가로 68/32) */
+#city{position:fixed;inset:0;z-index:285;display:none;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:rgba(12,14,13,.86);font-family:"Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all}#city.show{display:flex}
+#city .ct{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto minmax(0,1fr);width:min(1320px,100%,calc((100vh - 90px)*1.5 + 320px));max-height:100%;background:#1C201F;border:1px solid #5b5644;border-top:3px solid #A33C32;box-shadow:0 18px 60px rgba(0,0,0,.5);overflow:hidden}
+#city header{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding:9px 12px 9px 18px;color:#F0EEE8;font-size:16px}#city header>b{font:700 22px/1.2 "Noto Serif KR",serif;margin-right:auto}#city .ct-r{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}#city .ct-r b{font-size:18px}#city .ct-r small{font-size:14px;color:#b9d6a4}#city .ct-r img{width:24px;height:24px}
+#city .ct-x{min-width:72px;min-height:44px;background:#30382F;color:#F0EEE8;border:1px solid #6b7262;font:700 15px "Gowun Dodum",sans-serif;cursor:pointer}
+#city .ct-v{position:relative;overflow:hidden;background:#3a3326;display:flex;align-items:center;justify-content:center}#city .ct-i{position:relative;width:100%;aspect-ratio:3/2}#city .ct-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#city .s-겨울 img{filter:saturate(.55) brightness(1.1)}#city .s-여름 img{filter:saturate(1.08)}
+#city .ct-p{position:absolute;padding:0;margin:0;background:none;border:0;outline:0;box-shadow:none;cursor:pointer;color:#FFF8EC}#city .ct-p>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#city .ct-p:not(.on)::before{content:"";position:absolute;left:9%;right:9%;top:30%;bottom:10%;border:2px dashed rgba(255,248,226,.75);background:rgba(30,26,18,.16);border-radius:4px}#city .ct-p:not(.on):hover::before{background:rgba(214,176,92,.28)}
+#city .ct-p.sel:not(.on)::before{border:3px solid #FFD873;background:rgba(255,216,115,.24)}#city .ct-p.sel>img{filter:drop-shadow(0 0 3px #FFD873) drop-shadow(0 0 7px #FFC94a)}#city .ct-p.on:hover>img{filter:brightness(1.08) drop-shadow(0 0 5px rgba(255,216,115,.8))}
+#city .ct-add{position:absolute;left:50%;top:56%;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;background:rgba(28,32,31,.82);border:1px solid #d6b05c;border-radius:50%;font-size:24px;line-height:1}
+#city .ct-n{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);padding:4px 10px;background:rgba(24,22,18,.88);border:1px solid #8b7545;font:700 16px/1.25 "Noto Serif KR",serif;white-space:nowrap}#city .ct-n i{font-style:normal;color:#FFD873;font-size:11px;letter-spacing:1px;margin-left:6px;vertical-align:2px}#city .sel .ct-n{background:#8E2F24;border-color:#FFD873}
+#city .ct-p.new>img{animation:ctup .7s cubic-bezier(.2,1.3,.4,1) both;transform-origin:50% 100%}@keyframes ctup{from{transform:scaleY(.15);opacity:0}to{transform:none;opacity:1}}
+#city aside{background:#F1E9DB;color:#29241E;padding:22px 22px 24px;overflow:auto;font-size:16px;line-height:1.6;display:flex;flex-direction:column;gap:12px}#city aside p{margin:0}#city .ct-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid #b9aa8c;padding-bottom:8px}#city h3{margin:0;font:700 25px/1.3 "Noto Serif KR",serif;color:#29241E}#city .ct-lv{color:#842E24;font-weight:700;white-space:nowrap}
+#city dl{margin:0;display:flex;flex-direction:column;gap:6px}#city dl div{display:flex;gap:10px;justify-content:space-between;padding:7px 10px;background:rgba(255,255,255,.5);border-left:3px solid #a89873}#city dl .nx{border-color:#3d6b45;background:#e6eddc}#city dt{color:#554A3D;white-space:nowrap}#city dd{margin:0;font-weight:700;text-align:right}
+#city .ct-go{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:58px;padding:8px;background:#355E3F;color:#fff;border:1px solid #24432c;outline:0;font:700 18px/1.3 "Gowun Dodum",sans-serif;cursor:pointer}#city .ct-go small{font-size:14px;font-weight:400;color:#e4efdd}#city .ct-go:hover:not(:disabled){background:#2b5035}#city .ct-go:disabled{background:#c9bfac;color:#5a5042;border-color:#a79a84;opacity:1}#city .ct-go:disabled small{color:#5a5042}
+#city .ct-w{color:#A3271C;font-weight:700}#city .ct-done{padding:10px;background:#29241E;color:#F6E7BF}
+@media(max-width:820px) and (orientation:portrait){#city{padding:0}#city .ct{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);width:100%;height:100%;border:0}#city header{gap:10px;padding:4px 4px 4px 10px;font-size:14px;flex-wrap:nowrap}#city header>b{font-size:18px}#city .ct-r b{font-size:15px}#city .ct-r img{width:18px;height:18px}#city .ct-r small{display:none}#city .ct-x{min-width:52px}#city .ct-v{overflow:visible}#city .ct-i{aspect-ratio:3/2}#city .ct-n{font-size:14px;padding:2px 6px;bottom:-4%}#city .ct-n i{display:block;font-size:9px;margin:0;line-height:1;text-align:center}#city .ct-add{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:18px}#city aside{padding:18px 16px}}
+@media(max-height:480px) and (orientation:landscape){#city{padding:0}#city .ct{grid-template-columns:minmax(0,1fr) 34%;width:100%;height:100%;border:0}#city header{padding:0 0 0 12px;font-size:14px;gap:16px}#city header>b{font-size:17px}#city .ct-r b{font-size:15px}#city .ct-r img{width:18px;height:18px}#city .ct-i{width:auto;height:100%;max-width:100%}#city .ct-n{font-size:14px;padding:1px 6px}#city .ct-n i{font-size:8px;margin-left:3px}#city .ct-add{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:18px}#city aside{padding:10px 14px;gap:7px;font-size:15px;line-height:1.45}#city h3{font-size:19px}#city .ct-go{min-height:48px;font-size:16px;padding:4px}#city dl div{padding:4px 8px}}
+/* 수입 내역 */
+.incs{display:grid;grid-template-columns:1fr 1fr;gap:20px}.incs table{width:100%;border-collapse:collapse;align-self:start}.incs td:last-child{text-align:right;font-weight:700;white-space:nowrap}.incs .mi{color:#A3271C!important}.incs .sum td{border-top:2px solid #8b7a5a;font-weight:700}@media(max-width:560px){.incs{grid-template-columns:1fr;gap:10px}}
+#res span[data-inc]{cursor:pointer}#res span[data-inc]:hover b{text-decoration:underline;text-underline-offset:3px}
+/* 따라 하기 */
+#goalcard.gd .g-n{padding:8px 10px;background:#E8C770;color:#231c10!important;font-size:16px!important;font-weight:700;line-height:1.35}#goalcard.gd .g-n::before{content:"☞ "}#goalcard .g-off{grid-column:1/-1;justify-self:start;padding:2px 0;background:none;border:0;outline:0;color:#C0C5BC;font-size:14px;text-decoration:underline;cursor:pointer}
+body.mo #hud #goalcard.gd:not(.open) .g-t,body.mo #hud #goalcard.gd:not(.open) .g-p,body.mo #goalcard:not(.open) .g-off{display:none!important}body.mo #hud #goalcard.gd:not(.open){background:#E8C770!important;border-color:#8E2F24!important}body.mo #hud #goalcard.gd:not(.open) .g-n{display:block!important;grid-column:1!important;grid-row:1!important;padding:0!important;font-size:14px!important;line-height:1.25!important;background:none!important}body.mo #hud #goalcard.gd:not(.open)::after{color:#231c10!important}body.mo #goalcard.gd.open .g-n{color:#231c10!important}body.mo #goalcard.gd.open .g-off{display:block!important;grid-row:4!important;min-height:36px}
 </style>
 
 </head>
@@ -1781,24 +1806,24 @@ function setPlayer(p){
 
 // 성 6개: 좌표는 육각 지도 (열, 행)
 const CASTLE_DATA = [
-  {id:"cp", name:"철풍성", c:19, r:5, owner:1, desc:"끝없는 초원 위 강철 기병의 발원지. 준마와 모피가 난다."},
-  {id:"bo", name:"백옥성", c:21, r:11, owner:2, desc:"하얀 성벽이 빛나는 문화와 상업의 중심지. 백옥과 비단이 난다."},
-  {id:"uj", name:"운절성", c:8, r:9, owner:3, desc:"단운산맥 구름 아래 숨은 난공불락의 분지 요새. 강철과 차가 난다."},
-  {id:"th", name:"태화경", c:17, r:9, owner:0,capital:true, desc:"옛 태화 제국의 수도. 천하의 정통성을 상징하는 쟁탈의 핵심."},
-  {id:"ch", name:"청하진", c:16, r:7, owner:0, desc:"황룡강 도하를 틀어쥔 북방 군수 보급의 요충지."},
-  {id:"jt", name:"적토관", c:13, r:14, owner:0, desc:"중앙과 남부를 잇는 붉은 협곡의 천연 관문."},
-  {id:"n1", name:"설봉성", c:14, r:3, owner:0, desc:"백설산맥 자락의 얼음 성채. 북방 배후를 지키는 최전선."},
-  {id:"s1", name:"벽해항", c:20, r:19, owner:0, desc:"남방 최대의 군항이자 해상 무역과 수군의 거점."},
-  {id:"e1", name:"풍야성", c:19, r:16, owner:0, desc:"창람강 하류의 비옥한 대곡창. 대군 유지를 위한 필수 거점."},
-  {id:"hs", name:"황사보", c:6, r:5, owner:0, desc:"적사원 한가운데의 오아시스 교역 요새. 북연·서령 간 기습로."},
-  {id:"ym", name:"용문진", c:22, r:8, owner:0, desc:"황룡강 하구 나루터. 수륙 국경의 요충지."},
-  {id:"bc", name:"비취성", c:26, r:12, owner:0, desc:"백옥성의 외항. 동방 해상 교역으로 부를 쌓는 도시."},
-  {id:"tg", name:"천험관", c:11, r:8, owner:0, desc:"서령이 중앙으로 나갈 때 반드시 지나야 하는 철옹성 관문."},
-  {id:"gg", name:"검각채", c:10, r:6, owner:0, desc:"단운산맥 북단 절벽 위 산성. 소수로 대군을 묶는 요새."},
-  {id:"ja", name:"주암진", c:13, r:16, owner:0, desc:"붉은 바위 절벽이 창람강을 굽어보는 대수전의 무대."},
-  {id:"hm", name:"흑무성", c:8, r:17, owner:0, desc:"독안개 낀 흑무택 위의 수상 도시. 용병과 유랑민의 소굴."},
-  {id:"gk", name:"금광성", c:8, r:15, owner:0, desc:"서령 재정의 심장부인 거대 광산 도시."},
-  {id:"nw", name:"남월성", c:16, r:20, owner:0, desc:"대륙 끝자락 밀림의 이민족 접경 전초기지."}
+  {id:"cp", name:"철풍성", c:29, r:8, owner:1, desc:"끝없는 초원 위 강철 기병의 발원지. 준마와 모피가 난다."},
+  {id:"bo", name:"백옥성", c:32, r:17, owner:2, desc:"하얀 성벽이 빛나는 문화와 상업의 중심지. 백옥과 비단이 난다."},
+  {id:"uj", name:"운절성", c:13, r:14, owner:3, desc:"단운산맥 구름 아래 숨은 난공불락의 분지 요새. 강철과 차가 난다."},
+  {id:"th", name:"태화경", c:26, r:14, owner:0,capital:true, desc:"옛 태화 제국의 수도. 천하의 정통성을 상징하는 쟁탈의 핵심."},
+  {id:"ch", name:"청하진", c:25, r:8, owner:0, desc:"황룡강 도하를 틀어쥔 북방 군수 보급의 요충지."},
+  {id:"jt", name:"적토관", c:20, r:20, owner:0, desc:"중앙과 남부를 잇는 붉은 협곡의 천연 관문."},
+  {id:"n1", name:"설봉성", c:21, r:5, owner:0, desc:"백설산맥 자락의 얼음 성채. 북방 배후를 지키는 최전선."},
+  {id:"s1", name:"벽해항", c:30, r:29, owner:0, desc:"남방 최대의 군항이자 해상 무역과 수군의 거점."},
+  {id:"e1", name:"풍야성", c:29, r:24, owner:0, desc:"창람강 하류의 비옥한 대곡창. 대군 유지를 위한 필수 거점."},
+  {id:"hs", name:"황사보", c:10, r:8, owner:0, desc:"적사원 한가운데의 오아시스 교역 요새. 북연·서령 간 기습로."},
+  {id:"ym", name:"용문진", c:33, r:12, owner:0, desc:"황룡강 하구 나루터. 수륙 국경의 요충지."},
+  {id:"bc", name:"비취성", c:39, r:18, owner:0, desc:"백옥성의 외항. 동방 해상 교역으로 부를 쌓는 도시."},
+  {id:"tg", name:"천험관", c:17, r:12, owner:0, desc:"서령이 중앙으로 나갈 때 반드시 지나야 하는 철옹성 관문."},
+  {id:"gg", name:"검각채", c:15, r:7, owner:0, desc:"단운산맥 북단 절벽 위 산성. 소수로 대군을 묶는 요새."},
+  {id:"ja", name:"주암진", c:19, r:25, owner:0, desc:"붉은 바위 절벽이 창람강을 굽어보는 대수전의 무대."},
+  {id:"hm", name:"흑무성", c:13, r:27, owner:0, desc:"독안개 낀 흑무택 위의 수상 도시. 용병과 유랑민의 소굴."},
+  {id:"gk", name:"금광성", c:12, r:22, owner:0, desc:"서령 재정의 심장부인 거대 광산 도시."},
+  {id:"nw", name:"남월성", c:24, r:30, owner:0, desc:"대륙 끝자락 밀림의 이민족 접경 전초기지."}
 ];
 
 // 장수 36명 (fac 0 = 재야) — 기존 12 + Gemini 새 장수 24
@@ -1904,7 +1929,7 @@ const CHRON = {
 };
 
 // ---------------- 규칙 수치 (GPT 기획안 기준, 시험판용) ----------------
-const W = 32, H = 22, MAX_TURN = 999; // 대륙 「현주」 32×22 (GPT 디자인)
+const W = 48, H = 33, MAX_TURN = 999; // 대륙 「현주」 32×22 (GPT 디자인)
 const SEASONS = ["봄","여름","가을","겨울"];
 const TERRAIN = {
   ".":{name:"평야", cost:1, def:1.00, food:4, gold:0, fill:"#d9cfa6"},
@@ -1945,21 +1970,23 @@ function genMap(seed){
   return Array(H).fill(".".repeat(W));
 }
 // 대륙 지형표: GPT 「현주(玄州) 대륙 설계 V1.0」 그대로 (성 칸은 기반 지형으로 바꿔 저장)
-const MAP_ROWS = ["~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~", "~~~~~~,,,,SSSSSSSS,,,,~~~~~~~~~~", "~~~~~,,SSSSSSSSSSSSsss,,,,~~,,,~", "~~~,,ssSSSSSSShRssrssssss,~,ff,~", "~~~,dddddddSSmsbssrss.....,,ff,~", "~~,,dddddddSSmsRsrsss.....,,,f,~", "~~,dddddhhhxSmssRbsss....,,~~,,~", "~~,ddddmmmmsmsss.RRbs...,~~~~~~~", "~~,hhhhmpppxx.......Rb,..,~~~~~~", "~~,,hhxppppmm...f....RR,,~~~~~~~", "~~~,hhmppppmm..f......,,,~~~~~~~", "~~,,hhmpppm.m.f....f....,,,~~~~~", "~~,hhhhmmxmmm.....f.......,,,~~~", "~~,hhhhh..mmmh...f..........,~~~", "~~~,hhhrggmR.hh.f...........,,,~", "~,~,hhhrgg.RRb.f...........,,ff~", "~f,,,wrwwwwwmhRRbjj.......,,,ff~", "~ff,,wrwwwwwwjjjRRRb....,,~~,f,~", "~,,,~,,rwwwwwjjjjjj.RR,,,~~~~,,~", "~~~~~~,,,,wwwjjjjjj.,,~~~~~~~~~~", "~~~~~~~~~~,,,jjjjjj.,,~~~~~~~~~~", "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"].map(r=>r.split(""));
+const MAP_ROWS = ["~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~", "~~~~~~~~~,~~~~~~~S~~S~~S~~S~,~~,~~~~~~~~~~~~~~~~", "~~~~~~~~~~,,,,,,SSSSSSSSSSSS,,,,,,~~~~~~~~,~~~~~", "~~~~~~~,,,SSSSSSSSSSSSSSSSSSssss,~,,,,~~~,,,,,~~", "~~~~~~,~,ssSSSSSSSSSShhSSsSSsssss,s,,,,,~~,,,f,~", "~~~~~,,,sssSSSSSSSSShhhRsssrssssssssss,~~,ffff,~", "~~~~~,ddddddddddSSSmmshbsssrsss........,~,fff,~~", "~~~~,,ddddddddddSSSmmssRssrsssss.......,,f,ff,~~", "~~~~,,,ddddddddddSSSmmsRssrsssss........,,,,ff,~", "~~~,ddddddddhhdhxSSmsssRRbsssss......,,,~~~,f,~~", "~~~,ddddddddhmhhmxSmmsss..Rsssss.....,~,~~~~,,~~", "~~~,,ddddddmmmmmmsmmssss..RRRbs.....,,~~~~~~~~~~", "~~~,,hhdhhmmppppxxx...........RRb.,...,~~~~~~~~~", "~~~,h,hhhhmpppppxmx.............R,.,.,~~~~~~~~~~", "~~~~,,hhhhxppppppmmm.....f......RRR,,,~~~~~~~~~~", "~~~~,hhhmmppppppmmm...f.........,,,,,~~~~~~~~~~~", "~~~~~,,hhmmpppppmmmm...f......f..,..,,~~~~~~~~~~", "~~~,,,hhhmmppppmm.mm.ff......f......,,,,,~~~~~~~", "~~~,hhhhhhmmmxxmmmm........f.........,.,,,,~~~~~", "~~~,hhhhhhmhmx.mmmm.h.....f............,,.,~~~~~", "~~~~,hhhhhhhh...mmmmhh....ff...............,,~~~", "~~~~,hhhhhrhggmmR..hhh.ff................,,,,,~~", "~~,~,,hhhhhrgggm.R.hhh.ff................,,,,ff~", "~~,~~,hhhhhrggg..RRRb..f.................,,,fff~", "~~f,~,,,wrwwwwwwwwmhhRRRbjjjj..........,.,,,fff~", "~ff,,,,wwrwwwwwwwwhhjjjjRjjj..........,,,~,ff,~~", "~~fff,,,wwrwwwwwwwwwjjjjjRRRRb.......,,,~~,,f,,~", "~,,,,,~,,,r,wwwwwwwjjjjjjjjj.RRR.,,,,~~~~~~,,,~~", "~~~,,,~~,~,,w,wwwwwwjjjjjjjjj..,,,~,,~~~~~~~,~~~", "~~~~~~~~~,,,,,,w,wwjjjjjjjjjj.,,,~~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~~,,,,jjjjjjjjj..,,,~~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~~,~~,~~jj~jj~j..~~,~~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"].map(r=>r.split(""));
 const BUILDINGS = {
-  farm:{name:"농장", desc:"식량 +12/턴", cost:150},
-  market:{name:"시장", desc:"금 +12/턴", cost:150},
-  barracks:{name:"병영", desc:"징병 +150명", cost:180},
-  wall:{name:"성벽", desc:"성 방어 +20%", cost:200}
+  farm:{name:"곳간", desc:"식량 +15/턴", cost:150, say:"턴마다 쌓이는 식량을 늘려 군대를 오래 먹입니다.", done:"곳간에 곡식이 가득 차기 시작했습니다."},
+  market:{name:"시장", desc:"금 +15/턴", cost:150, say:"턴마다 들어오는 금을 늘려 군비와 건설에 보탭니다.", done:"시장에 상인이 모여들고 동전이 돕니다."},
+  barracks:{name:"병영", desc:"징병 +150명", cost:180, say:"한 번에 모을 수 있는 병사의 수를 늘립니다.", done:"병영이 서고 새 병사를 받을 준비가 끝났습니다."},
+  forge:{name:"대장간", desc:"부대 공격 +5%", cost:200, say:"모든 부대의 공격력을 끌어올립니다. 가장 높은 대장간 하나만 적용됩니다.", done:"망치 소리가 울리며 무기가 단단해졌습니다."},
+  clinic:{name:"의원", desc:"수비대·민심 회복", cost:160, say:"턴마다 수비대의 부상을 고치고 성 안 민심을 달랩니다.", done:"의원이 문을 열어 성 안이 한결 안정됐습니다."},
+  wall:{name:"망루", desc:"성 방어 +20%", cost:200, say:"성의 방어를 높여 적의 공격을 오래 버팁니다.", done:"망루에서 성 밖의 움직임이 한눈에 보입니다."}
 };
 const RECRUIT = {get gold(){ return S&&season(S.turn)==="봄"?130:150; }, food:100, men:300};
 function iced(){ return season(S.turn)==="겨울"; }
 // 땅 개척 (공사 1턴)
 const IMPROVE = {
-  farm: {ch:"耕", name:"농지 개간", cost:80,  on:[".","h","s","p",","], desc:"식량 +6 (구릉 +4)"},
-  road: {ch:"道", name:"도로 닦기", cost:40,  on:[".","f","h","g","s","d",",","w","j"], desc:"이 칸 이동 비용 1"},
+  farm: {ch:"耕", name:"농지 개간", cost:80,  on:[".","h","s","p",","], desc:"매 턴 식량 +12 (구릉 +9)"},
+  road: {ch:"道", name:"도로 닦기", cost:40,  on:[".","f","h","g","s","d",",","w","j"], desc:"험한 땅도 평지처럼 지남"},
   tower:{ch:"樓", name:"망루 세우기", cost:100, on:[".","f","h","g","s","d",",","x"], desc:"방어 ×1.2, 2칸 안 적 접근을 알림"},
-  mine: {ch:"鑛", name:"채광장 열기", cost:100, on:["g"], desc:"금 +8"}
+  mine: {ch:"鑛", name:"채광장 열기", cost:100, on:["g"], desc:"매 턴 금 +12"}
 };
 const IMP_TEXT = {
   farm:["거친 황무지에 첫 고랑이 파이며 새로운 곡창이 열렸다.","잡초만 무성하던 땅에 물길이 닿아 비옥한 논밭이 되었다."],
@@ -2045,18 +2072,19 @@ function connected(f){
 }
 
 // ---------------- 생산·유지 ----------------
+function farmV(t){ return (t.t==="h"?9:12)+((t.lv||1)-1)*8; }
 function income(f){
-  const con=connected(f); let gold=0, food=0;
+  const con=connected(f); let gold=0, food=0; const det={cf:0,bf:0,lf:0,ff:0,nf:0,cg:0,bg:0,lg:0,fg:0,nm:0};
   for(const i of con){
     const t=S.tiles[i]; if(t.castle) continue;
-    gold+=TERRAIN[t.t].gold; food+=TERRAIN[t.t].food;
-    if(t.imp==="farm") food+=(t.t==="h"?4:6);
-    if(t.imp==="mine") gold+=8;
+    gold+=TERRAIN[t.t].gold; food+=TERRAIN[t.t].food; det.lg+=TERRAIN[t.t].gold; det.lf+=TERRAIN[t.t].food;
+    if(t.imp==="farm"){ const v=farmV(t); food+=v; det.ff+=v; det.nf++; }
+    if(t.imp==="mine"){ gold+=12; det.fg+=12; det.nm++; }
   }
   for(const k of castlesOf(f)){
     const m=0.5+0.5*k.order/100;
     let g=70,fd=60;
-    k.slots.forEach(b=>{ if(b==="farm") fd+=12; if(b==="market") g+=12; });
+    const bf=15*BLV(k,"farm"), bg=15*BLV(k,"market"); let lk=1; det.cf+=fd*m; det.cg+=g*m; det.bf+=bf*m; det.bg+=bg*m; fd+=bf; g+=bg;
     if(k.id==="ch"){g+=10; fd+=10;} if((S.dis||[]).some(d=>d.lock&&d.k===k.id)){ g*=.5; fd*=.5; }
     gold+=g*m; food+=fd*m;
   }
@@ -2067,15 +2095,15 @@ function income(f){
   const up_gold=Math.min(4,gensOf(f).length)*10+Math.max(0,gensOf(f).length-4)*3 + Math.max(0,castlesOf(f).length-3)*25;
   gold*=1+ab(f,"gold"); food*=1+ab(f,"food");
   for(const d of (S.dis||[])){ if(d.type==="drought"&&d.f===f) food*=d.mit[f]===2?0.88:d.mit[f]?0.8:0.6;
-    if(d.type==="locust"){ let lost=0; for(const i of d.region){ const t=S.tiles[i]; if(t.owner===f&&!t.castle&&con.has(i)) lost+=TERRAIN[t.t].food+(t.imp==="farm"?(t.t==="h"?4:6):0); } food-=lost*(season(S.turn)==="가을"?1.5:1)*(d.mit[f]===2?0.3:d.mit[f]?0.5:1); } }
-  food=Math.max(0,food);
-  return {gold:Math.round(gold), food:Math.round(food), upGold:Math.round(up_gold), upFood:Math.round(up_food)};
+    if(d.type==="locust"){ let lost=0; for(const i of d.region){ const t=S.tiles[i]; if(t.owner===f&&!t.castle&&con.has(i)) lost+=TERRAIN[t.t].food+(t.imp==="farm"?farmV(t):0); } food-=lost*(season(S.turn)==="가을"?1.5:1)*(d.mit[f]===2?0.3:d.mit[f]?0.5:1); } }
+  food=Math.max(0,food); det.kf=food/((det.cf+det.bf+det.lf+det.ff)||1); det.kg=gold/((det.cg+det.bg+det.lg+det.fg)||1);
+  return {det, gold:Math.round(gold), food:Math.round(food), upGold:Math.round(up_gold), upFood:Math.round(up_food)};
 }
 
 // ---------------- 이동 ----------------
 function reach(a){
   // 반환: Map(idx -> {cost, capture:boolean})
-  const f=a.owner, mp=2+ab(a.owner,"move"); const best=new Map(); best.set(a.idx,0); const res=new Map();
+  const f=a.owner, mp=3+ab(a.owner,"move"); const best=new Map(); best.set(a.idx,0); const res=new Map();
   const pq=[[0,a.idx]];
   while(pq.length){
     pq.sort((x,y)=>x[0]-y[0]); const [d,i]=pq.shift();
@@ -2153,7 +2181,7 @@ function battleOnce(a,ti,tac,rand){
   if(tac==="siege"){wall=1+(wall-1)/2; aLoss=0.65; if(D.k) dTroops=Math.round(dTroops*0.9);}
   if(tac==="flank"){ flankOk = rand()<flankP(ag); if(flankOk){terr=1; wall=1+(wall-1)/2;} else aMul=0.8; }
   const open=!D.k && S.tiles[ti].t===".";
-  const A=a.troops*genMult(ag,true)*sup*aMul*(1+(open?ab(a.owner,"atkOpen"):0)+(D.k?ab(a.owner,"atkCastle"):0))*(0.88+rand()*0.24)*storyStrength(a.owner,"atk",ag&&ag.name);
+  const A=a.troops*genMult(ag,true)*sup*aMul*(1+(open?ab(a.owner,"atkOpen"):0)+(D.k?ab(a.owner,"atkCastle"):0))*(1+forgeOf(a.owner))*(0.88+rand()*0.24)*storyStrength(a.owner,"atk",ag&&ag.name);
   const Dp=dTroops*genMult(D.g||(D.k&&D.k.gname&&D.k.owner===0?S.gens.find(x=>x.name===D.k.gname):null),false)*wall*terr*(0.88+rand()*0.24)*storyStrength(D.owner,"def",D.g?D.g.name:D.k&&D.k.gname);
   const win=A>Dp; const ratio=Math.min(A,Dp)/Math.max(A,Dp);
   let aLost, dLost;
@@ -2186,7 +2214,7 @@ function resolveBattle(a,ti,tac,forced){
     if(k){ k.garrison=200; }
     // 점령
     a.idx=ti; S.tiles[ti].owner=a.owner;
-    if(k){ const prev=k.owner; k.owner=a.owner; k.order=35; k.slots=k.slots.filter(()=>rng()<0.6);
+    if(k){ const prev=k.owner; k.owner=a.owner; k.burn=S.turn; k.order=35; k.slots=k.slots.filter(()=>rng()<0.6);
       neighbors(ti).forEach(n=>{ if(S.tiles[n].owner===prev && !S.tiles[n].castle && !armyAt(n)) S.tiles[n].owner=a.owner; });
       const gname=r.ag?r.ag.name:"무명의 장수"; S.stamp={idx:ti,f:a.owner,until:Date.now()+1600}; setTimeout(()=>{ if(S&&!document.getElementById('modal').classList.contains('show')) renderMap(); },1700);
       if(k.capital) chron("capital",{"세력":fname(a.owner),"성":k.name}); else chron("capture",{"세력":fname(a.owner),"장수":gname,"성":k.name});
@@ -2222,28 +2250,30 @@ function checkFall(f,k){
 
 // ---------------- 내정 명령 ----------------
 function canPay(f,g,fd){return S.fac[f].gold>=g && S.fac[f].food>=(fd||0);}
+function recruitN(k){ const n=BLV(k,"barracks"); return RECRUIT.men+(n?50+100*n:0); }
 function doRecruit(f,k){
   if(!canPay(f,RECRUIT.gold,RECRUIT.food)) return false; if((S.dis||[]).some(d=>d.lock&&d.k===k.id)){ if(f===1) toast("봉쇄한 성에서는 병사를 모을 수 없어요"); return false; }
   S.fac[f].gold-=RECRUIT.gold; S.fac[f].food-=RECRUIT.food;
-  const men=RECRUIT.men+(k.slots.includes("barracks")?150:0);
+  const men=recruitN(k); if(f===1) gdFlag("rec");
   k.garrison+=men; // 징병한 병사는 성 수비대로
   k.order=Math.max(0,k.order-5); return men;
 }
 function doBuild(f,k,b){
+  if(f===1){ const c=bCostN(k,b); if(BLV(k,b)>=3||!canPay(1,c)) return false; S.fac[1].gold-=c; k.slots.push(b); gdFlag("bld"); return true; }
   if(k.slots.length>=3 || !canPay(f,bCost(f,b))) return false;
   S.fac[f].gold-=bCost(f,b); k.slots.push(b); return true;
 }
 function canImprove(f,i,type,con){
   const t=S.tiles[i], I=IMPROVE[type];
-  if(t.owner!==f || t.castle || t.imp || t.build) return false;
+  if(t.owner!==f || t.castle || t.build) return false; if(t.imp&&!(type==="farm"&&t.imp==="farm"&&(t.lv||1)<3)) return false;
   if(!I.on.includes(t.t)) return false;
   if(!(con||connected(f)).has(i)) return false;
-  return S.fac[f].gold>=impCost(f,type);
+  return S.fac[f].gold>=impCost(f,type)*(t.imp?t.lv||1:1);
 }
 function improveReason(f,i,type){
   const t=S.tiles[i], I=IMPROVE[type];
   if(!I.on.includes(t.t)) return "이 지형에는 못 지음";
-  if(t.imp) return "이미 "+IMPROVE[t.imp]?.name.split(" ")[0]+" 있음";
+  if(t.imp&&(type!=="farm"||t.imp!=="farm"||(t.lv||1)>=3)) return "이미 "+IMPROVE[t.imp]?.name.split(" ")[0]+" 있음";
   if(t.build) return "공사 중";
   if(!connected(f).has(i)) return "보급 끊김";
   if(S.fac[f].gold<impCost(f,type)) return "금 부족";
@@ -2251,8 +2281,8 @@ function improveReason(f,i,type){
 }
 function doImprove(f,i,type){
   if(!canImprove(f,i,type)) return false;
-  S.fac[f].gold-=impCost(f,type); S.tiles[i].build={type,left:1};
-  if(f===1) addFx(i,"build",900);
+  const T0=S.tiles[i]; S.fac[f].gold-=impCost(f,type)*(T0.imp?T0.lv||1:1); T0.build={type,left:1};
+  if(f===1){ gdFlag(type); addFx(i,"build",900); toast(type==="farm"?`농지 공사 시작 · 다음 턴부터 매 턴 식량 +${T0.imp?8:T0.t==="h"?9:12}`:`${IMPROVE[type].name} 시작 · 다음 턴에 완성`); }
   return true;
 }
 function doFortify(a){ a.fort=true; a.moved=true; if(a.owner===1){ addFx(a.idx,"camp",1400); floatText(a.idx,IMP_TEXT.camp[Math.floor(rng()*2)]); } }
@@ -2437,6 +2467,7 @@ function endTurn(){
     const F=S.fac[f]; if(!F.alive) continue;
     const inc=income(f);
     F.gold+=inc.gold-inc.upGold; F.food+=inc.food-inc.upFood;
+    if(f===1&&S.turn%1===0){ const con=connected(1); let n=0; S.tiles.forEach((t,i)=>{ if(t.owner===1&&(t.imp==="farm"||t.imp==="mine")&&!t.build&&con.has(i)&&n<8){ n++; floatText(i,t.imp==="farm"?`식량 +${Math.round(farmV(t)*inc.det.kf)}`:`금 +${Math.round(12*inc.det.kg)}`); } }); }
     if(F.food<0){ F.food=0; S.armies.filter(a=>a.owner===f).forEach(a=>a.troops=Math.round(a.troops*0.92));
       castlesOf(f).forEach(k=>k.order=Math.max(0,k.order-10));
       if(f===1 && S.turn-(S.lastFamine||-9)>=4){ S.lastFamine=S.turn; const k=castlesOf(1)[0]; if(k) chron("famine",{"성":k.name}); }
@@ -2444,12 +2475,13 @@ function endTurn(){
   }
   // 공사 완료
   S.tiles.forEach((t,i)=>{ if(!t.build) return; t.build.left--; if(t.build.left<=0){ const ty=t.build.type; t.build=null;
-      if(t.owner){ t.imp=ty; if(t.owner===1){ if(ty==="farm"&&!S.farmChron){ S.farmChron=1; chron("farm",{"세력":fname(1)}); } addFx(i,"grow",1600); floatText(i,IMP_TEXT[ty][Math.floor(rng()*2)]); log(`${tileName(i)}: ${IMPROVE[ty].name} 완료`); } } } });
+      if(t.owner){ t.lv=t.imp===ty?Math.min(3,(t.lv||1)+1):1; t.imp=ty; if(t.owner===1){ if(ty==="farm"&&!S.farmChron){ S.farmChron=1; chron("farm",{"세력":fname(1)}); } addFx(i,"grow",1600); floatText(i,ty==="farm"?`농지 ${t.lv}단계 · 식량 +${farmV(t)}`:ty==="mine"?"채광장 · 금 +12":ty==="road"?"도로 개통":"망루 완성"); log(`${tileName(i)}: ${IMPROVE[ty].name} 완료 — ${IMP_TEXT[ty][Math.floor(rng()*2)]}`); } } } });
   // 자연재해
   tickDisasters(); rollDisasters();
   // 민심·반란
   for(const k of S.castles){
     if(!k.owner) continue;
+    { const c=BLV(k,"clinic"); if(c){ k.order=Math.min(100,k.order+2*c); if(k.garrison<2000) k.garrison+=40*c; } }
     if(k.order<70) k.order=Math.min(70,k.order+(castlesOf(k.owner).length>4?2:4));
     if(k.order<20 && rng()<0.25 && !armyAt(k.idx)){
       const prev=k.owner; chron("rebel",{"성":k.name,"세력":fname(prev)});
@@ -2587,8 +2619,8 @@ function renderTop(){ renderDisbar();
   document.getElementById("res").innerHTML=
    `<span class="me" title="내 세력"><i style="background:${FACTIONS[1].color}">${FAC_CH[1]}</i>${MO.on?"":matchMedia("(max-width:820px)").matches?FACTIONS[1].name:"나 · "+FACTIONS[1].name}</span>`+
    `<span title="계절">${ic("s_"+season(S.turn),season(S.turn)[0])}<b>${year(S.turn)}년 ${season(S.turn)}</b><span class="lbl">${S.turn}턴째</span></span>`+
-   `<span title="금">${ic("gold","金")}<span class="lbl">금</span><b>${fmt(F.gold)}</b> ${net(inc.gold,inc.upGold)}</span>`+
-   `<span title="식량">${ic("food","糧")}<span class="lbl">식량</span><b>${fmt(F.food)}</b> ${net(inc.food,inc.upFood)}</span>`+
+   `<span title="금 수입 내역 보기" data-inc="1">${ic("gold","金")}<span class="lbl">금</span><b>${fmt(F.gold)}</b> ${net(inc.gold,inc.upGold)}</span>`+
+   `<span title="식량 수입 내역 보기" data-inc="1">${ic("food","糧")}<span class="lbl">식량</span><b>${fmt(F.food)}</b> ${net(inc.food,inc.upFood)}</span>`+
    `<span title="병력">${ic("troops","兵")}<span class="lbl">병력</span><b>${fmt(troopsOf(1))}</b></span>`+
    `<span title="명령력" class="cp">${ic("cp","令")}<span class="lbl">명령력</span>${"<i></i>".repeat(F.cp)}${"<i class='e'></i>".repeat(Math.max(0,cpFor(1)-F.cp))}<b>${F.cp}</b></span>`+
    `<span title="성">${ic("castle","城")}<span class="lbl">성</span><b>${castlesOf(1).length}</b>/${S.castles.length}</span>`+
@@ -2634,17 +2666,17 @@ function campSvg(x,y,anim){
 const VIEW={x:0,y:0,w:0,h:0,dragged:false};
 // 3D 대륙 지도 (Three.js). 띄울 수 없는 기기에서는 예전 그림 지도를 그대로 쓴다
 let MAP3=null, MAP3_BAD=false;
-const PLACES=[["백설산맥",10,2,36],["단운산맥",11,11,28],["적사원",6,4,32],["북연평원",22,3,32],["중원평야",21,14,36],["남만밀림",15,18,32],["운몽택",10,17,28],["황룡강",15,6,22,1],["창람강",17,17,22,1],["벽해",29,9,40,1],["창해",23,20,40,1]];
+const PLACES=[["백설산맥",15,3,45],["단운산맥",16,16,35],["적사원",9,6,40],["북연평원",33,4,40],["중원평야",32,21,45],["남만밀림",22,27,40],["운몽택",15,26,35],["황룡강",22,9,28,1],["창람강",26,26,28,1],["벽해",44,14,50,1],["창해",34,30,50,1]];
 function labelScale(){ const svg=document.getElementById("map"); if(!svg||!VIEW.w) return; const k=Math.min(svg.clientWidth/VIEW.w,svg.clientHeight/VIEW.h)||1; svg.style.setProperty("--ls",Math.max(1,Math.min(2.6,12.5/(14.5*k))).toFixed(3)); svg.style.setProperty("--l2",Math.max(1,Math.min(1.9,10/(11.5*k))).toFixed(3)); svg.style.setProperty("--pl",Math.max(0,Math.min(1,(1.5-k)*1.6)).toFixed(2)); }
 const CSTYLE={cp:"n",n1:"n",hs:"n",uj:"w",tg:"w",gg:"w",gk:"w",bo:"c",th:"c",ch:"c",ym:"c",e1:"c",jt:"s",ja:"s",hm:"s",nw:"s",bc:"s",s1:"c"};
 function ensureMap3(){ if(MAP3||MAP3_BAD||!window.Map3D||!S||!S.tiles) return; const host=document.getElementById("mapwrap"), svg=document.getElementById("map"); if(!host.clientWidth) return; try{ MAP3=new Map3D(host,{svg,W,H,SZ,season:season(S.turn),mobile:matchMedia("(max-width:700px)").matches,tiles:S.tiles.map((t,i)=>{ const [x,y]=hexXY(i); return {x,y,t:t.t,castle:t.castle}; }),castles:S.castles.map(k=>{ const [x,y]=hexXY(k.idx); return {x,y,cap:!!k.capital,style:CSTYLE[k.id]||"c"}; })}); MAP3.onView=labelScale; MAP3.pause=()=>document.getElementById("tac").classList.contains("show"); host.classList.add("m3"); }catch(e){ console.error(e); MAP3_BAD=true; MAP3=null; const c=document.getElementById("map3"); if(c) c.remove(); } }
-function renderMap(){ ensureMap3(); if(MAP3) MAP3.season(season(S.turn));
+function renderMap(){ ensureMap3(); if(MAP3) { MAP3.season(season(S.turn)); MAP3.works(S.tiles.map(t=>({imp:t.imp,lv:t.lv,b:!!t.build})),S.castles.filter(k=>k.burn&&S.turn-k.burn<3).map(k=>[k.idx,4-(S.turn-k.burn)])); }
   PV=null;
   const svg=document.getElementById("map");
   const Wpx=SZ*SQ*(W+0.5)+20, Hpx=SZ*1.5*(H-1)+SZ*2+20;
   if(!VIEW.w){VIEW.x=0;VIEW.y=0;VIEW.w=Wpx;VIEW.h=Hpx;
     const cw=svg.clientWidth, ch=svg.clientHeight;
-    if(MO.on) MO.home(); else if(cw && cw>=700){ VIEW.w=Math.min(Wpx, 10.5*SZ*SQ); VIEW.h=VIEW.w*Math.max(ch,1)/cw; const k0=castlesOf(1)[0]; if(k0){ const [x0,y0]=hexXY(k0.idx); VIEW.x=Math.max(-20,Math.min(Wpx-VIEW.w+20,x0-VIEW.w*0.3)); VIEW.y=Math.max(-20,Math.min(Hpx-VIEW.h+20,y0-VIEW.h*0.45)); } }
+    if(MO.on) MO.home(); else if(cw && cw>=700){ VIEW.w=Math.min(Wpx, 12*SZ*SQ); VIEW.h=VIEW.w*Math.max(ch,1)/cw; const k0=castlesOf(1)[0]; if(k0){ const [x0,y0]=hexXY(k0.idx); VIEW.x=Math.max(-20,Math.min(Wpx-VIEW.w+20,x0-VIEW.w*0.3)); VIEW.y=Math.max(-20,Math.min(Hpx-VIEW.h+20,y0-VIEW.h*0.45)); } }
     if(!MO.on && cw && cw<700){ VIEW.w=Math.min(Wpx, 7*SZ*SQ); VIEW.h=VIEW.w*Math.max(ch,1)/cw; const k0=castlesOf(1)[0]; if(k0){ const [x0,y0]=hexXY(k0.idx); VIEW.x=Math.max(0,x0-VIEW.w*0.35); VIEW.y=Math.max(0,y0-VIEW.h*0.4);} } }
   svg.setAttribute("viewBox",`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`);
   const now=Date.now(); S.fx=S.fx.filter(f=>f.until>now); const fxAt=(i,k)=>S.fx.find(f=>f.idx===i&&f.kind===k);
@@ -2669,7 +2701,7 @@ function renderMap(){ ensureMap3(); if(MAP3) MAP3.season(season(S.turn));
    @keyframes dust{0%{opacity:.35;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-6px,-6px) scale(1.6)}}
    .nm{font-family:"Noto Serif KR",serif}.num{font-family:"Gowun Dodum",sans-serif;font-weight:700}</style></defs>`;
   // 1. 타일 경계 (담묵 점선)
-  S.tiles.forEach((t,i)=>{ const [x,y]=hexXY(i); h+=`<polygon points="${hexPts(x,y,SZ-0.5)}" fill="none" stroke="${MAP3?"#2f2a1c":"#9E988E"}" stroke-opacity="${MAP3?(t.t==="~"?.0:.17):.45}" stroke-width="1" ${MAP3?"":`stroke-dasharray="3 3"`}/>`; });
+if(MAP3){ if(!renderMap.g) renderMap.g=`<path d="${S.tiles.map((t,i)=>{ if(t.t==="~") return ""; const [x,y]=hexXY(i); return "M"+hexPts(x,y,SZ-0.5).trim().split(/\s+/).join("L")+"Z"; }).join("")}" fill="none" stroke="#2f2a1c" stroke-opacity=".17"/>`; h+=renderMap.g; } else  S.tiles.forEach((t,i)=>{ const [x,y]=hexXY(i); h+=`<polygon points="${hexPts(x,y,SZ-0.5)}" fill="none" stroke="${MAP3?"#2f2a1c":"#9E988E"}" stroke-opacity="${MAP3?(t.t==="~"?.0:.17):.45}" stroke-width="1" ${MAP3?"":`stroke-dasharray="3 3"`}/>`; });
   // 2. 영토 담채 (번짐)
   h+=MAP3?`<g>`:`<g filter="url(#wash)" style="mix-blend-mode:multiply">`;
   S.tiles.forEach((t,i)=>{ if(!t.owner) return; const [x,y]=hexXY(i);
@@ -2682,7 +2714,7 @@ function renderMap(){ ensureMap3(); if(MAP3) MAP3.season(season(S.turn));
     else h+=inkTerrain(t.t,x,y);
   });
   // 3-1. 개척 시설·공사
-  S.tiles.forEach((t,i)=>{ if(!t.imp && !t.build) return; const [x,y]=hexXY(i); h+=impSvg(t,i,x,y,!!fxAt(i,"grow")); });
+  S.tiles.forEach((t,i)=>{ if(!t.imp && !t.build) return; const [x,y]=hexXY(i); if(MAP3){ if(t.build) h+=`<g class="busy" pointer-events="none"><rect x="${x-10}" y="${y+14}" width="20" height="18" rx="2" fill="#B83227"/><text x="${x}" y="${y+28}" text-anchor="middle" font-size="13" fill="#F2ECE1" class="nm">工</text></g>`; return; } h+=impSvg(t,i,x,y,!!fxAt(i,"grow")); });
   // 4. 보급 끊긴 내 땅: 잿빛 안개
   S.tiles.forEach((t,i)=>{ if(t.owner===1 && !con.has(i)){ const [x,y]=hexXY(i); h+=`<polygon points="${hexPts(x,y,SZ-3)}" fill="#4F4B45" fill-opacity=".22" filter="url(#wash)"/><text x="${x+SZ*0.45}" y="${y-SZ*0.4}" font-size="12" fill="#B83227" class="nm">斷</text>`; } });
   // 5. 국경 (농묵 붓선)
@@ -2758,21 +2790,21 @@ function renderMap(){ ensureMap3(); if(MAP3) MAP3.season(season(S.turn));
     h+=`<ellipse cx="${bx}" cy="${by+SZ*0.36*sc}" rx="${SZ*0.82*sc}" ry="${SZ*0.2*sc}" fill="#1F1D1A" opacity=".1"/>`;
     if(marching) for(let d=0;d<3;d++) h+=`<circle class="dust" cx="${bx-face*SZ*0.5+d*6*face}" cy="${by+SZ*0.34*sc}" r="${3+d}" fill="#8a7a5a" style="animation-delay:${d*0.15}s"/>`;
     // 대열 배치: 뒤쪽 줄부터 그려 앞줄이 위에 오도록
-    const S1=SZ*0.98*sc; // 병사 그림 크기
+    const S1=SZ*1.52*sc; // 병사 그림 크기
     const rows=n<=3?[3]:n<=5?[2,3]:n<=7?[3,4]:[4,5];
     const spots=[]; rows.forEach((cnt,r)=>{ for(let c=0;c<cnt;c++){ spots.push({dx:(c-(cnt-1)/2)*(SZ*1.45*sc/cnt) + (r%2?SZ*0.12*sc:0), dy:(r-(rows.length-1)/2)*SZ*0.30*sc}); } });
     const bearer=Math.floor(spots.length/2)-(rows.length>1?Math.floor(rows[rows.length-1]/2)+1:0);
     spots.slice(0,n).forEach((p,i)=>{
       const isB=i===Math.max(0,Math.min(n-1,bearer>=0?bearer:0));
-      const sx=bx+p.dx*face, sy=by+p.dy-S1*0.78;
-      const fr=isB?6:(fighting?5:(marching?0:4));
+      const sx=bx+p.dx*face, sy=by+p.dy+SZ*0.2*sc-S1*0.955;
+      const fr=fighting?5:(marching?0:4);
       const base=`art/army/f${oid}_`;
       const flip=face<0?`transform="translate(${2*sx} 0) scale(-1 1)"`:"";
       h+=`<g ${flip}><image href="${base}${fr}.webp" x="${sx-S1/2}" y="${sy}" width="${S1}" height="${S1}">`;
-      if(isB) h+=`<animate attributeName="href" values="${base}6.webp;${base}7.webp" dur="${0.7+i*0.03}s" repeatCount="indefinite" calcMode="discrete"/>`;
-      else if(marching) h+=`<animate attributeName="href" values="${base}0.webp;${base}1.webp;${base}2.webp;${base}3.webp" dur="0.5s" begin="${-(i*0.06)}s" repeatCount="indefinite" calcMode="discrete"/>`;
+      if(marching) h+=`<animate attributeName="href" values="${base}0.webp;${base}1.webp;${base}2.webp;${base}3.webp" dur="0.5s" begin="${-(i*0.06)}s" repeatCount="indefinite" calcMode="discrete"/>`;
       h+=`</image></g>`;
     });
+    { const fx=bx-face*SZ*.52*sc, fy=by-SZ*.98*sc; h+=`<g><line x1="${fx}" y1="${fy}" x2="${fx}" y2="${by+SZ*.22*sc}" stroke="#1d150c" stroke-width="2.2"/><path d="M${fx} ${fy} h${face*22} l${-face*5} 7 l${face*5} 7 h${-face*22}z" fill="${col}" stroke="#1d150c" stroke-width="1.2"/></g>`; }
     // 병력 명패
     const py=by+SZ*0.36*sc;
     h+=`<g class="lbl2" style="transform-origin:${bx}px ${py}px"><g class="plate"><rect x="${bx-22}" y="${py-6}" width="44" height="15" fill="#2C2923" stroke="#A68A55" stroke-width=".8"/><rect x="${bx-22}" y="${py-6}" width="4" height="15" fill="${col}"/>`;
@@ -2794,10 +2826,11 @@ function renderMap(){ ensureMap3(); if(MAP3) MAP3.season(season(S.turn));
   S.fx.filter(f=>f.kind==="me").forEach(f=>{ const [x,y]=hexXY(f.idx); h+=`<g pointer-events="none"><circle class="tring" cx="${x}" cy="${y}" r="${SZ*1.9}" fill="none" stroke="#B83227" stroke-width="4" stroke-dasharray="10 6"/><rect x="${x-74}" y="${y-SZ*2.6}" width="148" height="26" fill="#B83227"/><text x="${x}" y="${y-SZ*2.6+18}" text-anchor="middle" font-size="15" fill="#F2ECE1" class="nm">여기가 나의 본성</text><g class="tarrow"><path d="M${x-9} ${y-SZ*2.6+26} L${x+9} ${y-SZ*2.6+26} L${x} ${y-SZ*1.95} Z" fill="#B83227"/></g></g>`; });
   h+=goalMarkSvg();
   if(ADV.hint!=null){ const [x,y]=hexXY(ADV.hint); h+=`<g pointer-events="none"><polygon class="hintring" points="${hexPts(x,y,SZ-1)}" fill="rgba(208,175,111,.18)" stroke="#D0AF6F" stroke-width="4"/><g class="tarrow"><path d="M${x-9} ${y-SZ-26} L${x+9} ${y-SZ-26} L${x} ${y-SZ-10} Z" fill="#9D352D"/></g></g>`; }
+  if(GD.on()){ const q=gdStep(); if(q.idx!=null){ const [x,y]=hexXY(q.idx); h+=`<g pointer-events="none"><polygon class="tring" points="${hexPts(x,y,SZ-1)}" fill="rgba(255,205,80,.07)" stroke="#FFC93C" stroke-width="4"/><g class="tarrow"><path d="M${x-13} ${y-SZ-34} h26 L${x} ${y-SZ-8} Z" fill="#B83227" stroke="#FFF3D0" stroke-width="2"/></g></g>`; } }
   if(TUT.on && TUT.target!=null){ const [x,y]=hexXY(TUT.target); h+=`<g pointer-events="none"><polygon class="tring" points="${hexPts(x,y,SZ-1)}" fill="rgba(184,50,39,.12)" stroke="#B83227" stroke-width="4"/><g class="tarrow"><path d="M${x-9} ${y-SZ-26} L${x+9} ${y-SZ-26} L${x} ${y-SZ-10} Z" fill="#B83227"/></g></g>`; }
-  S.tiles.forEach((t,i)=>{ const [x,y]=hexXY(i); h+=`<polygon class="hit" data-i="${i}" points="${hexPts(x,y,SZ)}" fill="transparent" style="cursor:pointer"/>`; });
-  svg.innerHTML=h;
-  svg.querySelectorAll(".hit").forEach(p=>{ p.onclick=()=>{ if(VIEW.dragged) return; clickTile(+p.dataset.i); }; p.onmouseenter=()=>{ if(VIEW.lastType!=="touch") showPreview(+p.dataset.i); }; });
+  if(!renderMap.hit) renderMap.hit=S.tiles.map((t,i)=>{ const [x,y]=hexXY(i); return `<polygon class="hit" data-i="${i}" points="${hexPts(x,y,SZ)}" fill="transparent" style="cursor:pointer"/>`; }).join("");
+  svg.innerHTML=h+renderMap.hit;
+  if(!svg.__ev){ svg.__ev=1; let last=-1; svg.addEventListener("click",e=>{ const p=e.target.closest&&e.target.closest(".hit"); if(p&&!VIEW.dragged) clickTile(+p.dataset.i); }); svg.addEventListener("mouseover",e=>{ const p=e.target.closest&&e.target.closest(".hit"); if(!p||VIEW.lastType==="touch") return; const i=+p.dataset.i; if(i!==last){ last=i; showPreview(i); } }); }
   svg.onmouseleave=()=>{ if(VIEW.lastType!=="touch") clearPreview(); };
   S.armies.forEach(a=>{ a.animFrom=null; });
   const mEnd=Math.max(0,...S.armies.map(a=>(a.march||0)));
@@ -2834,7 +2867,7 @@ function clickTile(i){
   }
   if(k){ S.selected={type:"castle",idx:i}; render(); if(k.owner===1) showRadial(i, castleItems(k)); else toast(`${k.name} · ${k.owner?fname(k.owner)+" 성":"주인 없는 성"} — 내 부대를 옆 칸으로 보내면 공격할 수 있어요`); return; }
   S.selected={type:"tile",idx:i}; render();
-  if(t.owner===1){ if(!feat("improve")) toast("땅 개척(농지·도로·망루·채광장)은 제3장에서 열려요"); const its=improveItems(i, S.fac[1].cp>=1); if(its.length) showRadial(i, its); else toast(TERRAIN[t.t].block?"지나갈 수도 지을 수도 없는 산이에요":"이미 지어진 땅이에요"); }
+  if(t.owner===1){ if(!feat("improve")) toast("땅 개척(농지·도로·망루·채광장)은 제3장에서 열려요"); const its=improveItems(i, S.fac[1].cp>=1); if(its.length) showRadial(i, its); else toast(t.imp==="farm"?`농지 ${t.lv||1}단계 · 매 턴 식량 +${farmV(t)}`:TERRAIN[t.t].block?"지나갈 수도 지을 수도 없는 산이에요":"이미 지어진 땅이에요"); }
   else if(!TERRAIN[t.t].block) toast(t.owner?`${fname(t.owner)}의 땅이에요. 부대로 빼앗으면 개척할 수 있어요`:"주인 없는 땅이에요. 내 부대를 보내 깃발을 꽂으면 농지·도로를 지을 수 있어요");
 }
 // ---------------- 출진·입성 ----------------
@@ -2934,8 +2967,8 @@ function renderGoal(){ const g=document.getElementById("goalcard"), c=document.g
   if(cp<=0&&CPZ!==S.turn&&!over&&!TUT.on){ CPZ=S.turn; toast(GTXT.zero); }
   const hide=over||S.guide||TUT.on; g.style.display=hide?"none":""; if(hide) return;
   const T=goalTarget(), st=S.story&&CAMPAIGN[S.story.oid].ch[S.story.n];
-  const h=`<span class="g-ch">${S.story?(S.story.oid===4?"숨은 결말":`제${S.story.n+1}장`)+" 목표":"목표"}</span><b class="g-t">${st?st.goal:GTXT.goalFree}</b>${goalProg(T)?`<span class="g-p">${goalProg(T)}</span>`:""}<span class="g-n">${goalNow(T)}</span>${T.idx!=null?`<button type="button" class="g-see">위치 보기</button>`:""}${S.story&&S.story.pouch==="sealed"&&st.pouch?`<button type="button" class="pouch" ${pouchReady()?"":"disabled"} title="${st.pouch.desc}">금낭 ${pouchReady()?"열기":"(위기 때)"}</button>`:""}`;
-  if(g.__h!==h){ g.__h=h; g.innerHTML=h; const b=g.querySelector(".g-see"); if(b) b.onclick=()=>goalSee(); const p=g.querySelector(".pouch"); if(p) p.onclick=()=>openPouch(); }
+  const gs=gdRun(); g.classList.toggle("gd",!!gs); const h=`<span class="g-ch">${S.story?(S.story.oid===4?"숨은 결말":`제${S.story.n+1}장`)+" 목표":"목표"}</span><b class="g-t">${st?st.goal:GTXT.goalFree}</b>${goalProg(T)?`<span class="g-p">${goalProg(T)}</span>`:""}<span class="g-n">${gs?gs.t:goalNow(T)}</span>${T.idx!=null?`<button type="button" class="g-see">위치 보기</button>`:""}${S.story&&S.story.pouch==="sealed"&&st.pouch?`<button type="button" class="pouch" ${pouchReady()?"":"disabled"} title="${st.pouch.desc}">금낭 ${pouchReady()?"열기":"(위기 때)"}</button>`:""}${gs?`<button type="button" class="g-off">안내 끄기</button>`:""}`;
+  if(g.__h!==h){ g.__h=h; g.innerHTML=h; const b=g.querySelector(".g-see"); if(b) b.onclick=()=>goalSee(); const o=g.querySelector(".g-off"); if(o) o.onclick=e=>{ e.stopPropagation(); S.story.nog=1; toast("이 장의 안내를 껐어요"); render(); }; const p=g.querySelector(".pouch"); if(p) p.onclick=()=>openPouch(); }
 }
 function goalSee(){ const T=goalTarget(); if(T.idx==null) return; hideRadial(); S.selected=null; render(); const full=SZ*SQ*(W+0.5)+20; if(VIEW.w<full*0.95){ const [x,y]=hexXY(T.idx); clampView(x-VIEW.w/2,y-VIEW.h*0.5); } addFx(T.idx,"goal",3500); renderMap(); }
 function goalMarkSvg(){ if(!S||S.over||S.guide||TUT.on) return ""; const T=goalTarget(); if(T.idx==null) return ""; const [x,y]=hexXY(T.idx), top=y-SZ*1.12, on=S.fx.some(f=>f.kind==="goal"&&f.until>Date.now());
@@ -2979,7 +3012,7 @@ function improveItems(i,cpOk){
   const con=connected(1);
   return Object.keys(IMPROVE).filter(k=>IMPROVE[k].on.includes(S.tiles[i].t)).map(k=>{
     const ok=cpOk && canImprove(1,i,k,con);
-    return {ch:IMPROVE[k].ch, label:IMPROVE[k].name.split(" ")[0], sub:"금 "+impCost(1,k), off:!ok,
+    return {ch:IMPROVE[k].ch, label:S.tiles[i].imp==="farm"&&k==="farm"?"밭 넓히기":IMPROVE[k].name.split(" ")[0], sub:"금 "+impCost(1,k)*(S.tiles[i].imp?S.tiles[i].lv||1:1)+(k==="farm"?` · 식량+${S.tiles[i].imp?8:S.tiles[i].t==="h"?9:12}`:k==="mine"?" · 금+12":""), off:!ok,
       tip: !cpOk?"명령력이 없어요. 턴 종료를 누르면 다시 채워져요":(ok?IMPROVE[k].desc:improveReason(1,i,k)),
       act:()=>{ if(doImprove(1,i,k)){ S.fac[1].cp--; sfx.build(); log(`${tileName(i)}에서 ${IMPROVE[k].name}을 시작했다. (다음 턴 완료)`); render(); tutEvent("improve"); } }};
   });
@@ -2987,11 +3020,9 @@ function improveItems(i,cpOk){
 function castleItems(k){
   const cp=S.fac[1].cp>=1; const a=armyAt(k.idx);
   const items=[
-    {ch:"兵", label:"징병", sub:`+${RECRUIT.men+(k.slots.includes("barracks")?150:0)}명`, off:!cp||!canPay(1,RECRUIT.gold,RECRUIT.food), tip:!cp?"명령력이 없어요. 턴 종료를 누르면 다시 채워져요":(!canPay(1,RECRUIT.gold,RECRUIT.food)?`금 ${RECRUIT.gold}·식량 ${RECRUIT.food}이 필요해요`:`금 ${RECRUIT.gold}·식량 ${RECRUIT.food}`),
+    {ch:"兵", label:"징병", sub:`+${recruitN(k)}명`, off:!cp||!canPay(1,RECRUIT.gold,RECRUIT.food), tip:!cp?"명령력이 없어요. 턴 종료를 누르면 다시 채워져요":(!canPay(1,RECRUIT.gold,RECRUIT.food)?`금 ${RECRUIT.gold}·식량 ${RECRUIT.food}이 필요해요`:`금 ${RECRUIT.gold}·식량 ${RECRUIT.food}`),
       act:()=>{ const m=doRecruit(1,k); if(m){ S.fac[1].cp--; floatText(k.idx,`장정 ${m}명이 깃발 아래 모였다`); log(`${k.name}에서 ${m}명을 징병했다. (민심 -5)`);} render(); if(m) tutEvent("recruit"); }},
-    {ch:"建", label:"건설", sub:`시설 ${k.slots.length}/3`, off:!cp||k.slots.length>=3, tip:k.slots.length>=3?"건설 칸이 꽉 찼다":"성 시설 짓기",
-      act:()=>{ S.selected={type:"castle",idx:k.idx}; render(); showRadial(k.idx, Object.keys(BUILDINGS).map(b=>({ch:{farm:"農",market:"市",barracks:"營",wall:"壁"}[b], label:BUILDINGS[b].name, sub:"금 "+bCost(1,b),
-        off:!canPay(1,bCost(1,b)), tip:BUILDINGS[b].desc, act:()=>{ if(doBuild(1,k,b)){ S.fac[1].cp--; sfx.build(); addFx(k.idx,"grow",900); floatText(k.idx,`${BUILDINGS[b].name}이 올라갔다`); log(`${k.name}에 ${josa(BUILDINGS[b].name,"을를")} 지었다.`);} render(); }}))); }},
+    {ch:"建", label:"성 안", sub:`건물 ${Object.keys(PLOT).filter(b=>BLV(k,b)).length}/6`, tip:"성 안에 건물을 짓습니다", act:()=>{ S.selected={type:"castle",idx:k.idx}; render(); openCity(k); }},
     {ch:"才", label:"인재", sub:"금 "+SEARCH_COST, off:!cp||!canPay(1,SEARCH_COST), tip:"재야 인재 탐색 (55%)",
       act:()=>{ S.fac[1].cp--; const g=doSearch(1);
         if(g){ modal(`<h2>인재 등용</h2><h3>${g.name}</h3><p class="quote">"${g.line}"</p>${genCard(g)}<div class="opts"><button id="ok">함께 천하를 도모하자</button></div>`,b=>b.querySelector("#ok").onclick=()=>{closeModal();render();},"才"); }
@@ -3011,12 +3042,49 @@ function armyItems(a){
   if(k&&k.owner===1) items.push({ch:"城", label:k.name, sub:"성 명령", act:()=>{ S.selected={type:"castle",idx:k.idx}; render(); showRadial(k.idx, castleItems(k)); }});
   return items;
 }
+// ---------------- 성 안 건설 (그림·배치 GPT, 문장 Gemini) ----------------
+const CITY={k:null,sel:null};
+const PLOT={farm:[5.6,6.25,27.54,31.74],market:[36.33,6.64,27.67,31.35],barracks:[66.28,7.03,29.1,30.96],forge:[2.54,38.18,29.82,39.45],clinic:[35.81,41.7,28.97,35.94],wall:[68.49,38.38,29.69,39.26]};
+const BLV=(k,b)=>Math.min(3,k.slots.filter(x=>x===b).length), BMUL=[1,1.6,2.4];
+const BEFF={farm:n=>`매 턴 식량 +${15*n}`,market:n=>`매 턴 금 +${15*n}`,barracks:n=>`징병 인원 +${n?50+100*n:0}명`,forge:n=>`모든 부대 공격력 +${5*n}%`,clinic:n=>`매 턴 수비대 +${40*n}명 · 민심 +${2*n}`,wall:n=>`성 방어 +${20*n}%`};
+function forgeOf(f){ let m=0; if(f&&S&&S.castles) for(const k of S.castles) if(k.owner===f) m=Math.max(m,BLV(k,"forge")); return m*.05; }
+function bCostN(k,b){ return Math.round(bCost(1,b)*BMUL[Math.min(2,BLV(k,b))]); }
+function openCity(k,sel){ CITY.k=k; CITY.sel=sel||null; let v=document.getElementById("city"); if(!v){ v=document.createElement("div"); v.id="city"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label","성 안"); document.body.append(v); } hideRadial(); sfx.tap(); drawCity(); v.classList.add("show"); const x=v.querySelector(".ct-x"); x&&x.focus({preventScroll:true}); }
+function closeCity(){ const v=document.getElementById("city"); v&&v.classList.remove("show"); CITY.k=null; render(); }
+function drawCity(fresh){ const v=document.getElementById("city"), k=CITY.k; if(!v||!k) return; const F=S.fac[1], inc=income(1), sel=CITY.sel, se=season(S.turn);
+  const plots=Object.keys(PLOT).map(b=>{ const [x,y,w,h]=PLOT[b], n=BLV(k,b); return `<button type="button" class="ct-p${n?" on":""}${sel===b?" sel":""}${fresh===b?" new":""}" data-b="${b}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" aria-label="${BUILDINGS[b].name} ${n?n+"단계":"빈 터"}">${n?`<img src="art/cin_${b}.webp" alt="" draggable="false">`:`<span class="ct-add">＋</span>`}<span class="ct-n">${BUILDINGS[b].name}${n?`<i>${"●".repeat(n)}${"○".repeat(3-n)}</i>`:""}</span></button>`; }).join("");
+  let d=""; if(sel){ const B=BUILDINGS[sel], n=BLV(k,sel), c=bCostN(k,sel), why=n>=3?"다 키웠습니다":F.cp<1?"명령력이 없습니다. 턴을 넘기면 다시 찹니다":F.gold<c?`금이 ${fmt(c-F.gold)} 모자랍니다`:"";
+    d=`<div class="ct-h"><h3>${B.name}</h3><span class="ct-lv">${n?`${n}단계`:"빈 터"}</span></div><p>${B.say}</p><dl>${n?`<div><dt>지금</dt><dd>${BEFF[sel](n)}</dd></div>`:""}${n<3?`<div class="nx"><dt>${n?`${n+1}단계`:"지으면"}</dt><dd>${BEFF[sel](n+1)}</dd></div>`:""}</dl>${n<3?`<button type="button" class="ct-go" ${why?"disabled":""}>${n?"키우기":"짓기"}<small>금 ${fmt(c)} · 명령력 1</small></button>`:""}${why?`<p class="ct-w">${why}</p>`:""}${fresh===sel?`<p class="ct-done">${B.done}</p>`:""}`; }
+  else { const L=Object.keys(PLOT).filter(b=>BLV(k,b)); d=`<div class="ct-h"><h3>${k.name}</h3><span class="ct-lv">민심 ${k.order}</span></div><p>성 안의 빈자리에 건물을 지으세요. 같은 건물을 3단계까지 키울 수 있습니다.</p>${L.length?`<dl>${L.map(b=>`<div><dt>${BUILDINGS[b].name}</dt><dd>${BEFF[b](BLV(k,b))}</dd></div>`).join("")}</dl>`:""}`; }
+  v.innerHTML=`<div class="ct"><header><b>${k.name}</b><span class="ct-r">금 <b>${fmt(F.gold)}</b><small>+${inc.gold-inc.upGold}</small></span><span class="ct-r">식량 <b>${fmt(F.food)}</b><small>${inc.food-inc.upFood>=0?"+":""}${inc.food-inc.upFood}</small></span><span class="ct-r">명령력 <b>${F.cp}</b></span><button type="button" class="ct-x">닫기</button></header><div class="ct-v s-${se}"><div class="ct-i"><img class="ct-bg" src="art/cin_0.webp" alt="" draggable="false">${plots}</div></div><aside>${d}</aside></div>`;
+  v.querySelector(".ct-x").onclick=closeCity; v.querySelectorAll(".ct-p").forEach(b=>b.onclick=()=>{ CITY.sel=CITY.sel===b.dataset.b?null:b.dataset.b; sfx.tap(); drawCity(); });
+  const go=v.querySelector(".ct-go"); if(go) go.onclick=()=>{ const b=CITY.sel, n=BLV(k,b); if(doBuild(1,k,b)){ F.cp--; sfx.build(); addFx(k.idx,"grow",900); log(`${k.name}: ${BUILDINGS[b].name} ${n+1}단계 완성 (${BEFF[b](n+1)})`); drawCity(b); renderTop(); renderGoal(); } }; }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&CITY.k){ e.stopImmediatePropagation(); closeCity(); } },true);
+// ---------------- 수입 내역 ----------------
+function showIncome(){ const i=income(1), D=i.det, r=(n,v,c)=>v?`<tr><td>${n}</td><td class="${c||""}">${v>0?"+":""}${Math.round(v)}</td></tr>`:""; const fm=D.kf, gm=D.kg, S1=season(S.turn);
+  modal(`<h2>이번 턴 수입</h2><div class="incs"><table><tr><th>식량</th><th></th></tr>${r("성",D.cf*fm)}${r("성 안 곳간",D.bf*fm)}${r("차지한 땅",D.lf*fm)}${r(`농지 ${D.nf}곳`,D.ff*fm)}${r("병사가 먹는 식량",-i.upFood,"mi")}<tr class="sum"><td>합계</td><td>${i.food-i.upFood>=0?"+":""}${i.food-i.upFood}</td></tr></table><table><tr><th>금</th><th></th></tr>${r("성",D.cg*gm)}${r("성 안 시장",D.bg*gm)}${r("차지한 땅",D.lg*gm)}${r(`채광장 ${D.nm}곳`,D.fg*gm)}${r("장수 녹봉·성 유지",-i.upGold,"mi")}<tr class="sum"><td>합계</td><td>${i.gold-i.upGold>=0?"+":""}${i.gold-i.upGold}</td></tr></table></div><p class="small">${S1==="가을"?"가을이라 식량이 1.5배입니다. ":S1==="겨울"?"겨울이라 식량이 0.6배로 줄고 병사는 더 먹습니다. ":""}병사 100명은 매 턴 식량 4를 먹습니다. 농지 한 곳은 병사 약 300명을 먹입니다.</p><div class="opts"><button id="ok">닫기</button></div>`,b=>b.querySelector("#ok").onclick=closeModal); }
+document.addEventListener("click",e=>{ if(e.target.closest("#res span[data-inc]")&&S&&S.fac&&!TUT.on) showIncome(); });
+// ---------------- 첫 세 장 따라 하기 (구성 GPT, 문장 Gemini) ----------------
+const GD={target:null,btn:null,key:"",on(){ return !!(S&&S.story&&!S.over&&!TUT.on&&S.story.oid<4&&S.story.n<3&&!S.story.nog&&!gdOff()); }};
+function gdOff(){ try{ return localStorage.getItem("chd_guide")==="off"; }catch(e){ return false; } }
+function gdFlag(k){ if(S&&S.story) (S.story.gd||(S.story.gd={}))[k]=1; }
+function gdStep(){ const n=S.story.n, G=S.story.gd||{}, F=S.fac[1], cp=F.cp, T=goalTarget(), hold=T.type==="hold", home=castlesOf(1)[0]; const end={t:hold?"성을 지키며 턴을 넘기세요.":"턴 종료를 눌러 다음 차례로 가세요.",end:1}; if(cp<1) return end;
+  if(n>=1&&!G.rec&&home&&canPay(1,RECRUIT.gold,RECRUIT.food)) return {t:"성을 눌러 병사를 모으세요.",idx:home.idx,btn:"兵"};
+  if(n>=1&&!G.bld&&home&&canPay(1,150)) return {t:"성 안의 빈자리에 건물을 지으세요.",idx:home.idx,btn:"建"};
+  if(n>=2&&!G.farm&&canPay(1,IMPROVE.farm.cost)){ const con=connected(1); const i=home?neighbors(home.idx).find(i=>!armyAt(i)&&canImprove(1,i,"farm",con)):null; if(i!=null) return {t:"빈 땅을 눌러 농지를 만드세요.",idx:i,btn:"耕"}; }
+  if(hold||T.idx==null) return end; const sel=S.selected&&S.selected.type==="army"&&army(S.selected.id); const mine=S.armies.filter(a=>a.owner===1&&!a.moved); const D=pathMap(T.idx);
+  let weak=!S.armies.some(a=>a.owner===1&&a.troops>=200); mine.sort((a,b)=>(D[a.idx]??999)-(D[b.idx]??999)); for(const a of mine){ const at=attackTargets(a); if(a.troops<200&&castleAt(a.idx)) continue; const hit=cp>=2?(at.includes(T.idx)&&gdP(a,T.idx)>=.45?T.idx:at.find(i=>(D[i]??999)<=(D[a.idx]??999)&&gdP(a,i)>=.5)):null; if(hit!=null) return sel===a?{t:"붉은 칸을 눌러 공격하세요.",idx:hit}:{t:"움직일 내 부대를 누르세요.",idx:a.idx};
+    if(at.includes(T.idx)){ weak=1; continue; } if(a.troops<200){ weak=1; continue; } let best=null,bd=D[a.idx]??999; for(const [i] of reach(a)){ const d=D[i]??999; if(d<bd&&i!==T.idx){ bd=d; best=i; } } if(best!=null) return sel===a?{t:"목표에 가까운 칸을 누르세요.",idx:best}:{t:"움직일 내 부대를 누르세요.",idx:a.idx}; }
+  if(weak&&home){ const k=castlesOf(1).filter(k=>k.garrison>=650&&!armyAt(k.idx)).sort((a,b)=>(D[a.idx]??999)-(D[b.idx]??999))[0]; if(k&&S.armies.filter(a=>a.owner===1).length<4) return {t:"성에서 새 부대를 내보내세요.",idx:k.idx,btn:"出"}; if(canPay(1,RECRUIT.gold,RECRUIT.food)){ const h=castlesOf(1).filter(k=>!armyAt(k.idx)).sort((a,b)=>(D[a.idx]??999)-(D[b.idx]??999))[0]||home; return {t:"병력이 모자랍니다. 성에서 병사를 모으세요.",idx:h.idx,btn:"兵"}; } }
+  return end; }
+const gdM={}; function gdP(a,i){ const D=defenseInfo(a,i), k=[a.id,a.troops,i,D.troops,D.wall].join(); return gdM[k]??(gdM[k]=predict(a,i,"full").p); }
+function gdRun(){ if(!GD.on()){ if(GD.key){ GD.key=""; GD.target=null; document.getElementById("btnEnd").classList.remove("tglow"); } GD.target=null; GD.btn=null; return null; } const s=gdStep(); GD.target=s.idx??null; GD.btn=s.btn||null; document.getElementById("btnEnd").classList.toggle("tglow",!!s.end); const key=s.t+s.idx+S.turn; if(GD.key!==key){ GD.key=key; if(s.idx!=null&&!S.selected) setTimeout(()=>{ if(GD.target===s.idx&&!document.querySelector("#modal.show,#scene.show,#sortie.show,#mission.show,#city.show")) tutFocus(s.idx); },60); } return s; }
 // ---------------- 확대·이동 (마우스·터치 공용) ----------------
 function setupPanZoom(){
   const svg=document.getElementById("map"); const pts=new Map(); let last=null, pinch=null, moved=0;
   const k=()=>Math.max(VIEW.w/svg.clientWidth, VIEW.h/svg.clientHeight);
   const full=()=>({w:SZ*SQ*(W+0.5)+20, h:SZ*1.5*(H-1)+SZ*2+20});
-  const clamp=()=>{ const F=full(); VIEW.w=Math.min(F.w*1.05,Math.max(F.w*0.3,VIEW.w)); VIEW.h=VIEW.w*F.h/F.w;
+  const clamp=()=>{ const F=full(); VIEW.w=Math.min(F.w*1.05,Math.max(F.w*0.2,VIEW.w)); VIEW.h=VIEW.w*F.h/F.w;
     VIEW.x=Math.min(F.w-VIEW.w*0.3,Math.max(-VIEW.w*0.7+F.w*0.0,VIEW.x)); VIEW.y=Math.min(F.h-VIEW.h*0.3,Math.max(-VIEW.h*0.7,VIEW.y)); };
   const zoomAt=(f,cx,cy)=>{ const r=svg.getBoundingClientRect(); const kk=k(); const mx=VIEW.x+(cx-r.left)*kk, my=VIEW.y+(cy-r.top)*kk;
     VIEW.w*=f; VIEW.h*=f; clamp(); const k2=k(); VIEW.x=mx-(cx-r.left)*k2; VIEW.y=my-(cy-r.top)*k2; clamp();
@@ -3067,13 +3135,13 @@ function renderSide(){ sideState(); document.body.classList.toggle("nosel",!S.se
     h+=`<div class="row"><span>소속</span><span>${k.owner?fname(k.owner):"중립"}</span></div>`;
     h+=`<div class="row"><span>수비대</span><span>${fmt(k.garrison)}명</span></div>`;
     h+=`<div class="row"><span>민심</span><span class="${k.order<25?'loy-low':''}">${k.order} ${k.order>=80?"안정":k.order>=50?"평온":k.order>=25?"불만":"반란 위험"}</span></div>`;
-    h+=`<div class="row"><span>시설 (${k.slots.length}/3)</span><span>${k.slots.map(b=>BUILDINGS[b].name).join(", ")||"없음"}</span></div>`;
+    h+=`<div class="row"><span>건물</span><span>${Object.keys(BUILDINGS).filter(b=>BLV(k,b)).map(b=>BUILDINGS[b].name+" "+BLV(k,b)).join(", ")||"없음"}</span></div>`;
     if(own){
       const cp=S.fac[1].cp;
       h+=`<h3>명령 (명령력 1)</h3><div class="btns">`;
-      h+=`<button id="btnRecruit" ${cp<1||!canPay(1,RECRUIT.gold,RECRUIT.food)?"disabled":""}>징병 +${RECRUIT.men+(k.slots.includes("barracks")?150:0)}명<br><small>금 ${RECRUIT.gold} · 식량 ${RECRUIT.food}</small></button>`;
+      h+=`<button id="btnRecruit" ${cp<1||!canPay(1,RECRUIT.gold,RECRUIT.food)?"disabled":""}>징병 +${recruitN(k)}명<br><small>금 ${RECRUIT.gold} · 식량 ${RECRUIT.food}</small></button>`;
       h+=`<button id="btnSearch" ${cp<1||!canPay(1,SEARCH_COST)?"disabled":""}>인재 탐색<br><small>금 ${SEARCH_COST} · 성공률 55%</small></button></div>`;
-      if(k.slots.length<3){ h+=`<div class="btns">`; for(const b in BUILDINGS){ h+=`<button data-b="${b}" ${cp<1||!canPay(1,bCost(1,b))?"disabled":""}>${BUILDINGS[b].name} 건설<br><small>금 ${bCost(1,b)} · ${BUILDINGS[b].desc}</small></button>`; } h+=`</div>`; }
+      if(feat("build")) h+=`<div class="btns"><button id="btnCity">성 안 보기<br><small>건물을 짓고 키웁니다</small></button></div>`;
       const a=armyAt(k.idx); if(a) h+=`<p class="small">이 성에 주둔한 부대를 고르려면 성 칸을 한 번 더 누르세요.</p>`;
     }
   } else {
@@ -3094,6 +3162,7 @@ function renderSide(){ sideState(); document.body.classList.toggle("nosel",!S.se
   const sg=document.getElementById("selGen"); if(sg) sg.onchange=()=>{ if(sg.value!==""){ assign(gen(+sg.value),army(sel.id)); render(); } };
   const ub=document.getElementById("btnUnassign"); if(ub) ub.onclick=()=>{ const a=army(sel.id); const g=gen(a.gen); g.army=null; a.gen=null; render(); };
   const br=document.getElementById("btnRecruit"); if(br) br.onclick=()=>{ const k=castleAt(sel.idx); const m=doRecruit(1,k); if(m){S.fac[1].cp--; log(`${k.name}에서 ${m}명을 징병했다. (민심 -5)`);} render(); };
+  const bc=document.getElementById("btnCity"); if(bc) bc.onclick=()=>openCity(castleAt(sel.idx));
   const bs=document.getElementById("btnSearch"); if(bs) bs.onclick=()=>{ S.fac[1].cp--; const g=doSearch(1);
     if(g){ modal(`<h2>인재 등용</h2><h3>${g.name}</h3><p class="quote">"${g.line}"</p>${genCard(g)}<div class="opts"><button id="ok">함께 천하를 도모하자</button></div>`,b=>b.querySelector("#ok").onclick=()=>{closeModal();render();},"才"); }
     else { log(g===false?"인재를 찾지 못했다.":"남은 재야 인재가 없다."); } render(); };
@@ -3309,7 +3378,7 @@ function storyStrength(owner,role,gname){ // 전투 세기 배율 (자동·직�
   if(owner===1){ if(role==="atk") m*=1+(fx.atk||0)/100; else m*=1+(fx.def||0)/100; m*=1+(fx.myMorale||0)/200; }
   else m*=1+(fx.enemyMorale||0)/200;
   return m; }
-const TUNE={"1-1": {"f": 1.5}, "1-2": {"f": 0.9, "m": "cp"}, "1-3": {"f": 2.0}, "1-4": {"f": 2.2}, "1-5": {"f": 1.55, "p": [0.9, 1]}, "1-6": {"f": 2.5}, "1-7": {"f": 2.3}, "1-8": {"f": 2.8}, "1-9": {"f": 2.6}, "2-1": {"f": 1.4}, "2-2": {"f": 1.6}, "2-3": {"f": 2.0}, "2-4": {"f": 1.6}, "2-5": {"f": 2.0}, "2-6": {"f": 2.2, "p": [0.9, 1.2]}, "2-7": {"f": 2.6}, "2-8": {"f": 1.0, "m": "e1"}, "2-9": {"f": 1.9}, "3-1": {"f": 1.8}, "3-2": {"f": 1.7}, "3-3": {"f": 1.8}, "3-4": {"f": 2.7}, "3-5": {"f": 1.7}, "4-1": {"f": 2.2}, "3-6": {"f": 1.6}, "3-7": {"f": 1.4}, "3-8": {"f": 1.7}, "3-9": {"f": 2.2}, "1-10": {"f": 1.6}, "2-10": {"f": 2.0}, "3-10": {"f": 2.0}}; // 장별 난이도: f 적 병력 배율, d 적 등장 늦추기, p 계책별 추가 배율
+const TUNE={"1-1": {"f": 1.5}, "1-2": {"f": 0.9, "m": "cp"}, "1-3": {"f": 2.0}, "1-4": {"f": 2.2}, "1-5": {"f": 1.55, "p": [0.9, 1]}, "1-6": {"f": 2.5}, "1-7": {"f": 2.3}, "1-8": {"f": 2.8}, "1-9": {"f": 2.6}, "2-1": {"f": 1.4}, "2-2": {"f": 1.6}, "2-3": {"f": 2.0}, "2-4": {"f": 1.6}, "2-5": {"f": 2.0}, "2-6": {"f": 2.2, "p": [0.8, 1.2]}, "2-7": {"f": 2.6}, "2-8": {"f": 1.0, "m": "e1"}, "2-9": {"f": 1.9}, "3-1": {"f": 1.8}, "3-2": {"f": 1.7}, "3-3": {"f": 1.8}, "3-4": {"f": 2.7}, "3-5": {"f": 1.7}, "4-1": {"f": 2.2}, "3-6": {"f": 1.6}, "3-7": {"f": 1.4}, "3-8": {"f": 1.7, "p": [0.9, 0.72]}, "3-9": {"f": 2.2}, "1-10": {"f": 1.6, "p": [0.8, 1]}, "2-10": {"f": 2.0}, "3-10": {"f": 2.0}}; // 장별 난이도: f 적 병력 배율, d 적 등장 늦추기, p 계책별 추가 배율
 function tuneOf(){ return S&&S.story&&TUNE[S.story.oid+'-'+(S.story.n+1)]||{}; }
 function foeN(c,n){ const t=tuneOf(); return scaleN(c,n*(t.f||1)); }
 function scaleN(c,n){ return Math.round(n*(c.sc||1)/10)*10; }
@@ -3342,7 +3411,7 @@ function storyStart(n,hidden){
   (c.gensGone||[]).forEach(nm=>{ const g=find(nm); if(g) g.fac=-1; });
   (c.foes||[]).forEach(fo=>{ const g=fo.gen&&find(fo.gen); if(g) g.fac=-1; });
   let at0=byId(tuneOf().m||c.main||hold[0]||c.own[0]).idx;
-  if(c.camp){ const o=byId(c.camp).idx, base=byId(c.own[0]).idx, D=pathMap(o), D2=pathMap(base); const cs=S.tiles.map((t,i)=>i).filter(i=>D[i]>=2&&D[i]<=4&&!castleAt(i)&&!TERRAIN[S.tiles[i].t].block&&TERRAIN[S.tiles[i].t].cost<3); cs.sort((x,y)=>D2[x]-D2[y]); at0=cs[0]; S.story.camp=at0; [at0,...neighbors(at0)].forEach(i=>{ if(!castleAt(i)&&!TERRAIN[S.tiles[i].t].block) S.tiles[i].owner=1; }); }
+  if(c.camp){ const o=byId(c.camp).idx, base=byId(c.own[0]).idx, D=pathMap(o), D2=pathMap(base); const cs=S.tiles.map((t,i)=>i).filter(i=>D[i]>=(c.win.survive||c.camp==="gg"?2:4)&&D[i]<=(c.win.survive||c.camp==="gg"?4:6)&&!castleAt(i)&&!TERRAIN[S.tiles[i].t].block&&TERRAIN[S.tiles[i].t].cost<3); cs.sort((x,y)=>D2[x]-D2[y]); at0=cs[0]; S.story.camp=at0; [at0,...neighbors(at0)].forEach(i=>{ if(!castleAt(i)&&!TERRAIN[S.tiles[i].t].block) S.tiles[i].owner=1; }); }
   const main=makeArmy(1,at0,Math.round(T*(hold.length?0.45:0.55))); assign((c.lead&&find(c.lead))||S.gens.find(g=>g.fac===1&&g.ruler),main);
   if(T>=1400){ const nd=(c.second&&find(c.second))||S.gens.filter(g=>g.fac===1&&!g.ruler&&g.army==null).sort((p,q)=>q.mu+q.tong-p.mu-p.tong)[0]; const spot=neighbors(at0).find(i=>S.tiles[i].owner===1&&!armyAt(i)&&!castleAt(i)&&!TERRAIN[S.tiles[i].t].block); if(nd&&spot!=null){ const a2=makeArmy(1,spot,Math.round(T*0.2)); assign(nd,a2); } }
   S.fac[1].gold=scaleN(c,c.gold); S.fac[1].food=scaleN(c,c.food);
@@ -3672,6 +3741,7 @@ function dmgCalc(att,def,o){ o=o||{}; const U=UNIT[att.type], V=UNIT[def.type];
   if(att.mo>=80) mul(1.1,"사기 높음"); if(att.mo<30) mul(0.85,"동요");
   if(def.defending&&(sd==="front"||def.square)) mul(0.7,"방어 태세"); if(def.routed) mul(1.2,"패주 추격");
   if(att.side==="L") m*=B.unsup;
+  m*=1+forgeOf(att.side==="L"?B.a.owner:B.D.owner);
   if(S.story){ const w=x=>x.side==="L"?[B.a.owner,B.ag&&B.ag.name]:[B.D.owner,B.dg?B.dg.name:B.D.k&&B.D.k.gname]; const [ao,an]=w(att),[dO,dn]=w(def); m*=storyStrength(ao,"atk",an)/storyStrength(dO,"def",dn); }
   return {dmg:Math.max(1,Math.round(base*m*(o.avg?1:0.95+Math.random()*0.1))), notes}; }
 function inside(s){ return B.siege&&s.side==="R"&&(s.x>8||onWall(s)); }
@@ -3748,7 +3818,7 @@ function btBuild(){ const T=document.getElementById("tac"); T.innerHTML=`<svg xm
   <div class="bt-app"><header class="bt-header"><section class="bt-faction" id="btL"></section><section class="bt-track"><div class="bt-round"></div><div class="bt-order" aria-label="행동 순서"></div></section><section class="bt-faction enemy" id="btR"></section></header>
    <main class="bt-main"><div class="bt-view3" aria-label="전장"></div><div class="bt-tags"></div><div class="bt-cam"><button type="button" data-v="in" aria-label="확대">＋</button><button type="button" data-v="out" aria-label="축소">－</button><button type="button" data-v="all">전체</button></div><aside class="bt-forecast" aria-label="전투 예고" style="display:none"></aside></main>
    <footer class="bt-footer"><section class="bt-unit-card"></section><div class="bt-hint"></div><nav class="bt-actions" aria-label="전투 명령"></nav></footer></div>`;
-  V3=new Board3D(el(".bt-view3"),{cells:B.cells,siege:B.siege,season:season(S.turn),wx:B.wx,mood:B.siege&&S.tiles[B.ti].t==="."?"plain":MOOD_OF[S.tiles[B.ti].t]||(B.siege?moodNear(B.ti):"plain"),seed:B.ti*31+S.turn,mobile:isMob(),hill:TAC_HILL,dO:B.dO,color:facColor,imgUrl:unitImg,round:()=>B?B.round:0,phase:()=>B?B.phase:"",isOpen:k=>!!(B&&B.hl&&B.hl[k]),onPick:(x,y)=>{ if(B) tacClick(x,y); },onHover:k=>{ if(!B) return; if(k){ const [x,y]=k.split(",").map(Number); tacHover(x,y); } else { hideCard(); clearThreat(); clearPath(); } },onFrame:placeTags});
+  V3=new Board3D(el(".bt-view3"),{cells:B.cells,siege:B.siege,season:season(S.turn),wx:B.wx,mood:B.siege&&S.tiles[B.ti].t==="."?"plain":MOOD_OF[S.tiles[B.ti].t]||(B.siege?moodNear(B.ti):"plain"),seed:B.ti*31+S.turn,mobile:isMob(),hill:TAC_HILL,dO:B.dO,aO:B.a.owner,color:facColor,imgUrl:unitImg,round:()=>B?B.round:0,phase:()=>B?B.phase:"",isOpen:k=>!!(B&&B.hl&&B.hl[k]),onPick:(x,y)=>{ if(B) tacClick(x,y); },onHover:k=>{ if(!B) return; if(k){ const [x,y]=k.split(",").map(Number); tacHover(x,y); } else { hideCard(); clearThreat(); clearPath(); } },onFrame:placeTags});
   el(".bt-cam").querySelectorAll("button").forEach(b=>b.onclick=()=>{ if(b.dataset.v==="all") V3.reset(); else V3.zoom=Math.max(.75,Math.min(2,V3.zoom*(b.dataset.v==="in"?1.25:.8))); }); }
 function moodNear(ti){ const c={}; neighbors(ti).forEach(i=>{ const m=MOOD_OF[S.tiles[i].t]||"plain"; c[m]=(c[m]||0)+1; }); return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||"plain"; }
 function paintCells(){ if(!V3||!B) return; const dep=B.phase==="deploy", st=dep?null:cur(), mine=!dep&&isHumanTurn(); const H={}; if(!B.siege) H[TAC_HILL]="hill";
@@ -3855,6 +3925,7 @@ function tacNext(){ if(!B||B.over) return; while(B.qi<B.queue.length&&B.queue[B.
   if(st.stun&&st.stun>=B.round){ tacSay(`${UNIT[st.type].name}이 혼란에 빠져 움직이지 못한다`); st.acted=true; B.qi++; tacRender(); return after(380,tacNext); }
   tacRender(); if(B.ctrl[st.side]!=="human"||B.auto) tacAI(st); }
 function tacFinish(win,why){ if(!B||B.over) return; B.over=true; B.busy=false; const fled=why==="flee"; const sumN=(sd,k)=>B.stacks.filter(x=>x.side===sd).reduce((t,x)=>t+Math.max(0,x[k||"n"]),0); let aLeft=sumN("L"); const dLeft=sumN("R"); if(fled) win=false; if(fled) aLeft=Math.round(aLeft*0.75); const lost=Math.max(0,B.a.troops-aLeft), dLost=Math.max(0,B.D.troops-dLeft); const wn=win&&why!=="dusk";
+  if(win&&B.siege&&V3) V3.burn(20);
   const r={win, aLost:lost, dLost:win?B.D.troops:dLost, fled, dusk:why==="dusk", dLeft:why==="dusk"&&win?dLeft:0}; const bye=()=>{ const cb=B.done; document.getElementById("tac").classList.remove("show"); if(V3){ V3.dispose(); V3=null; } document.getElementById("tac").innerHTML=""; B=null; cb(r); }; if(B.fast) return bye();
   tacRender(); if(B.ctrl.L!=="human") return setTimeout(bye,900); (win?sfx.capture:sfx.bad)(); setTimeout(()=>{ if(B) showEnd(win,why,lost,dLost,bye); },why==="dusk"?1100:700); if(why==="dusk"){ el(".bt-app").classList.add("is-dusk"); V3.dusk(); tacSay(pickSay("dusk")); } }
 function titles(win){ const t=[], a=B.stat.L; if(a.rear>=2) t.push(["배후의 칼","후방 공격 2회 이상"]); if(a.zoc>=2) t.push(["철벽의 방패","창병 저지 2회 이상"]); if(a.charge>=2) t.push(["질풍의 말발굽","긴 돌격 2회 이상"]); if(a.gate) t.push(["파문의 공신","성문 파괴"]); if(!B.siege&&hillHolder()==="L") t.push(["고지의 주인","가운데 언덕 차지"]); if(win&&!B.wav.L) t.push(["불굴의 대열","한 번도 흔들리지 않고 승리"]); return t; }
@@ -4175,7 +4246,7 @@ function recommend(){
   }
   const k0=castlesOf(1)[0];
   if(k0 && canPay(1,RECRUIT.gold,RECRUIT.food) && troopsOf(1)<1500) return {key:"idle", text:`${k0.name}에서 병사를 모으세요(兵 징병)`, idx:k0.idx};
-  if(feat("build") && k0 && k0.slots.length<3 && canPay(1,150)) return {key:"idle", text:`${k0.name}에 시설을 지으세요(建 건설)`, idx:k0.idx};
+  if(feat("build") && k0 && k0.slots.length<6 && canPay(1,150)) return {key:"idle", text:`${k0.name}을 눌러 성 안에 건물을 지으세요`, idx:k0.idx};
   if(feat("improve")){ const t=S.tiles.findIndex((t,i)=>t.owner===1&&!t.castle&&!t.imp&&!t.build&&IMPROVE.farm.on.includes(t.t)); if(t>=0&&canPay(1,IMPROVE.farm.cost)) return {key:"idle", text:"빈 내 땅을 눌러 농지를 개간하세요(耕)", idx:t}; }
   return {key:"noCp", text:"턴 종료를 누르세요", btn:"#btnEnd"};
 }
@@ -4232,7 +4303,7 @@ const TUT_STEPS=[
   {t:"① 부대 고르기", seal:"軍", p:["붉은 고리로 빛나는 곳이 {군주}의 부대(800명)입니다. 부대 아래 나오는 버튼은 지금은 누르지 마세요."], doText:"빛나는 부대를 누르세요", tgt:()=>{const a=S.armies.find(x=>x.owner===1); return a&&a.idx;}, wait:"selectArmy"},
   {t:"② 행군해서 땅 차지하기", seal:"進", p:["<b>초록 칸</b>은 내 땅으로 이동, <b>금빛 점선 칸</b>은 주인 없는 땅이에요. 금빛 칸으로 가면 그 땅에 깃발을 꽂습니다. 휴대폰은 한 번 누르면 길이 보이고, 한 번 더 누르면 출발해요.","이동·점령은 명령력 1점을 씁니다."], doText:"빛나는 금빛 점선 칸을 누르세요", tgt:tutCapture, wait:"move"},
   {t:"③ 땅 개척하기", seal:"耕", p:["내 땅을 누르면 아래에 <b>지을 수 있는 것</b>이 나옵니다.","耕 농지(식량↑) · 道 도로(빨리 이동) · 樓 망루(방어·경보) · 鑛 채광장(금↑). 공사는 다음 턴에 끝나요."], doText:"빛나는 내 땅을 누른 뒤 <b>耕 농지</b>를 누르세요", tgt:tutPlainTile, btn:"耕", wait:"improve"},
-  {t:"④ 성에서 병사 모으기", seal:"兵", p:["성을 누르면 성 명령이 뜹니다. 兵 징병(+300명), 建 성 시설 짓기, 才 재야 인재 찾기."], doText:"빛나는 <b>{본성}</b>을 누른 뒤 <b>兵 징병</b>을 누르세요", tgt:()=>{const k=castlesOf(1)[0]; return k&&k.idx;}, btn:"兵", wait:"recruit"},
+  {t:"④ 성에서 병사 모으기", seal:"兵", p:["성을 누르면 성 명령이 뜹니다. 兵 징병(+300명), 建 성 안에 건물 짓기, 才 재야 인재 찾기."], doText:"빛나는 <b>{본성}</b>을 누른 뒤 <b>兵 징병</b>을 누르세요", tgt:()=>{const k=castlesOf(1)[0]; return k&&k.idx;}, btn:"兵", wait:"recruit"},
   {t:"⑤ 턴 넘기기", seal:"季", p:["명령력을 다 쓰거나 할 일을 마치면 턴을 넘깁니다. 그동안 중원·서령도 움직이고, 계절이 바뀌며 금과 식량이 들어옵니다."], doText:"<b>턴 종료</b>를 누르세요", glow:"#btnEnd", wait:"endTurn"},
   {t:"⑥ 공사 완료!", seal:"成", p:["한 턴이 지나 농지가 완성됐어요. 이제 그 땅에서 식량이 더 나옵니다.","부대 옆에 <b>붉은 테두리 칸</b>이 보이면 적이나 성을 공격할 수 있어요(명령력 2). 작전(전면·포위·우회·철수)을 고르면 이길 확률을 미리 보여 줍니다."], next:true, tgt:()=>{ const i=S.tiles.findIndex(t=>t.owner===1&&t.imp==="farm"); return i>=0?i:null; }},
   {t:"⑦ 이기는 법", seal:"勝", p:["다른 두 세력을 모두 멸망시킬 때까지 싸웁니다. 세력의 성을 모두 빼앗으면 그 세력은 멸망합니다.","성과 이어지지 않은 땅(斷 표시)은 보급이 끊겨 약해지니 길을 이어 두세요. 장수의 충성도 살피세요."], next:true, last:true, tgt:()=>{const k=S.castles.find(c=>c.capital); return k&&k.idx;}}
@@ -4277,7 +4348,7 @@ function tutGuardTile(i){
 function tutFilter(items){ const st=tutWaitStep(); if(!st) return items;
   const allow=st.wait==="improve"?["耕"]:st.wait==="recruit"?["兵","城"]:[];
   return items.map(it=>allow.includes(it.ch)?it:{...it, off:true, tip:"배우는 중: 지금은 안내에 나온 버튼만 누를 수 있어요"}); }
-function tutMarkButtons(box){ if(!TUT.on||!TUT.btn) return; box.querySelectorAll(".rb").forEach(b=>{ const c=b.querySelector(".ch"); const v=(c.querySelector("img")||{}).alt||c.textContent; if(v===TUT.btn||(TUT.btn==="兵"&&v==="城")) b.classList.add("tglow"); }); }
+function tutMarkButtons(box){ if(GD.on()){ const q=gdStep(); if(q.btn) box.querySelectorAll(".rb").forEach(b=>{ const c=b.querySelector(".ch"), v=(c.querySelector("img")||{}).alt||c.textContent; if(v===q.btn||(v==="城"&&/[兵建出]/.test(q.btn))) b.classList.add("tglow"); }); } if(!TUT.on||!TUT.btn) return; box.querySelectorAll(".rb").forEach(b=>{ const c=b.querySelector(".ch"); const v=(c.querySelector("img")||{}).alt||c.textContent; if(v===TUT.btn||(TUT.btn==="兵"&&v==="城")) b.classList.add("tglow"); }); }
 function tutBlockEnd(){ if(!TUT.on) return false; const st=TUT_STEPS[TUT.step]; if(st && st.wait && st.wait!=="endTurn"){ const el=document.getElementById("coach"); el.style.animation="none"; void el.offsetWidth; el.style.animation="popb .3s ease-out both"; log("먼저 안내에 따라 해 보세요. (그만 배우기를 누르면 자유롭게 할 수 있어요)"); return true; } return false; }
 
 // ---------------- 효과음 (Web Audio 합성) ----------------
@@ -4302,7 +4373,7 @@ function toggleSound(){ SFX.on=!SFX.on; try{ localStorage.setItem("chd_sound",SF
 const SAVE_KEY={story:"chd_save_story",free:"chd_save_free"};
 (()=>{ try{ const t=localStorage.getItem("chd_save_v3"); if(!t) return; const d=JSON.parse(t), k=SAVE_KEY[d&&d.story?"story":"free"]; if(!localStorage.getItem(k)) localStorage.setItem(k,t); localStorage.removeItem("chd_save_v3"); }catch(e){} })(); // 예전 저장 옮기기
 function saveGame(){ if(TUT.on) return; try{ const d=JSON.parse(JSON.stringify(S,(k,v)=>k==="fx"?[]:v)); d.at=Date.now(); localStorage.setItem(SAVE_KEY[S.story?"story":"free"],JSON.stringify(d)); }catch(e){} }
-function loadSave(m){ if(!m){ const a=loadSave("story"), b=loadSave("free"); return a&&b?((a.at||0)>=(b.at||0)?a:b):a||b; } try{ const t=localStorage.getItem(SAVE_KEY[m]); if(!t) return null; const d=JSON.parse(t); return d&&d.tiles&&!d.over?d:null; }catch(e){ return null; } }
+function loadSave(m){ if(!m){ const a=loadSave("story"), b=loadSave("free"); return a&&b?((a.at||0)>=(b.at||0)?a:b):a||b; } try{ const t=localStorage.getItem(SAVE_KEY[m]); if(!t) return null; const d=JSON.parse(t); return d&&d.tiles&&d.tiles.length===W*H&&!d.over?d:null; }catch(e){ return null; } }
 function clearSave(){ try{ localStorage.removeItem(SAVE_KEY[S&&S.story?"story":"free"]); }catch(e){} }
 // ---------------- 인트로·시작 화면 ----------------
 let MODE=null; // "story" | "free" : 시작 화면에서 고른 방식
@@ -4374,7 +4445,7 @@ function titleShow(sv){
    ${["story","free"].map(m=>{ const d=SV[m]; if(!d) return ""; const f=d.story&&d.story.oid===4?{name:"구국 금군"}:BASE_FAC[d.pick||1]; return `<button type="button" class="ttl-btn ${d===sv?"is-selected":""}" data-a="${m==="story"?"contS":"contF"}"><strong>${m==="story"?"스토리 이어하기":"자유 모드 이어하기"}</strong><span class="ttl-desc">${f.name}, ${d.story?(d.story.oid===4?"숨은 결말":`제${d.story.n+1}장`)+", ":""}${year(d.turn)}년차 ${season(d.turn)}</span></button>`; }).join("")}
    <button type="button" class="ttl-btn ${sv?"":"is-selected"}" data-a="story"><strong>스토리 모드</strong><span class="ttl-desc">한 군주의 이야기를 10장에 걸쳐 따라갑니다</span></button>
    <button type="button" class="ttl-btn" data-a="free"><strong>자유 모드</strong><span class="ttl-desc">빈 대륙에서 시작해 나만의 방식으로 천하를 통일합니다</span></button>
-   <div class="ttl-small"><button type="button" data-a="tut">배우기</button><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">시험판 v1.12.3</footer>`;
+   <div class="ttl-small"><button type="button" data-a="tut">배우기</button><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">시험판 v1.13</footer>`;
   document.body.append(v);
   const bye=()=>{ document.removeEventListener("keydown",tk); v.style.transition="opacity .5s"; v.style.opacity=0; v.style.pointerEvents="none"; setTimeout(()=>v.remove(),520); };
   const fresh=(m)=>{ const go=()=>{ MODE=m; bye(); closeModal(); newGame(); showPrologueOnce(); }; go(); };
