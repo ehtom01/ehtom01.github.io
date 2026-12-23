@@ -1511,6 +1511,57 @@ body.mo #tac .bt-main:has(.bt-deploy) ~ .bt-footer :is(.bt-actions,.bt-unit-card
 @media(min-width:1700px) and (min-height:900px){#scene{--sc-portrait:min(660px,54vh)}}
 @media(max-width:600px) and (orientation:portrait){#scene{--sc-portrait:min(240px,34dvh)}}
 @media(max-height:480px) and (orientation:landscape){#scene{--sc-portrait:170px}}
+/* v1.12.2 글자 읽기 규격 (GPT 설계, 클래스 이름은 게임에 맞춤) */
+:root{--fr:"Gowun Dodum","Malgun Gothic","Apple SD Gothic Neo",sans-serif;--ft:"Song Myung","Batang",serif;--im:#29241E;--is:#554A3D;--ir:#842E24;--lm:#FFF8EC;--ls:#E4D7C3}
+#box,#side,#top,#bottom,#hint,#advisor,#tac,.fcard,.gen,.abar{font-family:var(--fr)!important;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:auto}
+#box{color:var(--im)!important;font-size:16px!important;line-height:1.55!important}
+body:not(.mo) #box{width:min(720px,calc(100vw - 40px))!important;max-width:720px!important;box-sizing:border-box!important}
+#box h2,#box h3{font-family:var(--ft)!important;font-weight:400!important;line-height:1.4!important}#box h2{font-size:26px!important;color:var(--im)}#box h3{font-size:20px!important}
+#box :is(p,li,td,th){font-family:var(--fr)!important;font-size:16px!important;line-height:1.55!important}#box :is(p,li,td){color:var(--im)}
+#box :is(p.small,li.small,div.small,span.small,.small,small,.muted){font-family:var(--fr)!important;font-size:15px!important;line-height:1.5!important;opacity:1!important}#box :is(.small,.muted,small){color:var(--is)}
+#box .small b{color:var(--im)}
+:is(#box,#side) .tag{font-family:var(--fr)!important;font-size:14px!important;font-weight:700!important;color:var(--ir)!important;border-color:var(--ir)!important;line-height:1.35!important;white-space:nowrap}
+#box button{font-family:var(--fr)!important;font-size:16px!important;line-height:1.45!important;color:var(--im)}
+#box :is(.opts,.chsel) button b{font-family:var(--fr)!important;font-size:16px!important;font-weight:700!important}
+#box .opts button:not(.primary):not(:disabled){color:var(--im)!important;font-weight:700!important}#box .opts button:not(.primary) small{color:var(--is)!important;font-weight:400!important}
+#box button.primary,#box button.primary :is(b,span,small,.small){color:#FFF9EF!important;opacity:1!important}#box button.primary{font-weight:700!important}
+#box button:disabled{color:#4A4036!important;opacity:1!important;filter:none!important;background:#E3DAC8!important;border-color:#A79A84!important}#box button:disabled :is(b,span,small){color:#4A4036!important;opacity:1!important}
+#box .fcard,#box .fcard:not(.on){opacity:1!important;filter:none!important;color:var(--im)!important}
+#box .fcard:not(.on) .fpf{opacity:.6!important;filter:saturate(.4)!important}
+#box .fcard .fch{font-family:var(--ft)!important;font-size:18px!important;color:#FFF8EC!important}
+#box .fcard .fnm{font-family:var(--ft)!important;font-size:22px!important;line-height:1.3!important;color:var(--im)!important}#box .fcard .fnm small{font-family:var(--ft)!important;font-size:15px!important;color:var(--is)!important}
+#box .fcard :is(.fnick,.fdiff){font-size:15px!important;line-height:1.4!important;color:var(--is)!important;letter-spacing:0!important}#box .fcard.on :is(.fnick,.fdiff){color:var(--im)!important}
+#box .gen,#side .gen{font-size:16px!important;line-height:1.45!important;color:var(--im)!important}:is(#box,#side) .gen .nm{font-family:var(--ft)!important;font-size:19px!important}
+#side{color:var(--im)!important}#side h3{font-size:19px!important;font-weight:400!important;line-height:1.4!important}
+#side :is(p,.row,li){font-family:var(--fr)!important;font-size:15px!important;line-height:1.55!important}#side :is(p,li){color:var(--im)}
+#side .gen,#side .gen div,#side .gen span:not(.tag){font-size:15px!important}#side .gen .nm{font-size:18px!important}
+#side :is(.muted,.small,small){font-family:var(--fr)!important;font-size:14px!important;color:var(--is)!important;line-height:1.5!important;opacity:1!important}#side :is(button,select){font-family:var(--fr)!important;font-size:15px!important}
+#top .res :is(small,.lbl){font-size:14px!important;color:var(--ls)!important;opacity:1!important}#top .res>span{font-size:15px}#top button{font-family:var(--fr)!important;font-size:15px!important}
+#log div,#hint{font-family:var(--fr)!important;font-size:14px!important;color:var(--ls)!important;opacity:1!important}
+#advisor .an{font-family:var(--ft)!important;font-size:19px!important}#advisor :is(small,.ach){font-family:var(--fr)!important;font-size:14px!important;color:var(--ls)!important;opacity:1!important}
+#advisor :is(.ag,.ag b,p){font-family:var(--fr)!important;font-size:15px!important;line-height:1.5!important}#advisor .arec{font-family:var(--fr)!important;font-size:15px!important;font-weight:700!important;color:#FFF9EF!important;line-height:1.4!important}
+#scrollv .head{font-size:20px!important;color:#38291B!important}#scrollv .ln{font-weight:700!important;color:#302318!important}#scrollv :is(.pg,.foot,.foot button){font-family:var(--fr)!important;font-size:15px!important;color:var(--ls)!important}
+#tac :is(.bt-general,.bt-unit-card p,.bt-hint){font-size:14px!important;color:var(--ls)!important;opacity:1!important}
+#tac .bt-stats span:not(.off):not(.bt-diamonds),#tac :is(.bt-round,.bt-wx,.bt-cutbtn){font-size:14px!important;color:var(--lm)!important;opacity:1!important}#tac .bt-stats{font-size:14px!important}#tac .bt-diamonds,#tac .bt-diamonds *{font-size:14px!important}#tac .bt-stats .off{color:#8d8878!important}
+#tac .bt-order small{font-size:13px!important;font-weight:700!important;line-height:1.15!important;color:#FFF9EF!important}
+#tac .bt-btn{font-size:15px!important;font-weight:700!important}#tac .bt-btn:disabled,#tac .bt-btn:disabled *{color:#B9B09C!important}#tac .bt-btn:disabled{opacity:1!important}
+#disbar span{font-size:14px!important}.abar :is(.ahint,.lb,.sb,small){font-size:14px!important;opacity:1!important}
+body.mo #box h2{font-size:22px!important}body.mo #box h3{font-size:19px!important}body.mo #box .fcard .fnm{font-size:19px!important}body.mo #box .fcard .fch{font-size:16px!important}body.mo #box .fcard :is(.fnick,.fdiff){font-size:14px!important;line-height:1.35!important}body.mo #box .fcard .fnm small{font-size:14px!important}
+#coach,#coach :is(p,li,b,button){font-family:var(--fr)!important;font-size:15px!important;line-height:1.5!important;word-break:keep-all}#coach .ct{font-size:18px!important}#coach .no{font-size:14px!important}#coach button{font-weight:700!important}
+#box .fcard:not(.on) .fpf{opacity:.85!important;filter:saturate(.6)!important}
+#tac :is(.bt-name,.bt-general,.bt-stats){line-height:1.2!important}#tac em.mst{font-style:normal}
+body.mo #tac em.mst{display:none!important}body.mo #tac .bt-stats .bt-diamonds,body.mo #tac .bt-stats .bt-diamonds *{font-size:10px!important;letter-spacing:0!important}
+#tac .bt-btn span{font-size:14px!important}
+@media(max-height:480px) and (orientation:landscape){
+body.mo #box .opts:not(:has(button:nth-of-type(3))){flex-direction:row!important}body.mo #box .opts:not(:has(button:nth-of-type(3))) button{flex:1 1 0!important;margin:0!important}
+body.mo #box .fsel .fpf{height:58px!important}
+body.mo #scrollv .head{font-size:16px!important}body.mo #scrollv .ln{font-size:19px!important;line-height:1.6!important}
+body.mo #coach,body.mo #coach :is(p,li,b,button){font-size:14px!important;line-height:1.4!important}body.mo #coach p{margin:0 0 4px!important}
+body.mo #mapwrap #hud .abar .ahint{display:none!important}}
+.rb.off{opacity:.78!important}#side .btns button:disabled{opacity:.8!important}#top button:disabled,#mission button:disabled,#sortie button:disabled{opacity:.7!important}
+@media(max-height:480px) and (orientation:landscape){body.mo:has(#coach:not(.hide)) #hud #toast{left:auto!important;right:8px!important;transform:none!important;margin:0!important;max-width:calc(100vw - 330px)!important}}
+#side .row>span:last-child{white-space:nowrap;margin-left:8px}
+body:not(.mo) #box .wxrow{display:flex;align-items:center;gap:12px;margin:10px 0}body:not(.mo) #box .wxrow>b{font:400 24px/1 var(--ft);color:var(--ir)}body:not(.mo) #box .wxrow small{display:block}
 </style>
 
 </head>
@@ -2992,7 +3043,7 @@ function renderSide(){ sideState(); document.body.classList.toggle("nosel",!S.se
     h+=`<h3>${FACTIONS[1].name} · 군주 ${FACTIONS[1].ruler}</h3><p class="muted">${FACTIONS[1].intro}</p>`;
     if(S.turn<=3) h+=`<ul class="how">${GTXT.how.map(x=>`<li>${x}</li>`).join("")}</ul>`;
     h+=`<h3>세력 현황</h3>`;
-    for(const f of [1,2,3]){ const al=S.fac[f].alive; h+=`<div class="row"><span style="color:${FACTIONS[f].color};font-weight:700">■ ${FACTIONS[f].name}</span><span>${al?`성 ${castlesOf(f).length} · 병력 ${fmt(troopsOf(f))}`:"멸망"}</span></div>`; }
+    for(const f of [1,2,3]){ const al=S.fac[f].alive; h+=`<div class="row"><span style="font-weight:700"><i style="font-style:normal;color:${FACTIONS[f].color}">■</i> ${FACTIONS[f].name}</span><span>${al?`성 ${castlesOf(f).length} · 병력 ${fmt(troopsOf(f))}`:"멸망"}</span></div>`; }
     h+=`<p class="small">승리: 다른 두 세력을 모두 멸망시키면 천하 통일입니다. 성을 모두 잃으면 패배입니다.</p>`;
   } else if(sel.type==="army"){
     const a=army(sel.id); if(!a){S.selected=null; return renderSide();}
@@ -3070,7 +3121,7 @@ function openBattle(a,ti){
   <tr><td>병력</td><td>${fmt(a.troops)}</td><td>${fmt(D.troops)}</td></tr>
   <tr><td>장수</td><td>${g?g.name:"없음"}</td><td>${D.g?D.g.name:"없음"}</td></tr>
   <tr><td>보정</td><td>${connected(1).has(a.idx)?"보급 정상":"보급 끊김 ×0.75"}</td><td>${D.wall>1?`성벽 ×${D.wall.toFixed(2)}`:D.terr>1?`${TERRAIN[S.tiles[ti].t].name} ×${D.terr.toFixed(2)}`:"없음"}</td></tr></table>`;
-  { const pr0=predict(a,ti,"full"); const v=pr0.p>=0.65?["유리","#496B4C"]:pr0.p>=0.4?["호각","#A68A55"]:["불리","#A33B30"];
+  { const pr0=predict(a,ti,"full"); const v=pr0.p>=0.65?["유리","#496B4C"]:pr0.p>=0.4?["호각","#7A5F22"]:["불리","#A33B30"];
     const why=[]; if(a.troops>D.troops*1.3) why.push("병력이 우세합니다"); else if(D.troops>a.troops*1.1) why.push("적 병력이 더 많습니다");
     if(D.wall>1) why.push("적이 성벽 뒤에서 방어합니다"); else if(D.terr>1) why.push(`적이 ${TERRAIN[S.tiles[ti].t].name} 지형에서 방어합니다`);
     if(!connected(1).has(a.idx)) why.push("우리 보급이 끊겨 있습니다");
@@ -3414,9 +3465,9 @@ function storyCheck(){
   if(!S||!S.story||S.story.done||S.over) return;
   if(storySurrender()){ setTimeout(()=>{ if(S&&!S.over) render(); },0); }
   const c=CAMPAIGN[S.story.oid].ch[S.story.n]; const W=c.win; const byId=id=>S.castles.find(k=>k.id===id);
-  Object.entries(c.joins||{}).forEach(([id,nm])=>{ const g=S.gens.find(x=>x.name===nm); if(g&&g.fac!==1&&byId(id).owner===1){ g.fac=1; g.loy=80; log(`${nm}이(가) ${FACTIONS[1].name}에 합류했다!`,true); } });
+  Object.entries(c.joins||{}).forEach(([id,nm])=>{ const g=S.gens.find(x=>x.name===nm); if(g&&g.fac!==1&&byId(id).owner===1){ g.fac=1; g.loy=80; log(`${josa(nm,"이가")} ${FACTIONS[1].name}에 합류했다!`,true); } });
   if(c.waves){ const w=c.waves[S.turn-S.story.start]; if(w&&S.story.wave!==S.turn){ S.story.wave=S.turn; w.forEach(fo=>storySpawn({...fo,troops:foeN(c,fo.troops)})); toast("적의 증원군이 나타났다!"); } }
-  if(W.hold && W.hold.some(id=>byId(id).owner!==1)){ S.story.done=true; return storyLose(`${W.hold.map(id=>byId(id).name).filter((x,i)=>byId(W.hold[i]).owner!==1).join(", ")}을(를) 빼앗겼습니다.`); }
+  if(W.hold && W.hold.some(id=>byId(id).owner!==1)){ S.story.done=true; return storyLose(`${W.hold.map(id=>byId(id).name).filter((x,i)=>byId(W.hold[i]).owner!==1).join(", ").replace(/.+/,x=>josa(x,"을를"))} 빼앗겼습니다.`); }
   let ok=false;
   if(W.take) ok=W.take.every(id=>byId(id).owner===1);
   if(W.beat) ok=(W.take?ok:true)&&storyBeaten(c);
@@ -3689,7 +3740,7 @@ function walk(st,cells,cb){ if(!cells.length) return cb(); const [x,y]=cells.at(
 
 function tagOf(s){ if(s.tag) return s.tag; const d=s.tag=document.createElement("div"); d.className="bt-tag"; d.style.setProperty("--team",facColor(s.oid)); d.innerHTML=`<b>${UNIT[s.type].ch}</b><i>${s.n}</i><em></em><u><s></s></u>`; el(".bt-tags").append(d); return d; }
 function placeTags(v){ if(!B) return; const put=[]; const ord=B.stacks.map(s=>{ const u=v.units[s.id]; return [s,u&&!u.gone?v.project(u.x+u.off[0],u.z+u.off[1]+.36,0)[1]:0]; }).sort((a,b)=>a[1]-b[1]); for(const [s] of ord){ if(!s.tag) continue; const u=v.units[s.id]; if(s.n<=0||!u||u.gone){ s.tag.style.display="none"; continue; } let [x,y]=v.project(u.x+u.off[0],u.z+u.off[1]+.36,0); { const W=s.tagW||(s.tagW=s.tag.offsetWidth||58), H=s.tagH||(s.tagH=s.tag.offsetHeight||26); for(let g=0;g<4;g++){ const hit=put.find(q=>Math.abs(q[0]-x)<(q[2]+W)/2+1&&Math.abs(q[1]-y)<H+1); if(!hit) break; y=hit[1]+H+2; } put.push([x,y,W]); if(s.defending||s.routed) put.push([x,y+H*.75,W]); const vy=s.tagY==null?y:s.tagY+(y-s.tagY)*.35; s.tagY=Math.abs(vy-y)<.3?y:vy; y=s.tagY; } s.tag.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,0)`; } }
-function facHud(sd,g,oid,nm){ const pf=g&&facePf(g.name); const mo=B.morale[sd], cm=B.cmd[sd]; return `<img class="bt-portrait" src="${pf||"art/flag.webp"}" alt="${g?g.name:"수비대"}"><div class="bt-identity"><div class="bt-name">${nm}</div><div class="bt-general">${g?g.name:"수비대"} · ${fmt(alive(sd).reduce((t,x)=>t+x.n,0))}명</div><div class="bt-stats"><span>사기 <span class="bt-meter"><i style="width:${mo}%"></i></span> ${mo} ${moStatus(mo)}</span><span>군령 <span class="bt-diamonds">${"◆".repeat(cm)}<span class="off">${"◆".repeat(5-cm)}</span></span></span></div></div>`; }
+function facHud(sd,g,oid,nm){ const pf=g&&facePf(g.name); const mo=B.morale[sd], cm=B.cmd[sd]; return `<img class="bt-portrait" src="${pf||"art/flag.webp"}" alt="${g?g.name:"수비대"}"><div class="bt-identity"><div class="bt-name">${nm}</div><div class="bt-general">${g?g.name:"수비대"} · ${fmt(alive(sd).reduce((t,x)=>t+x.n,0))}명</div><div class="bt-stats"><span>사기 <span class="bt-meter"><i style="width:${mo}%"></i></span> ${mo}<em class="mst"> ${moStatus(mo)}</em></span><span>군령 <span class="bt-diamonds">${"◆".repeat(cm)}<span class="off">${"◆".repeat(5-cm)}</span></span></span></div></div>`; }
 let V3=null;
 const MOOD_OF={f:"forest",j:"forest",h:"hill",m:"hill",x:"hill",w:"marsh",r:"marsh",d:"waste"};
 function btBuild(){ const T=document.getElementById("tac"); T.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -3998,11 +4049,11 @@ function showSelect(cur){
     </button>`; };
   const F=BASE_FAC[cur], X=FSTORY[cur];
   modal(`<h2>${MODE==="story"?"스토리 모드 · ":MODE==="free"?"자유 모드 · ":""}진영 선택</h2><div class="fsel">${[1,2,3].map(card).join("")}</div>
-    <div class="fdesc" style="border-color:${F.color}"><h3 style="color:${F.color};margin:0 0 4px">${F.name} · 군주 ${F.ruler}</h3>
+    <div class="fdesc" style="border-color:${F.color}"><h3 style="color:${cur===2?"#765508":F.color};margin:0 0 4px">${F.name} · 군주 ${F.ruler}</h3>
     <p style="margin:0 0 6px">${X.intro}</p>
     <p class="small" style="margin:0 0 4px"><b>고유 능력 — ${X.ability.name}</b>: ${X.ability.desc}</p>
     <p class="small" style="margin:0">추천 이유: ${X.diffWhy}</p></div>
-    ${MODE==="story"?`<p class="small" style="margin:8px 0 0"><b>「${CAMPAIGN[cur].title}」</b> — ${CAMPAIGN[cur].ch.length}장으로 이어지는 이야기</p>`:""}<div class="opts"><button id="pick" class="primary">${F.name}(으)로 천하에 나선다</button><button id="home">시작 화면으로</button></div>`, b=>{
+    ${MODE==="story"?`<p class="small" style="margin:8px 0 0"><b>「${CAMPAIGN[cur].title}」</b> — ${CAMPAIGN[cur].ch.length}장으로 이어지는 이야기</p>`:""}<div class="opts"><button id="pick" class="primary">${josa(F.name,"으로")} 천하에 나선다</button><button id="home">시작 화면으로</button></div>`, b=>{
       b.querySelectorAll(".fcard").forEach(c=>c.onclick=()=>showSelect(+c.dataset.o));
       b.querySelector("#home").onclick=()=>{ closeModal(); titleShow(); }; b.querySelector("#pick").onclick=()=>{ setPlayer(cur); newGame(); VIEW.w=0; render(); renderLog(); closeModal(); if(MODE==="story"&&!(storyProg()[PICK]||0)) storyStart(0); else showFacPrologue(99); };
     },"選");
@@ -4323,7 +4374,7 @@ function titleShow(sv){
    ${["story","free"].map(m=>{ const d=SV[m]; if(!d) return ""; const f=d.story&&d.story.oid===4?{name:"구국 금군"}:BASE_FAC[d.pick||1]; return `<button type="button" class="ttl-btn ${d===sv?"is-selected":""}" data-a="${m==="story"?"contS":"contF"}"><strong>${m==="story"?"스토리 이어하기":"자유 모드 이어하기"}</strong><span class="ttl-desc">${f.name}, ${d.story?(d.story.oid===4?"숨은 결말":`제${d.story.n+1}장`)+", ":""}${year(d.turn)}년차 ${season(d.turn)}</span></button>`; }).join("")}
    <button type="button" class="ttl-btn ${sv?"":"is-selected"}" data-a="story"><strong>스토리 모드</strong><span class="ttl-desc">한 군주의 이야기를 10장에 걸쳐 따라갑니다</span></button>
    <button type="button" class="ttl-btn" data-a="free"><strong>자유 모드</strong><span class="ttl-desc">빈 대륙에서 시작해 나만의 방식으로 천하를 통일합니다</span></button>
-   <div class="ttl-small"><button type="button" data-a="tut">배우기</button><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">시험판 v1.12.1</footer>`;
+   <div class="ttl-small"><button type="button" data-a="tut">배우기</button><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">시험판 v1.12.2</footer>`;
   document.body.append(v);
   const bye=()=>{ document.removeEventListener("keydown",tk); v.style.transition="opacity .5s"; v.style.opacity=0; v.style.pointerEvents="none"; setTimeout(()=>v.remove(),520); };
   const fresh=(m)=>{ const go=()=>{ MODE=m; bye(); closeModal(); newGame(); showPrologueOnce(); }; go(); };
