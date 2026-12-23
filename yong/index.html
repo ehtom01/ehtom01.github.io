@@ -1347,6 +1347,24 @@ ul.how{display:grid;gap:8px;list-style:none;margin:12px 0;padding:12px;backgroun
 @media(max-height:480px) and (orientation:landscape){#bottom{display:none!important}#hud:has(.abar) #goalcard,#hud:has(.abar) #disbar{display:none!important}#hud:has(.abar) #cpbox{grid-column:1/3;grid-template-columns:auto auto minmax(0,1fr);width:100%}#hud:has(.abar) #cpbox .cp-p{grid-column:3;grid-row:1}#hud:has(.abar) #toast{grid-column:1/3;justify-self:center}}
 @media(max-height:480px) and (orientation:landscape){#hud:has(.abar) #advisor{display:none!important}#main:has(#hud .abar) #side{height:26px!important;overflow:hidden!important}}
 @media(max-height:480px){#mission .ms{padding-bottom:0}#mission button.ms-go{position:sticky;bottom:0;margin-bottom:10px;box-shadow:0 0 0 10px #E9E5D8}#mission .ms-c .cp-p{display:none}}
+/* v1.11 출진 화면 (GPT) */
+#sortie{--so-ink:#1C201F;--so-paper:#E9E5D8;--so-red:#A33C32;--so-gold:#CBB17D;--so-text:#F0EEE8;--so-sub:#BFC5BB;--so-line:#4D554C;position:fixed;inset:0;z-index:290;display:none;align-items:center;justify-content:center;width:100%;height:100vh;height:100dvh;box-sizing:border-box;padding:20px;background:rgba(10,13,12,.88);color:var(--so-text);font-family:"Gowun Dodum",sans-serif;font-size:15px;line-height:1.5;isolation:isolate;overflow:hidden;overscroll-behavior:contain}#sortie.show{display:flex}#sortie,#sortie *{box-sizing:border-box}
+#sortie .so{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:20px;width:min(820px,100%);max-height:100%;min-width:0;min-height:0;margin:0;padding:32px;background:var(--so-ink);border:1px solid var(--so-line);border-top:3px solid var(--so-red);border-radius:4px;box-shadow:0 20px 64px rgba(0,0,0,.35);overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#697168 transparent}
+#sortie .so-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;margin:0;padding:0 0 18px;border-bottom:1px solid var(--so-line)}#sortie .so-k{display:block;margin:0;padding:0;color:var(--so-gold);font-size:14px;font-weight:400;line-height:1.4;letter-spacing:.1em;word-break:keep-all;overflow-wrap:anywhere}
+#sortie .so-head h2{margin:0;padding:0;border:0;color:var(--so-text);font-family:"Song Myung",serif;font-size:36px;font-weight:400;line-height:1.25;letter-spacing:.03em;word-break:keep-all;overflow-wrap:anywhere}#sortie .so-w{margin:0;padding:0;color:var(--so-sub);font-size:16px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}#sortie .so-q{margin:0;padding:0;color:#E6E4DB;font-size:15px;font-weight:700;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+#sortie .so-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;width:100%;min-width:0;margin:0;padding:0}
+#sortie button.so-plan{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:12px;row-gap:6px;align-items:start;width:100%;height:100%;min-width:0;min-height:44px;margin:0;padding:18px 16px 15px;background:#292F2A;border:1px solid #626B5E;outline:0;border-radius:3px;box-shadow:none;color:var(--so-text);font-family:"Gowun Dodum",sans-serif;font-size:15px;font-weight:400;line-height:1.4;text-align:left;text-decoration:none;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .14s ease,border-color .14s ease}
+#sortie .so-plan .so-f{grid-column:1;grid-row:1/3;align-self:center;display:block;width:54px;height:54px;min-width:0;margin:0;background:#161A17;border:1px solid #777E70;border-radius:50%;object-fit:cover;object-position:center;overflow:hidden}
+#sortie .so-plan .so-n{grid-column:2;grid-row:1;min-width:0;align-self:end;margin:0;padding:0;color:#F0EEE8;font-family:"Song Myung",serif;font-size:24px;font-weight:400;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}#sortie .so-plan .so-by{grid-column:2;grid-row:2;align-self:start;min-width:0;margin:0;padding:0;color:var(--so-gold);font-size:14px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+#sortie .so-plan .so-l{grid-column:1/-1;grid-row:3;min-width:0;margin:5px 0 0;padding:8px 0 8px 10px;border-left:2px solid #777E70;color:#E3DFD2;font-family:"Song Myung",serif;font-size:16px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}#sortie .so-plan .so-d{grid-column:1/-1;grid-row:4;min-width:0;margin:2px 0;padding:0;color:var(--so-sub);font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+#sortie .so-plan .so-e{grid-column:1/-1;grid-row:5;align-self:end;min-width:0;margin:5px 0 0;padding:11px 0 0;background:none;border-top:1px solid #535B50;color:#E2CE9D;font-size:15px;font-weight:700;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}#sortie button.so-plan:focus-visible{outline:2px solid var(--so-gold);outline-offset:-3px;background:#363C33;border-color:var(--so-gold)}
+@media(hover:hover) and (pointer:fine){#sortie button.so-plan:hover{background:#363C33;border-color:var(--so-gold)}#sortie button.so-plan:hover .so-n{color:#F4DFAB}#sortie button.so-plan:hover .so-f{border-color:var(--so-gold)}#sortie button.so-plan:hover .so-l{border-left-color:var(--so-gold)}}#sortie button.so-plan:active{background:#44312B;border-color:#C27668}
+#sortie .so-cp{display:block;min-width:0;margin:0;padding:14px 16px;background:#151916;border:0;border-left:2px solid var(--so-gold);border-radius:2px;color:#C9CEC4;font-size:14px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}#sortie .so-cp b{color:#E2CE9D;font-size:inherit;font-weight:700}
+@media(max-width:600px) and (orientation:portrait){#sortie{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}#sortie .so{gap:10px;width:100%;padding:16px 12px;border-radius:3px}#sortie .so-head{gap:4px;padding-bottom:10px}#sortie .so-k{font-size:14px;line-height:1.3;letter-spacing:.04em}#sortie .so-head h2{font-size:28px;line-height:1.2}#sortie .so-w,#sortie .so-q{font-size:14px;line-height:1.4}#sortie .so-plans{grid-template-columns:minmax(0,1fr);gap:8px}#sortie button.so-plan{grid-template-columns:44px minmax(0,1fr) auto;grid-template-rows:auto auto auto auto;column-gap:8px;row-gap:4px;height:auto;padding:10px;font-size:14px}#sortie .so-plan .so-f{grid-column:1;grid-row:1/3;width:44px;height:44px;align-self:start}#sortie .so-plan .so-n{grid-column:2;grid-row:1;align-self:center;font-size:20px;line-height:1.2}#sortie .so-plan .so-by{grid-column:3;grid-row:1;align-self:center;font-size:14px;line-height:1.3}#sortie .so-plan .so-l{grid-column:2/-1;grid-row:2;margin:0;padding:0;border-left:0;font-size:14px;line-height:1.35}#sortie .so-plan .so-d{grid-column:1/-1;grid-row:3;margin:2px 0 0;font-size:14px;line-height:1.4}#sortie .so-plan .so-e{grid-column:1/-1;grid-row:4;margin:2px 0 0;padding-top:6px;font-size:14px;line-height:1.4}#sortie .so-cp{padding:9px 10px;font-size:14px;line-height:1.4}}
+@media(max-width:380px) and (max-height:680px) and (orientation:portrait){#sortie{padding:6px 8px}#sortie .so{gap:8px;padding:12px 10px}#sortie .so-head{gap:3px;padding-bottom:8px}#sortie .so-head h2{font-size:26px}#sortie .so-w{line-height:1.35}#sortie .so-plans{gap:6px}#sortie button.so-plan{grid-template-columns:40px minmax(0,1fr) auto;column-gap:7px;row-gap:3px;padding:8px}#sortie .so-plan .so-f{width:40px;height:40px}#sortie .so-plan .so-n{font-size:19px}#sortie .so-plan .so-l,#sortie .so-plan .so-d,#sortie .so-plan .so-e{font-size:14px;line-height:1.35}#sortie .so-plan .so-e{margin-top:1px;padding-top:5px}#sortie .so-cp{padding:7px 9px;line-height:1.35}}
+@media(orientation:landscape) and (max-height:480px){#sortie{padding:8px 12px}#sortie .so{grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:18px;row-gap:8px;padding:12px 14px}#sortie .so-head{grid-column:1;grid-row:1/3;align-self:start;gap:8px;padding:4px 0 8px;border-bottom:0}#sortie .so-k{font-size:14px;letter-spacing:.04em}#sortie .so-head h2{font-size:29px;line-height:1.25}#sortie .so-w{font-size:14px;line-height:1.5}#sortie .so-q{grid-column:2;grid-row:1;align-self:center;font-size:14px;line-height:1.3}#sortie .so-plans{grid-column:2;grid-row:2/4;grid-template-columns:minmax(0,1fr);align-content:start;gap:7px;min-height:0}#sortie button.so-plan{grid-template-columns:42px minmax(0,1fr) auto;grid-template-rows:auto auto auto auto;column-gap:8px;row-gap:3px;height:auto;padding:8px 10px}#sortie .so-plan .so-f{grid-column:1;grid-row:1/3;align-self:start;width:42px;height:42px}#sortie .so-plan .so-n{grid-column:2;grid-row:1;align-self:center;font-size:20px;line-height:1.2}#sortie .so-plan .so-by{grid-column:3;grid-row:1;align-self:center;font-size:14px}#sortie .so-plan .so-l{grid-column:2/-1;grid-row:2;margin:0;padding:0;border-left:0;font-size:14px;line-height:1.35}#sortie .so-plan .so-d{grid-column:1/-1;grid-row:3;margin:0;font-size:14px;line-height:1.35}#sortie .so-plan .so-e{grid-column:1/-1;grid-row:4;margin-top:1px;padding-top:5px;font-size:14px;line-height:1.35}#sortie .so-cp{grid-column:1;grid-row:3;align-self:end;padding:9px 10px;font-size:14px;line-height:1.4}}
+@media(prefers-reduced-motion:reduce){#sortie button.so-plan{transition:none!important}}
+@media(max-height:480px) and (orientation:landscape){#ttl.two .ttl-menu{display:grid;grid-template-columns:auto auto;column-gap:26px;justify-content:start}#ttl.two .ttl-small{grid-column:1/-1}}
 </style>
 
 </head>
@@ -1894,6 +1912,7 @@ function doMove(a,to){
   const r=reach(a).get(to); if(!r) return false;
   const o=armyAt(to);
   if(o && o.owner===a.owner){ // 합류
+    if(a.owner!==1&&S.story&&a.gen!=null&&o.gen!=null&&CAMPAIGN[S.story.oid].ch[S.story.n].win.beat===gen(a.gen).name){ const g=gen(a.gen); a.gen=null; g.army=null; assign(g,o); }
     o.troops+=a.troops; if(o.gen==null && a.gen!=null){const g=gen(a.gen); a.gen=null; assign(g,o);} else if(a.gen!=null){gen(a.gen).army=null;}
     S.armies=S.armies.filter(x=>x!==a); o.moved=true;
   } else {
@@ -1938,7 +1957,7 @@ function battleOnce(a,ti,tac,rand){
   if(tac==="flank"){ flankOk = rand()<flankP(ag); if(flankOk){terr=1; wall=1+(wall-1)/2;} else aMul=0.8; }
   const open=!D.k && S.tiles[ti].t===".";
   const A=a.troops*genMult(ag,true)*sup*aMul*(1+(open?ab(a.owner,"atkOpen"):0)+(D.k?ab(a.owner,"atkCastle"):0))*(0.88+rand()*0.24)*storyStrength(a.owner,"atk",ag&&ag.name);
-  const Dp=dTroops*genMult(D.g,false)*wall*terr*(0.88+rand()*0.24)*storyStrength(D.owner,"def",D.g?D.g.name:D.k&&D.k.gname);
+  const Dp=dTroops*genMult(D.g||(D.k&&D.k.gname&&D.k.owner===0?S.gens.find(x=>x.name===D.k.gname):null),false)*wall*terr*(0.88+rand()*0.24)*storyStrength(D.owner,"def",D.g?D.g.name:D.k&&D.k.gname);
   const win=A>Dp; const ratio=Math.min(A,Dp)/Math.max(A,Dp);
   let aLost, dLost;
   if(win){ aLost=Math.round(a.troops*0.35*ratio*aLoss); dLost=dTroops; }
@@ -2085,7 +2104,7 @@ function aiTurnStory(f){
   // 부대
   const armies=S.armies.filter(a=>a.owner===f).sort((x,y)=>y.troops-x.troops);
   for(const a of armies){
-    if(!S.armies.includes(a) || a.moved || (a.passiveUntil&&a.passiveUntil>S.turn)) continue;
+    if(!S.armies.includes(a) || a.moved || a.guard || (a.passiveUntil&&a.passiveUntil>S.turn)) continue;
     if(cp>=2){
       let best=null;
       for(const ti of attackTargets(a)){
@@ -2098,7 +2117,8 @@ function aiTurnStory(f){
           if(!best||score>best.score) best={ti,t:t.id,score,p:pr.p};
         }
       }
-      if(best && best.p>=th){
+      const W0=f!==1&&S.story&&CAMPAIGN[S.story.oid].ch[S.story.n].win, siegeOn=W0&&(W0.hold||W0.survive)&&best&&defenseInfo(a,best.ti).owner===1;
+      if(best && best.p>=(siegeOn?(tuneOf().th||0.2):th)){
         const res=resolveBattle(a,best.ti,best.t); cp-=2;
         if(res.defF===1){ S.pendingReports.push({...res, attName:fname(f)}); addFx(best.ti,"clash",2200); }
         else log(`${josa(fname(f),"이가")} ${josa(tileName(best.ti),"을를")} 공격해 ${res.win?"승리":"패배"}했다.`);
@@ -2685,7 +2705,7 @@ function showBar(items, hint, at){
   tutMarkButtons(box); keepVisible(at!=null?at:S.selected&&S.selected.type==="army"&&army(S.selected.id)?army(S.selected.id).idx:null); renderGoal();
 }
 // ---------------- 목표·명령력 안내 (v1.10) ----------------
-const GTXT={"aim": "적의 성을 빼앗아 천하를 통일하세요.", "cp": "한 턴에 할 수 있는 행동 수입니다. 턴 종료를 누르면 다시 찹니다.", "cph": "이번 턴 남은 행동", "cp0": "턴 종료 필요", "zero": "명령력을 모두 썼습니다. 턴을 종료하세요.", "goalFree": "두 적국을 무너뜨리세요", "steps": {"take": ["내 부대를 누르고 {성} 쪽으로 이동하세요", "{성} 옆에 닿으면 붉은 칸을 눌러 공격하세요", "수비대를 이기면 성을 차지합니다"], "hold": ["부대를 {성}에 두고 자리를 지키세요", "성에서 병사를 모아 수비대를 늘리세요", "남은 턴을 버티면 이깁니다"], "beat": ["내 부대를 누르고 {장수} 쪽으로 이동하세요", "옆에 닿으면 붉은 칸을 눌러 공격하세요", "{장수}의 부대를 무너뜨리면 이깁니다"], "unify": ["성에서 병사를 모아 부대를 키우세요", "가까운 적의 성부터 하나씩 빼앗으세요", "두 나라의 성을 모두 차지하면 이깁니다"]}, "now": {"pick": "움직일 부대를 선택하세요.", "sel": "이동하거나 공격할 곳을 고르세요.", "near": "목표를 공격할 수 있습니다.", "zero2": "공격에는 명령력 2가 필요합니다.", "moved": "성에서 징병이나 건설을 해 보세요.", "zero": "턴 종료 버튼을 누르세요.", "none": "성을 눌러 부대를 모으세요.", "hold": "적을 막으며 성을 지키세요.", "free": "세력을 키우고 성을 차지하세요."}, "how": ["<b>부대</b>를 누르면 이동·공격할 수 있습니다. (이동 1, 공격 2)", "<b>성</b>을 누르면 병력을 모으고 시설을 짓습니다. (1)", "<b>내 땅</b>을 누르면 농지·도로 등을 짓습니다. (1)"], "why": ["수도로 가는 강 건너 나루 청하진을 차지한다.", "황제가 떠난 대륙의 수도 태화경을 점령한다.", "청하진을 빼앗은 검객 설무진을 격파한다.", "사막을 건너 서령의 황사보를 기습 점령한다.", "강이 범람한 틈을 타 중원의 용문진을 노린다.", "적들의 동맹을 깨기 위해 주암진을 점령한다.", "화공 속에서 주암진을 8턴 동안 지켜낸다.", "대패 후 군주가 빠져나갈 적토관을 사수한다.", "옥새를 노린 배신자 철무한을 격파한다.", "남은 두 나라를 멸망시켜 천하를 통일한다.", "번영의 기반이 될 교역항 비취성을 차지한다.", "본성으로 통하는 천험관에서 서령군을 막는다.", "곡창 풍야성에 숨은 천재 유하선을 영입한다.", "가짜 돈으로 상권을 흔든 백무형을 격파한다.", "강을 건너온 북연군에게서 본성 백옥성을 지킨다.", "서령과 비밀 동맹을 맺을 벽해항을 점령한다.", "동남풍을 이용한 화공으로 주암진을 빼앗는다.", "달아나는 북연군을 끝까지 추격해 적토관을 얻는다.", "동맹을 깬 서령군에게서 곡창 풍야성을 지킨다.", "남은 두 나라를 멸망시켜 천하를 통일한다.", "군자금이 될 핵심 광산 금광성을 먼저 차지한다.", "중원 관문 천험관을 시험하며 진영을 유지한다.", "사막을 건너온 북연군에게서 검각채를 지켜낸다.", "대륙의 혼란 속에서 돈줄인 금광성을 사수한다.", "동맹으로 가는 길을 막는 용병 사홍연을 격파한다.", "주암진을 지키는 북연의 책사 고청명을 쓰러뜨린다.", "적토관을 가로막는 기병장 하후린을 격파한다.", "곡창을 차지하기 위해 중원 명장 엄태산을 꺾는다.", "옥새 호송길을 막아서는 사홍연을 다시 격파한다.", "남은 두 나라를 멸망시켜 천하를 통일한다.", "옥새를 백성에게 돌려주려 수도 태화경을 점령한다."]};
+const GTXT={"aim": "적의 성을 빼앗아 천하를 통일하세요.", "cp": "한 턴에 할 수 있는 행동 수입니다. 턴 종료를 누르면 다시 찹니다.", "cph": "이번 턴 남은 행동", "cp0": "턴 종료 필요", "zero": "명령력을 모두 썼습니다. 턴을 종료하세요.", "goalFree": "두 적국을 무너뜨리세요", "steps": {"take": ["내 부대를 누르고 {성} 쪽으로 이동하세요", "{성} 옆에 닿으면 붉은 칸을 눌러 공격하세요", "수비대를 이기면 성을 차지합니다"], "hold": ["부대를 {성}에 두고 자리를 지키세요", "성에서 병사를 모아 수비대를 늘리세요", "남은 턴을 버티면 이깁니다"], "beat": ["내 부대를 누르고 {장수} 쪽으로 이동하세요", "옆에 닿으면 붉은 칸을 눌러 공격하세요", "{장수}의 부대를 무너뜨리면 이깁니다"], "unify": ["성에서 병사를 모아 부대를 키우세요", "가까운 적의 성부터 하나씩 빼앗으세요", "두 나라의 성을 모두 차지하면 이깁니다"]}, "now": {"pick": "움직일 부대를 선택하세요.", "sel": "이동하거나 공격할 곳을 고르세요.", "near": "목표를 공격할 수 있습니다.", "zero2": "공격에는 명령력 2가 필요합니다.", "moved": "성에서 징병이나 건설을 해 보세요.", "zero": "턴 종료 버튼을 누르세요.", "none": "성을 눌러 부대를 모으세요.", "hold": "적을 막으며 성을 지키세요.", "free": "세력을 키우고 성을 차지하세요."}, "how": ["<b>부대</b>를 누르면 이동·공격할 수 있습니다. (이동 1, 공격 2)", "<b>성</b>을 누르면 병력을 모으고 시설을 짓습니다. (1)", "<b>내 땅</b>을 누르면 농지·도로 등을 짓습니다. (1)"], "why": ["수도로 가는 강 건너 나루 청하진을 차지한다.", "황제가 떠난 대륙의 수도 태화경을 점령한다.", "청하진을 빼앗은 검객 설무진을 격파한다.", "사막을 건너 서령의 황사보를 기습 점령한다.", "강이 범람한 틈을 타 중원의 용문진을 노린다.", "적들의 동맹을 깨기 위해 주암진을 점령한다.", "화공 속에서 주암진을 8턴 동안 지켜낸다.", "대패 후 군주가 빠져나갈 적토관을 사수한다.", "옥새를 노린 배신자 철무한을 격파한다.", "두 적국의 본성으로 진격하세요. 본성을 잃은 나라는 즉시 항복합니다.", "번영의 기반이 될 교역항 비취성을 차지한다.", "본성으로 통하는 천험관에서 서령군을 막는다.", "곡창 풍야성에 숨은 천재 유하선을 영입한다.", "가짜 돈으로 상권을 흔든 백무형을 격파한다.", "강을 건너온 북연군에게서 본성 백옥성을 지킨다.", "서령과 비밀 동맹을 맺을 벽해항을 점령한다.", "동남풍을 이용한 화공으로 주암진을 빼앗는다.", "달아나는 북연군을 끝까지 추격해 적토관을 얻는다.", "동맹을 깬 서령군에게서 곡창 풍야성을 지킨다.", "두 적국의 본성으로 진격하세요. 본성을 잃은 나라는 즉시 항복합니다.", "군자금이 될 핵심 광산 금광성을 먼저 차지한다.", "중원 관문 천험관을 시험하며 진영을 유지한다.", "사막을 건너온 북연군에게서 검각채를 지켜낸다.", "대륙의 혼란 속에서 돈줄인 금광성을 사수한다.", "동맹으로 가는 길을 막는 용병 사홍연을 격파한다.", "주암진을 지키는 북연의 책사 고청명을 쓰러뜨린다.", "적토관을 가로막는 기병장 하후린을 격파한다.", "곡창을 차지하기 위해 중원 명장 엄태산을 꺾는다.", "옥새 호송길을 막아서는 사홍연을 다시 격파한다.", "두 적국의 본성으로 진격하세요. 본성을 잃은 나라는 즉시 항복합니다.", "옥새를 백성에게 돌려주려 수도 태화경을 점령한다."]};
 const josaFill=(t,o)=>t.replace(/\{성\}/g,o.k||"목표 성").replace(/\{장수\}/g,o.g||"적장");
 function goalTarget(){ // 지금 장(또는 자유 모드)의 목표 칸
   const byId=id=>S.castles.find(k=>k.id===id); const near=()=>{ const mine=castlesOf(1)[0]||{idx:(S.armies.find(a=>a.owner===1)||{}).idx}; if(mine.idx==null) return null; const D=pathMap(mine.idx); return S.castles.filter(k=>k.owner>1).sort((a,b)=>(D[a.idx]??999)-(D[b.idx]??999))[0]||null; };
@@ -2695,7 +2715,7 @@ function goalTarget(){ // 지금 장(또는 자유 모드)의 목표 칸
   if(W.hold){ const k=byId(W.hold[0]); return {type:"hold",idx:k.idx,k:k.name}; }
   if(W.beat){ const a=S.armies.find(a=>a.gen!=null&&gen(a.gen).name===W.beat&&a.owner!==1), k=S.castles.find(k=>k.gname===W.beat&&k.owner!==1); const fo=(S.story.foes||[]).find(x=>x.gen===W.beat); const at=fo&&byId(fo.at); return {type:"beat",g:W.beat,idx:a?a.idx:k?k.idx:at?at.idx:null,k:k?k.name:at?at.name:""}; }
   if(W.survive) return {type:"hold",idx:S.story.camp!=null?S.story.camp:null,k:"진영"};
-  const k=near(); return {type:"unify",idx:k&&k.idx,k:k&&k.name};
+  const me=castlesOf(1)[0], D=me?pathMap(me.idx):[], H={1:"cp",2:"bo",3:"uj"}; const k=[2,3].filter(f=>S.fac[f].alive).map(f=>byId(H[FACTIONS[f].oid])).filter(k=>k&&k.owner!==1).sort((a,b)=>(D[a.idx]??999)-(D[b.idx]??999))[0]||near(); return {type:"unify",idx:k&&k.idx,k:k&&k.name};
 }
 function goalNow(T){ const cp=S.fac[1].cp, A=S.armies.filter(a=>a.owner===1), N=GTXT.now, sel=S.selected&&S.selected.type==="army"&&army(S.selected.id);
   if(cp<=0) return N.zero; if(!A.length) return N.none;
@@ -2703,7 +2723,7 @@ function goalNow(T){ const cp=S.fac[1].cp, A=S.armies.filter(a=>a.owner===1), N=
   if(sel&&sel.owner===1&&!sel.moved) return N.sel; if(A.every(a=>a.moved)) return N.moved;
   return T.type==="hold"?N.hold:T.type==="free"||T.type==="unify"?N.free:N.pick; }
 function goalProg(T){ const W=S.story&&CAMPAIGN[S.story.oid].ch[S.story.n].win; const o=[];
-  if(!W||W.unify) o.push(`남은 적 성 ${S.castles.filter(k=>k.owner>1).length}곳`);
+  if(W&&W.unify) o.push(`남은 적국 ${[2,3].filter(f=>S.fac[f].alive).length}곳`); else if(!W) o.push(`남은 적 성 ${S.castles.filter(k=>k.owner>1).length}곳`);
   else { if(W.turns) o.push(`남은 턴 ${Math.max(0,S.story.start+W.turns-S.turn)}`); if(W.take&&W.take.length>1) o.push(`점령 ${W.take.filter(id=>S.castles.find(k=>k.id===id).owner===1).length}/${W.take.length}`); if(W.beat) o.push(storyBeaten(CAMPAIGN[S.story.oid].ch[S.story.n])?"격파 완료":"격파 전"); }
   if(S.story&&S.story.fire&&S.turn<S.story.fire.turn) o.push(`화공 ${S.story.fire.turn-S.turn+1}턴 뒤`);
   return o.join(" · "); }
@@ -2944,7 +2964,7 @@ const CAMPAIGN={
   pre:LN("위설아|설봉성 깊은 얼음굴에서 태화 제국의 옥새가 드러났습니다! 옛 금군 황보윤이 지키고 있습니다.","곽진|그런데 반란을 일으킨 철무한이 옥새를 노려 먼저 쳐들어갔습니다. 혁련패까지 꼬여들었군!","연무강|배신자의 목을 치고 옥새를 거두어라! 그 옥새가 북연의 대의가 된다!"),
   plans:[PL("설봉성 보급 봉쇄","장수원","만년설 혹한을 이용해 철무한의 식량을 끊어냅니다.",{gmorale:{"철무한":-20},drain:{gen:"철무한",n:55,turns:6}},"장수원|탐욕은 뜨거우나 설산의 겨울은 차갑습니다."),PL("황보윤 대의 서신","고청명","옛 금군에게 백성을 위한 질서를 약속해 싸움에서 물러서게 합니다.",{leave:"황보윤",myMorale:15},"고청명|칼로 옥새를 빼앗으면 도적이요, 명분으로 지키면 황제가 됩니다.")],
   post:LN("곽진|미안하다, 철무한… 아니, 의리조차 버린 자에게 흘릴 눈물은 없다.","연무강|설아야… 눈을 떠 보아라! 옥새를 지켰다, 내 딸아…!")},
- {t:"현주에 휘날리는 검은 깃발", ev:15, goal:"중원과 서령을 모두 멸망시켜라", own:["cp","n1","ch","th","hs","ym"], main:"th", gensGone:["철무한","혁련패","단목해","위설아","엄태산","심지유"], gold:2000, food:2500, troops:3200, win:{unify:true}, enemyOwn:{2:["bo","bc","e1","s1"],3:["uj","tg","gk","jt"]}, foes:[{oid:2,gen:"사공현",troops:800,at:"bo",on:true},{oid:2,gen:"서운백",troops:650,at:"bo"},{oid:2,gen:"소연화",troops:550,at:"ym"},{oid:3,gen:"강석산",troops:750,at:"uj",on:true},{oid:3,gen:"선우경",troops:600,at:"tg",on:true},{oid:3,gen:"묵영",troops:600,at:"th"}],
+ {t:"현주에 휘날리는 검은 깃발", ev:15, goal:"백옥성과 운절성을 점령해 천하를 통일하세요", own:["cp","n1","ch","th","hs","ym"], main:"th", gensGone:["철무한","혁련패","단목해","위설아","엄태산","심지유"], gold:2000, food:2500, troops:3200, win:{unify:true}, enemyOwn:{2:["bo","bc","e1","s1"],3:["uj","tg","gk","jt"]}, foes:[{oid:2,gen:"사공현",troops:800,at:"bo",on:true},{oid:2,gen:"서운백",troops:650,at:"bo"},{oid:2,gen:"소연화",troops:550,at:"ym"},{oid:3,gen:"강석산",troops:750,at:"uj",on:true},{oid:3,gen:"선우경",troops:600,at:"tg",on:true},{oid:3,gen:"묵영",troops:600,at:"th"}],
   pre:LN("연무강|주암진의 치욕도, 설아의 죽음도 모두 이 태화경 평원에서 씻어 낸다!","고청명|중원의 소연화와 서령의 선우경이 동시에 움직였습니다. 평생의 수 싸움이 오늘 끝납니다.","하후린|북연의 좌익은 곽진 형님과 제가 끝까지 틀어쥐겠습니다. 주군, 앞으로 나아가십시오!"),
   plans:[PL("양분 연환 방진","고청명","중원과 서령이 합류하기 전에 서로의 의심을 부채질해 갈라놓습니다.",{delay:{"묵영":2,"선우경":2},gmorale:{"소연화":-15}},"고청명|소연화, 선우경. 두 천재가 같은 판을 두면 수부터 엉키는 법입니다."),PL("전군 철기 배수진","한서율","장수원이 모은 전 국고와 예비대를 털어 일격에 승부를 봅니다.",{gold:-700,food:-700,troops:500,atk:20},"한서율|이 싸움에서 지면 내일도 없습니다. 모든 말발굽을 태화경에 쏟아부으십시오!")],
   post:LN("황보윤|피의 값을 알면서 백성을 품겠다고 맹세하는가…. 좋다, 태화의 옥새를 북연에 맡긴다.","연무강|십오 년의 피바람이 멎었다. 이제 현주에 단 하나의 해가 뜬다!")}]},
@@ -2986,7 +3006,7 @@ const CAMPAIGN={
   pre:LN("엄태산|서령의 선우경과 범중악이 밀약을 깨고 풍야성으로 쳐들어왔습니다! 주만파는 강줄기마저 막아 버렸습니다!","심지유|쿨럭… 선우경 그 뱀 같은 놈이, 내 병력이 나뉜 틈을 찔렀구나!","도백초|심 도독! 당장 누워 쉬시오. 더 지휘하면 피를 쏟다 쓰러질 것이오!"),
   plans:[PL("강변 역수공 화계","심지유","각혈을 억누르며 물길을 막은 주만파의 선단을 기습 소각합니다.",{loss:{"주만파":300},gmorale:{"주만파":-20},def:15},"심지유|이 목숨이 꺼지기 전에… 먼저 중원의 곡창은 지켜 내겠다."),PL("남방 왕 몽타 포용","유하선","일곱 번 잡아 일곱 번 놓아주어 남방 부족을 물러나게 합니다.",{leave:"몽타",myMorale:15},"유하선|몸을 묶는 것은 잠시이나, 마음을 얻는 것은 영원합니다.")],
   post:LN("사공현|태산아… 어찌하여 혼자 그 협곡에 남아…! 심 도독마저… 도백초 선생, 제발 손을 써 주십시오!","도백초|심 도독은 치료를 거부했습니다. …천하가 두 영웅을 잃고 말았소.")},
- {t:"백옥의 깃발 아래 하나로", ev:15, goal:"북연과 서령을 모두 멸망시켜라", own:["bo","bc","tg","e1","s1","ja","jt"], gensJoin:["유하선"], gensGone:["엄태산","심지유","철무한","단목해","위설아","혁련패"], gold:2200, food:2600, troops:3200, win:{unify:true}, enemyOwn:{1:["cp","n1","ch","ym","th"],3:["uj","gk","hs","gg"]}, foes:[{oid:1,gen:"연무강",troops:800,at:"th",on:true},{oid:1,gen:"곽진",troops:650,at:"ch",on:true},{oid:1,gen:"고청명",troops:500,at:"ym",on:true},{oid:3,gen:"강석산",troops:750,at:"uj",on:true},{oid:3,gen:"선우경",troops:550,at:"tg"},{oid:3,gen:"묵영",troops:600,at:"tg"}],
+ {t:"백옥의 깃발 아래 하나로", ev:15, goal:"철풍성과 운절성을 점령해 천하를 통일하세요", own:["bo","bc","tg","e1","s1","ja","jt"], gensJoin:["유하선"], gensGone:["엄태산","심지유","철무한","단목해","위설아","혁련패"], gold:2200, food:2600, troops:3200, win:{unify:true}, enemyOwn:{1:["cp","n1","ch","ym","th"],3:["uj","gk","hs","gg"]}, foes:[{oid:1,gen:"연무강",troops:800,at:"th",on:true},{oid:1,gen:"곽진",troops:650,at:"ch",on:true},{oid:1,gen:"고청명",troops:500,at:"ym",on:true},{oid:3,gen:"강석산",troops:750,at:"uj",on:true},{oid:3,gen:"선우경",troops:550,at:"tg"},{oid:3,gen:"묵영",troops:600,at:"tg"}],
   pre:LN("여청란|주군, 북방 설봉성에서 사라졌던 태화 제국의 옥새가 드러났습니다. 북연과 서령이 모두 태화경으로 집결합니다!","소연화|엄태산 장군과 심 도독이 남긴 의지와 몫까지, 이 마지막 판에서 반드시 승리로 갚겠습니다.","서운백|선봉은 제가 맡습니다. 백옥성의 이름으로 현주의 십오 년 난세를 오늘 끝내겠습니다!"),
   plans:[PL("삼분 역이간 연환","유하선","고청명과 선우경 사이의 의심을 터뜨려 적의 연합을 막습니다.",{delay:{"묵영":2,"선우경":2},gmorale:{"고청명":-15},myMorale:15},"유하선|가장 큰 적은 성벽 밖이 아니라 서로를 믿지 못하는 마음입니다."),PL("전 국고 총동원령","허문재","비취성·풍야성의 비축 물자를 모두 풀어 예비대를 투입합니다.",{gold:-1000,food:-1000,troops:450,atk:15},"허문재|이 싸움 뒤에 곳간이 비어도 좋습니다. 백성이 웃을 평화만 남는다면요.")],
   post:LN("황보윤|진백언의 오랜 뜻과, 엄태산·심지유의 희생을 헛되이 하지 않겠다고 맹세하는가…. 좋다, 옥새는 중원의 것이다!","사공현|십오 년의 긴 밤이 끝났다. 백옥의 빛처럼 맑고 평온한 세상이 현주에 열린다!")}]}
@@ -3029,7 +3049,7 @@ CAMPAIGN[3]={title:"흔들리지 않는 철벽", ch:[
   pre:LN("당월영|설봉성에서 사라졌던 태화 제국의 옥새가 나타났습니다! 황보윤의 옛 금군이 정통을 시험하려 합니다.","묵영|그런데 흑무성의 사홍연과 배신자 혁련패가 설산 길목을 막고 옥새 소식과 호송대를 노리고 있습니다!","당월영|사홍연… 옛 자매이자 원수. 오늘 이 설산에서 우리의 질긴 인연에 끝을 내겠습니다."),
   plans:[PL("독안개 역저격","선우경","당월영이 사홍연의 습격 습관을 꿰뚫어 첫 화살로 지휘를 흔듭니다.",{loss:{"사홍연":170},atk:5},"선우경|가장 잘 아는 옛 벗의 손끝이, 가장 아프게 심장을 파고드는 법입니다."),PL("옛 금군 대의 서신","노정헌","황보윤에게 서령이 약탈자가 아님을 알리고 민생을 약속합니다.",{myMorale:15,gmorale:{"흑무성 약탈대":-20}},"노정헌|옥새의 진짜 주인은 창끝이 아니라 바른 뜻으로 얻습니다.")],
   post:LN("사홍연|쿨럭… 네 화살이 예전보다 매워졌구나. 난 임천우에게로 돌아간다… 옥새 따윈 너희나 가져!","당월영|혁련패는 설무진에게 막혀 물러났고, 이제 삼국 모두가 태화경 최종 결전장으로 모입니다!")},
- {t:"단운을 넘어, 서령의 패권", ev:15, goal:"북연과 중원을 모두 멸망시켜라", own:["uj","gk","gg","tg"], main:"tg", gensGone:["엄태산","심지유","주만파","철무한","단목해","위설아","혁련패"], gold:2200, food:2600, troops:3200, win:{unify:true}, enemyOwn:{1:["cp","n1","ch","ym","th"],2:["bo","bc","e1","s1"]}, foes:[{oid:1,gen:"연무강",troops:750,at:"th",on:true},{oid:1,gen:"곽진",troops:600,at:"ch",on:true},{oid:1,gen:"고청명",troops:450,at:"ym",on:true},{oid:2,gen:"사공현",troops:700,at:"bo",on:true},{oid:2,gen:"서운백",troops:600,at:"th"},{oid:2,gen:"소연화",troops:500,at:"bo"}],
+ {t:"단운을 넘어, 서령의 패권", ev:15, goal:"철풍성과 백옥성을 점령해 천하를 통일하세요", own:["uj","gk","gg","tg"], main:"tg", gensGone:["엄태산","심지유","주만파","철무한","단목해","위설아","혁련패"], gold:2200, food:2600, troops:3200, win:{unify:true}, enemyOwn:{1:["cp","n1","ch","ym","th"],2:["bo","bc","e1","s1"]}, foes:[{oid:1,gen:"연무강",troops:750,at:"th",on:true},{oid:1,gen:"곽진",troops:600,at:"ch",on:true},{oid:1,gen:"고청명",troops:450,at:"ym",on:true},{oid:2,gen:"사공현",troops:700,at:"bo",on:true},{oid:2,gen:"서운백",troops:600,at:"th"},{oid:2,gen:"소연화",troops:500,at:"bo"}],
   pre:LN("강석산|십오 년 전 산맥 아래에서 맹세했던 날을 기억하는가. 오늘 태화경에서 천하를 하나로 묶는다!","선우경|북연의 고청명, 중원의 소연화가 모두 마주 앉았습니다. 천하 책사들의 마지막 바둑이 시작됩니다.","호연열|주군, 제가 선봉 돌격으로 적진을 뚫고 퇴로를 열어 놓겠습니다. 뒤돌아보지 말고 진격하십시오!"),
   plans:[PL("삼분 심리 붕괴","선우경","북연과 중원 사이에 쌓인 앙금을 터뜨려 각개 격파합니다.",{delay:{"소연화":2,"서운백":2},gmorale:{"고청명":-15},myMorale:15},"선우경|적들이 서로를 찌르게 두면, 우리의 칼은 마지막 한 번만 휘두르면 됩니다."),PL("서령 국고 결집","노정헌","운절성과 금광성의 전 물자와 최후 예비대를 쏟아붓습니다.",{gold:-1000,food:-1000,troops:450,atk:15},"노정헌|마지막 전란입니다. 끝난 뒤의 재건은 제가 끝까지 짊어지겠습니다.")],
   post:LN("황보윤|강철의 산맥이면서도 노정헌의 어진 정치를 품겠는가…. 좋다, 태화의 옥새는 서령에 맡긴다.","강석산|호연열의 숭고한 희생을 헛되이 하지 않겠다. 이제 현주에 부서지지 않는 산의 평화를 세운다!")}]};
@@ -3049,7 +3069,8 @@ function storyMenu(){
   modal(`<div class="small" style="color:#9D352D">스토리 모드 · ${F.name}</div><h2>「${C.title}」</h2><p class="small">세 진영이 같은 십오 년 난세를 저마다의 자리에서 겪습니다. 장을 깨면 다음 장이 열립니다.</p>
    <div class="chsel">${C.ch.map((c,i)=>`<button data-c="${i}" ${i>done?"disabled":""} class="${i===Math.min(done,C.ch.length-1)?"primary":""}"><b>제${i+1}장 · ${c.t}</b>${i<done?" ✔":""}${i>done?" 🔒":""}<small>목표: ${c.goal}${c.pouch?" · 금낭묘계":""}</small></button>`).join("")}
    <button data-h="1" ${hid?"":"disabled"}><b>숨은 결말 · 「정사(正史)」</b>${P[4]?" ✔":hid?"":" 🔒"}<small>${hid?"옥새의 무게, 백성의 이름":`세 진영의 10장을 모두 깨면 열립니다 (북연 ${P[1]||0}/10 · 중원 ${P[2]||0}/10 · 서령 ${P[3]||0}/10)`}</small></button></div>
-   <div class="opts"><button id="back">돌아가기</button></div>`, b=>{
+   <div class="opts"><button id="lore">배경 이야기</button><button id="back">돌아가기</button></div>`, b=>{
+    b.querySelector("#lore").onclick=()=>{ closeModal(); showScroll(FSTORY[PICK].prologue, `${F.name}(${F.han}) 本紀`, F.ch, "돌아가기", ()=>storyMenu()); };
     b.querySelectorAll("[data-c]").forEach(x=>x.onclick=()=>{ closeModal(); storyStart(+x.dataset.c); });
     b.querySelector("[data-h]").onclick=()=>{ closeModal(); storyStart(0,true); };
     b.querySelector("#back").onclick=()=>{ closeModal(); if(MODE==="story"){ showSelect(PICK); return; } showFacPrologue(99); };
@@ -3065,6 +3086,9 @@ function storyStrength(owner,role,gname){ // 전투 세기 배율 (자동·직�
   if(owner===1){ if(role==="atk") m*=1+(fx.atk||0)/100; else m*=1+(fx.def||0)/100; m*=1+(fx.myMorale||0)/200; }
   else m*=1+(fx.enemyMorale||0)/200;
   return m; }
+const TUNE={"1-1": {"f": 1.5}, "1-2": {"f": 0.9, "m": "cp"}, "1-3": {"f": 2.0}, "1-4": {"f": 2.2}, "1-5": {"f": 1.55, "p": [0.9, 1]}, "1-6": {"f": 2.5}, "1-7": {"f": 2.3}, "1-8": {"f": 2.8}, "1-9": {"f": 2.6}, "2-1": {"f": 1.4}, "2-2": {"f": 1.6}, "2-3": {"f": 2.0}, "2-4": {"f": 1.6}, "2-5": {"f": 2.0}, "2-6": {"f": 2.2, "p": [0.9, 1.2]}, "2-7": {"f": 2.6}, "2-8": {"f": 1.0, "m": "e1"}, "2-9": {"f": 1.9}, "3-1": {"f": 1.8}, "3-2": {"f": 1.7}, "3-3": {"f": 1.8}, "3-4": {"f": 2.7}, "3-5": {"f": 1.7}, "4-1": {"f": 2.2}, "3-6": {"f": 1.6}, "3-7": {"f": 1.4}, "3-8": {"f": 1.7}, "3-9": {"f": 2.2}, "1-10": {"f": 1.6}, "2-10": {"f": 2.0}, "3-10": {"f": 2.0}}; // 장별 난이도: f 적 병력 배율, d 적 등장 늦추기, p 계책별 추가 배율
+function tuneOf(){ return S&&S.story&&TUNE[S.story.oid+'-'+(S.story.n+1)]||{}; }
+function foeN(c,n){ const t=tuneOf(); return scaleN(c,n*(t.f||1)); }
 function scaleN(c,n){ return Math.round(n*(c.sc||1)/10)*10; }
 const STORY_KEYS=()=>S&&S.story?CAMPAIGN[S.story.oid]:CAMPAIGN[PICK];
 function hiddenFac(){ FACTIONS[1]={...FACTIONS[1],name:"구국 금군",ruler:"황보윤",oid:0,ch:"義",color:"#6E6352",desc:"옥새를 지키는 옛 금군과 재야 영웅들의 연합."}; FAC_CH[1]="義"; }
@@ -3086,6 +3110,7 @@ function storyStart(n,hidden){
     ids.forEach(id=>give(f,id,Math.round(T*0.25/Math.max(1,ids.length))+250));
     if(!(c.foes||[]).some(fo=>fo.oid===o)){ const a=makeArmy(f,byId(ids[0]).idx,Math.round(T*0.3)); const r=S.gens.find(g=>g.fac===f&&g.ruler); if(r) assign(r,a); }
     S.fac[f].gold=Math.round(scaleN(c,c.gold)*0.8); S.fac[f].food=scaleN(c,c.food); }
+  { const w=tuneOf().w||0, ids=c.win.take||(c.win.beat?[(c.foes.find(x=>x.gen===c.win.beat)||{}).at]:[]); ids.forEach(id=>{ const k=byId(id); for(let i=0;k&&i<w;i++) k.slots.push('wall'); }); }
   const hold=c.win.hold||[];
   c.own.forEach((id,i)=>give(1,id,hold.includes(id)?Math.round(T*0.3):i===0?Math.round(T*0.3):Math.round(T*0.08)+150));
   if(c.walls||hold.length) hold.concat(c.walls?c.own:[]).forEach(id=>{ const k=byId(id); if(k&&!k.slots.includes("wall")) k.slots.push("wall"); });
@@ -3093,7 +3118,7 @@ function storyStart(n,hidden){
   (c.gensJoin||[]).forEach(nm=>{ const g=find(nm); if(g){ g.fac=1; g.loy=85; } });
   (c.gensGone||[]).forEach(nm=>{ const g=find(nm); if(g) g.fac=-1; });
   (c.foes||[]).forEach(fo=>{ const g=fo.gen&&find(fo.gen); if(g) g.fac=-1; });
-  let at0=byId(c.main||hold[0]||c.own[0]).idx;
+  let at0=byId(tuneOf().m||c.main||hold[0]||c.own[0]).idx;
   if(c.camp){ const o=byId(c.camp).idx, base=byId(c.own[0]).idx, D=pathMap(o), D2=pathMap(base); const cs=S.tiles.map((t,i)=>i).filter(i=>D[i]>=2&&D[i]<=4&&!castleAt(i)&&!TERRAIN[S.tiles[i].t].block&&TERRAIN[S.tiles[i].t].cost<3); cs.sort((x,y)=>D2[x]-D2[y]); at0=cs[0]; S.story.camp=at0; [at0,...neighbors(at0)].forEach(i=>{ if(!castleAt(i)&&!TERRAIN[S.tiles[i].t].block) S.tiles[i].owner=1; }); }
   const main=makeArmy(1,at0,Math.round(T*(hold.length?0.45:0.55))); assign((c.lead&&find(c.lead))||S.gens.find(g=>g.fac===1&&g.ruler),main);
   if(T>=1400){ const nd=(c.second&&find(c.second))||S.gens.filter(g=>g.fac===1&&!g.ruler&&g.army==null).sort((p,q)=>q.mu+q.tong-p.mu-p.tong)[0]; const spot=neighbors(at0).find(i=>S.tiles[i].owner===1&&!armyAt(i)&&!castleAt(i)&&!TERRAIN[S.tiles[i].t].block); if(nd&&spot!=null){ const a2=makeArmy(1,spot,Math.round(T*0.2)); assign(nd,a2); } }
@@ -3101,7 +3126,7 @@ function storyStart(n,hidden){
   Object.entries(c.gar||{}).forEach(([id,g])=>{ const k=byId(id); if(k.owner===0) k.garrison=scaleN(c,g); });
   if(hold.length) S.story.focus={2:byId(hold[0]).idx,3:byId(hold[0]).idx}; else if(S.story.camp!=null) S.story.focus={};
   Object.entries(c.focus||{}).forEach(([o,id])=>S.story.focus[fidOf(+o)]=byId(id).idx);
-  S.story.foes=(c.foes||[]).map(fo=>({...fo,troops:scaleN(c,fo.troops)})); (c.foes||[]).forEach(fo=>{ const k=byId(fo.at); if(k.owner===0&&(fo.oid===0||fo.on)) k.garrison=150; });
+  S.story.foes=(c.foes||[]).map(fo=>({...fo,on:c.win.beat&&fo.oid!==0?(fo.gen===c.win.beat||(fo.on&&fo.at!==(c.foes.find(x=>x.gen===c.win.beat)||{}).at)):fo.on,troops:foeN(c,fo.troops),delay:(fo.delay||0)+((tuneOf().d||{})[fo.gen||fo.nm]||0)})); (c.foes||[]).forEach(fo=>{ const k=byId(fo.at); if(k.owner===0&&(fo.oid===0||fo.on)) k.garrison=150; });
   VIEW.w=0; render(); renderLog();
   log(`스토리 「${C.title}」 제${n+1}장 — ${c.t}`,true);
   playScene(`${hidden?"숨은 결말":"제"+(n+1)+"장"}${c.ev?" · 연표 ["+c.ev+"]":""}`, c.t, c.pre, ()=>{ if(c.plans&&c.plans.length) planPick(c); else storyBegin(c); });
@@ -3110,26 +3135,26 @@ function fxList(e,c){ const out=[]; for(const k in e){ const v=e[k];
   if(FX_TXT[k]&&typeof v==="number") out.push(`${FX_TXT[k]} ${v>0?"+":""}${["gold","food","troops"].includes(k)?scaleN(c,v):v+(["atk","def"].includes(k)?"%":"")}`);
   else if(k==="delay") Object.entries(v).forEach(([g,t])=>out.push(`${g} ${t}턴 늦게 등장`));
   else if(k==="defect") out.push(`${v} 부대 아군 전향`);
-  else if(k==="loss") Object.entries(v).forEach(([g,t])=>out.push(`${g} 병력 −${t}`));
+  else if(k==="loss") Object.entries(v).forEach(([g,t])=>out.push(`${g} 병력 −${foeN(c,t)}`));
   else if(k==="gmorale") Object.entries(v).forEach(([g,t])=>out.push(`${g} 부대 전투력 ${t>0?"+":""}${t}%`));
   else if(k==="leave") out.push(`${v} 부대가 싸움에서 빠짐`);
-  else if(k==="burn") out.push(`${v.turn}턴째 화공: 적 부대마다 병력 −${v.loss}, 이후 매 턴 −${v.per}`);
+  else if(k==="burn") out.push(`${v.turn}턴째 화공: 적 부대마다 병력 −${foeN(c,v.loss)}, 이후 매 턴 −${foeN(c,v.per)}`);
   else if(k==="neutral") Object.entries(v).forEach(([g,t])=>out.push(`${g} ${t}턴간 움직이지 않음`));
-  else if(k==="drain") out.push(`${v.gen||"적 전 부대"} 매 턴 병력 −${scaleN(c,v.n)} (${v.turns}턴)`);
-  else if(k==="enemyLoss") out.push(`적 병력 −${scaleN(c,v)}`);
+  else if(k==="drain") out.push(`${v.gen||"적 전 부대"} 매 턴 병력 −${foeN(c,v.n)} (${v.turns}턴)`);
+  else if(k==="enemyLoss") out.push(`적 병력 −${foeN(c,v)}`);
   else if(k==="garLoss") out.push(`목표 성 수비대 −${v}%`);
   else if(k==="fire") out.push(`${v.turn}턴째 화공: 아군 병력 −${scaleN(c,v.loss)}·사기 −${v.morale||0}, 이후 매 턴 −${scaleN(c,v.per||0)}`);
   else if(k==="winGold") out.push(`승리 시 금 +${scaleN(c,v)}`);
   else if(k==="freeze") out.push(`적 전 부대 ${v}턴 이동 불가`);
   else if(k==="move") out.push(`아군 이동력 +${v}`);
  } return out; }
-function planPick(c){
-  const who=c.plans[0].who; const pf=ART.pf[who];
-  modal(`<div class="small" style="color:#9D352D">책사의 계책</div><h2>${c.t}</h2>
-   <div class="gen">${pf?`<div class="pf" style="background-image:url('${pf}')"></div>`:""}<div class="small">출진에 앞서 책사들이 두 가지 계책을 올립니다. 하나만 고를 수 있습니다.</div></div>
-   <div class="opts">${c.plans.map((p,i)=>`<button data-p="${i}" class="${i===0?"primary":""}"><b>${p.name}</b> <small>— ${p.who}</small><span class="eff">${p.desc}</span><span class="eff" style="color:#9D352D">${fxList(p.eff,c).join(" · ")}</span></button>`).join("")}</div>`, b=>{
-    b.querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>{ closeModal(); const p=c.plans[+x.dataset.p]; S.story.plan=+x.dataset.p; applyFx(p.eff,c,true); playScene("계책", p.name, [p.line], ()=>storyBegin(c)); });
-  },"策");
+function planPick(c){ // 목표와 계책을 한 화면에서
+  let v=document.getElementById("sortie"); if(!v){ v=document.createElement("div"); v.id="sortie"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label","출진"); document.body.append(v); }
+  const key=S.story.oid===4?30:(S.story.oid-1)*10+S.story.n, n=cpFor(1);
+  v.innerHTML=`<div class="so"><div class="so-head"><span class="so-k">${S.story.oid===4?"숨은 결말":"제"+(S.story.n+1)+"장 · "+c.t}</span><h2>${c.goal}</h2><p class="so-w">${GTXT.why[key]||""}</p></div><p class="so-q">계책 하나를 고르면 바로 전투가 시작됩니다.</p>
+   <div class="so-plans">${c.plans.map((p,i)=>`<button type="button" class="so-plan" data-p="${i}"><img class="so-f" src="${facePf(p.who)}" alt=""><span class="so-n">${p.name}</span><span class="so-by">${p.who}</span><span class="so-l">“${p.line.t||p.line.x||p.line[1]||""}”</span><span class="so-d">${p.desc}</span><span class="so-e">${fxList(p.eff,c).join(" · ")}</span></button>`).join("")}</div>
+   <p class="so-cp"><b>명령력 ${n}</b> 한 턴에 ${n}번 행동합니다. 이동·징병·건설 1, 공격 2. 턴을 종료하면 다시 찹니다.</p></div>`;
+  v.classList.add("show"); v.querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>{ v.classList.remove("show"); sfx.tap(); const p=c.plans[+x.dataset.p]; S.story.plan=+x.dataset.p; applyFx(p.eff,c,true); storyBegin(c,true); });
 }
 function applyFx(e,c,atStart){ const fx=S.story.fx; const byGen=nm=>S.armies.find(a=>a.gen!=null&&gen(a.gen).name===nm);
   for(const k of ["atk","def","myMorale","enemyMorale","move"]) if(e[k]) fx[k]=(fx[k]||0)+e[k];
@@ -3139,25 +3164,26 @@ function applyFx(e,c,atStart){ const fx=S.story.fx; const byGen=nm=>S.armies.fin
   if(e.delay) Object.entries(e.delay).forEach(([g,t])=>{ const fo=S.story.foes.find(x=>(x.gen||x.nm)===g); if(fo) fo.delay=(fo.delay||0)+t; });
   if(e.defect){ const fo=S.story.foes.find(x=>x.gen===e.defect); if(fo){ fo.defect=true; } }
   if(e.gmorale) Object.entries(e.gmorale).forEach(([g,v])=>S.story.gm[g]=(S.story.gm[g]||0)+v);
-  if(e.loss) Object.entries(e.loss).forEach(([g,v])=>{ const fo=S.story.foes.find(x=>(x.gen||x.nm)===g); if(fo&&!fo.spawned) fo.troops=Math.max(60,fo.troops-v); });
+  if(e.loss) Object.entries(e.loss).forEach(([g,v])=>{ const fo=S.story.foes.find(x=>(x.gen||x.nm)===g); if(fo&&!fo.spawned) fo.troops=Math.max(60,fo.troops-foeN(c,v)); });
   if(e.leave){ const fo=S.story.foes.find(x=>(x.gen||x.nm)===e.leave); if(fo) fo.gone=true; }
-  if(e.burn) S.story.burn={...e.burn,turn:S.story.start+e.burn.turn-1};
+  if(e.burn) S.story.burn={...e.burn,loss:foeN(c,e.burn.loss),per:foeN(c,e.burn.per),turn:S.story.start+e.burn.turn-1};
   if(e.neutral) Object.entries(e.neutral).forEach(([g,t])=>{ S.story.neutral[g]=S.turn+t; const fo=S.story.foes.find(x=>x.gen===g); if(fo) fo.passive=t; });
-  if(e.drain) S.story.drain.push({gen:e.drain.gen||null, n:scaleN(c,e.drain.n), until:S.turn+e.drain.turns});
-  if(e.enemyLoss){ const L=scaleN(c,e.enemyLoss); (S.story.foes||[]).forEach(fo=>{ if(!fo.spawned) fo.troops=Math.max(100,fo.troops-L); }); if(!atStart) S.armies.filter(a=>a.owner!==1).forEach(a=>a.troops=Math.max(50,a.troops-L)); }
+  if(e.drain) S.story.drain.push({gen:e.drain.gen||null, n:foeN(c,e.drain.n), until:S.turn+e.drain.turns});
+  if(e.enemyLoss){ const L=foeN(c,e.enemyLoss); (S.story.foes||[]).forEach(fo=>{ if(!fo.spawned) fo.troops=Math.max(100,fo.troops-L); }); if(!atStart) S.armies.filter(a=>a.owner!==1).forEach(a=>a.troops=Math.max(50,a.troops-L)); }
   if(e.garLoss) (c.win.take||[]).forEach(id=>{ const k=S.castles.find(x=>x.id===id); if(k&&k.owner!==1) k.garrison=Math.round(k.garrison*(1-e.garLoss/100)); (S.story.foes||[]).filter(fo=>fo.at===id&&fo.on).forEach(fo=>fo.troops=Math.round(fo.troops*(1-e.garLoss/100))); });
   if(e.fire) S.story.fire={turn:S.story.start+e.fire.turn-1, loss:scaleN(c,e.fire.loss), morale:e.fire.morale||0, per:scaleN(c,e.fire.per||0)};
   if(e.winGold) S.story.winGold=(S.story.winGold||0)+scaleN(c,e.winGold);
   
 }
-function storyBegin(c){
+function storyBegin(c,seen){
+  { const p=tuneOf().p, m=p&&p[S.story.plan||0]; if(m&&m!==1) S.story.foes.forEach(fo=>fo.troops=Math.round(fo.troops*m/10)*10); }
   storySpawnDue(c);
   for(const f of [1,2,3]){ S.fac[f].alive=castlesOf(f).length>0||S.armies.some(a=>a.owner===f); S.fac[f].cp=cpFor(f); }
-  render(); showMine(); saveGame(); showMission(()=>showMine());
+  render(); showMine(); saveGame(); if(!seen) showMission(()=>showMine());
 }
 function storySpawnDue(c){ // 지연이 끝난 적 부대를 전장에 내보냄
   for(const fo of S.story.foes){ if(fo.spawned) continue; if((fo.delay||0)>S.turn-S.story.start) continue; fo.spawned=true; if(fo.gone) continue;
-    if(fo.defect){ const sp=storySpawn({...fo,ownFac:1}); if(sp){ log(`${fo.gen}의 부대가 계책에 넘어가 아군으로 돌아섰다!`,true); } continue; }
+    if(fo.defect){ const sp=storySpawn({...fo,ownFac:1,troops:Math.round(fo.troops/(tuneOf().f||1)/10)*10}); if(sp){ log(`${fo.gen}의 부대가 계책에 넘어가 아군으로 돌아섰다!`,true); } continue; }
     if(fo.oid===0){ const k=S.castles.find(x=>x.id===fo.at); if(k){ if(k.owner!==0){ k.owner=0; S.tiles[k.idx].owner=0; } k.garrison+=fo.troops; if(fo.gen&&!k.gname) k.gname=fo.gen; } fo.inCastle=true; continue; }
     storySpawn(fo); if(S.turn>S.story.start) toast(`${fo.gen||fo.nm||"적"}의 부대가 나타났다!`); }
 }
@@ -3165,17 +3191,18 @@ function storySpawn(fo){
   const f=fo.ownFac||fidOf(fo.oid); if(!f||!S.fac[f]) return;
   const k=S.castles.find(x=>x.id===(fo.at||fo.near)); if(!k) return; let at=k.idx;
   if(!fo.on||fo.ownFac){ const cand=[]; const seen=new Set([k.idx]); let ring=[k.idx];
-    for(let d=0;d<4&&!cand.length;d++){ const nx=[]; ring.forEach(i=>neighbors(i).forEach(j=>{ if(seen.has(j)) return; seen.add(j); if(TERRAIN[S.tiles[j].t].block) return; nx.push(j); if(d>=1&&!castleAt(j)&&!armyAt(j)) cand.push(j); })); ring=nx; }
+    for(let d=0;d<9&&!cand.length;d++){ const nx=[]; ring.forEach(i=>neighbors(i).forEach(j=>{ if(seen.has(j)) return; seen.add(j); if(TERRAIN[S.tiles[j].t].block) return; nx.push(j); if(d>=1&&!castleAt(j)&&!armyAt(j)) cand.push(j); })); ring=nx; }
     if(!cand.length) return; at=cand[Math.floor(Math.random()*cand.length)]; S.tiles[at].owner=f; }
   else { const kk=castleAt(at); if(kk&&kk.owner!==f){ kk.owner=f; S.tiles[at].owner=f; } if(armyAt(at)){ armyAt(at).troops+=fo.troops; return armyAt(at); } }
   const a=makeArmy(f,at,fo.troops);
   if(fo.gen){ const g=S.gens.find(x=>x.name===fo.gen); if(g){ g.fac=f; if(g.army!=null){ const oa=army(g.army); if(oa) oa.gen=null; g.army=null; } assign(g,a); } }
+  { const W=CAMPAIGN[S.story.oid].ch[S.story.n].win; if(f!==1&&((fo.on&&(W.take||[]).includes(fo.at))||(fo.on&&W.unify&&['cp','bo','uj'].includes(fo.at))||W.beat===fo.gen&&fo.gen)) a.guard=true; }
   if(fo.passive) a.passiveUntil=S.turn+fo.passive;
   S.fac[f].alive=true; return a;
 }
 function storyTurn(){ // 턴마다: 지연 등장·소모·화공
   if(!S||!S.story||S.story.done) return; const c=CAMPAIGN[S.story.oid].ch[S.story.n];
-  storySpawnDue(c);
+  storySpawnDue(c); storyBesiege(c);
   S.story.drain=S.story.drain.filter(d=>S.turn<=d.until);
   for(const d of S.story.drain) S.armies.filter(a=>a.owner!==1&&(!d.gen||(a.gen!=null&&gen(a.gen).name===d.gen))).forEach(a=>{ a.troops=Math.max(50,a.troops-d.n); });
   for(const d of S.story.drain) if(d.gen) S.castles.filter(k=>k.gname===d.gen&&k.owner===0).forEach(k=>k.garrison=Math.max(100,k.garrison-d.n));
@@ -3184,13 +3211,20 @@ function storyTurn(){ // 턴마다: 지연 등장·소모·화공
     if(L>0){ parts.forEach(p=>p.s(Math.max(30,p.g()-Math.round(L*p.g()/tot)))); if(S.turn===F.turn){ S.story.fx.myMorale=(S.story.fx.myMorale||0)-F.morale; sfx.rumble&&sfx.rumble(); toast("동남풍이 분다 — 화공! 강 위가 불바다가 되었다"); log(`화공으로 아군 ${fmt(L)}명을 잃었다.`,true); } else log(`불길이 번져 아군 ${fmt(L)}명을 더 잃었다.`); } }
   const E=S.story.burn; if(E&&S.turn>=E.turn){ const L=S.turn===E.turn?E.loss:E.per; S.armies.filter(a=>a.owner!==1).forEach(a=>a.troops=Math.max(50,a.troops-L)); if(S.turn===E.turn){ sfx.rumble&&sfx.rumble(); toast("동남풍이 분다 — 화공! 적의 전선이 불타오른다"); log(`화공이 적진을 덮쳤다. 적 부대마다 ${fmt(L)}명을 잃었다.`,true); } }
 }
+function storyBesiege(c){ const W=c.win; if(!W.hold&&!W.survive) return; const ids=W.hold?W.hold.map(id=>S.castles.find(k=>k.id===id)).filter(k=>k&&k.owner===1).map(k=>k.idx):S.armies.filter(a=>a.owner===1).map(a=>a.idx);
+  const used=new Set(); for(const at of ids){ const foes=neighbors(at).map(armyAt).filter(a=>a&&a.owner!==1&&!used.has(a.id)&&!(a.passiveUntil&&a.passiveUntil>S.turn)); if(!foes.length) continue; foes.forEach(a=>used.add(a.id));
+    const k=castleAt(at), my=armyAt(at), hit=Math.round(foes.reduce((t,a)=>t+a.troops,0)*(tuneOf().b||0.12)/10)*10; if(hit<10) continue;
+    const g=k&&k.owner===1?k.garrison:0, m=my&&my.owner===1?my.troops:0, tot=g+m||1; let lost=0;
+    if(g){ const x=Math.min(g-30,Math.round(hit*g/tot)); if(x>0){ k.garrison-=x; lost+=x; } } if(m){ const x=Math.min(m-50,Math.round(hit*m/tot)); if(x>0){ my.troops-=x; lost+=x; } }
+    foes.forEach(a=>a.troops=Math.max(50,Math.round(a.troops*.97))); if(!lost) continue; addFx(at,"clash",2200); const t=BESIEGE_TXT.replace("{곳}",k?k.name:"진영").replace("{수}",fmt(lost)); log(t,true); toast(t); } }
+const BESIEGE_TXT="{곳} 주변의 적 때문에 병사 {수}명을 잃었습니다. 적을 공격해 물리치면 멈춥니다.";
 function pouchReady(){ if(!S.story||S.story.pouch!=="sealed") return false; const c=CAMPAIGN[S.story.oid].ch[S.story.n];
   const now=S.armies.filter(a=>a.owner===1).reduce((t,a)=>t+a.troops,0)+castlesOf(1).reduce((t,k)=>t+k.garrison,0);
   return S.turn>=S.story.start+2 || now<=scaleN(c,c.troops)*0.4; }
 function openPouch(){ const c=CAMPAIGN[S.story.oid].ch[S.story.n]; if(!pouchReady()) return; const P=c.pouch; S.story.pouch="open"; applyFx(P.eff,c,false);
   if(P.eff.freeze) S.armies.filter(a=>a.owner!==1).forEach(a=>{ a.passiveUntil=S.turn+P.eff.freeze; });
   sfx.gong?sfx.gong():sfx.capture(); playScene("금낭묘계", P.name, P.note, ()=>{ render(); toast("금낭을 열었다: "+fxList(P.eff,c).join(" · ")); }); }
-function storyBeaten(c){ const nm=c.win.beat, fo=(S.story.foes||[]).find(x=>x.gen===nm); if(!fo||!fo.spawned) return false; if(fo.inCastle) return !S.castles.some(k=>k.gname===nm&&k.owner!==1); return !!S.story.slain; }
+function storyBeaten(c){ const nm=c.win.beat, fo=(S.story.foes||[]).find(x=>x.gen===nm); if(!fo||!fo.spawned) return false; if(fo.inCastle) return !S.castles.some(k=>k.gname===nm&&k.owner!==1); return !!S.story.slain||(!S.armies.some(a=>a.owner!==1&&a.gen!=null&&gen(a.gen).name===nm)&&!S.castles.some(k=>k.gname===nm&&k.owner!==1)); }
 function storyGoalText(){ if(!S||!S.story) return ""; const c=CAMPAIGN[S.story.oid].ch[S.story.n]; let t=`<b>${S.story.oid===4?"숨은 결말":"제"+(S.story.n+1)+"장"}</b> ${c.goal}`;
   if(c.win.hold||c.win.survive){ const left=Math.max(0,S.story.start+c.win.turns-S.turn); t+=` — 남은 턴 <b>${left}</b>`; }
   if(c.win.take) t+=" — "+c.win.take.map(id=>{ const k=S.castles.find(x=>x.id===id); return k.name+(k.owner===1?" ✔":""); }).join(", ");
@@ -3198,12 +3232,18 @@ function storyGoalText(){ if(!S||!S.story) return ""; const c=CAMPAIGN[S.story.o
   if(S.story.fire&&S.turn<S.story.fire.turn) t+=` · <span style="color:#9D352D">화공 ${S.story.fire.turn-S.turn+1}턴 뒤</span>`;
   if(S.story.pouch==="sealed") t+=` <button class="pouch" ${pouchReady()?"":"disabled"} onclick="openPouch()" title="${c.pouch.desc}">錦 금낭 ${pouchReady()?"열기":"(위기 때)"}</button>`;
   return t; }
+function storySurrender(){ // 본성이 내 손에 들어온 나라는 남은 성과 함께 항복
+  if(!S.story||!CAMPAIGN[S.story.oid].ch[S.story.n].win.unify) return; const home={1:"cp",2:"bo",3:"uj"};
+  for(const f of [2,3]){ if(!S.fac[f].alive) continue; const k=S.castles.find(x=>x.id===home[FACTIONS[f].oid]); if(!k||k.owner!==1) continue;
+    const L=castlesOf(f); L.forEach(c=>{ c.owner=1; c.garrison=Math.max(100,Math.round(c.garrison*.4)); c.order=50; S.tiles[c.idx].owner=1; }); S.tiles.forEach(t=>{ if(t.owner===f) t.owner=1; }); S.armies.filter(a=>a.owner===f).forEach(removeArmy); S.fac[f].alive=false;
+    const t=`${k.name}이 함락되자 ${josa(fname(f),"이가")} 항복했습니다.`+(L.length?` 남은 성 ${L.length}곳이 우리 편이 되었습니다.`:""); log(t,true); toast(t); return true; } }
 function storyCheck(){
   const gb=document.getElementById("goalbar"); if(gb){ gb.style.display=S&&S.story&&!S.over?"block":"none"; if(S&&S.story) gb.innerHTML=storyGoalText(); }
   if(!S||!S.story||S.story.done||S.over) return;
+  if(storySurrender()){ setTimeout(()=>{ if(S&&!S.over) render(); },0); }
   const c=CAMPAIGN[S.story.oid].ch[S.story.n]; const W=c.win; const byId=id=>S.castles.find(k=>k.id===id);
   Object.entries(c.joins||{}).forEach(([id,nm])=>{ const g=S.gens.find(x=>x.name===nm); if(g&&g.fac!==1&&byId(id).owner===1){ g.fac=1; g.loy=80; log(`${nm}이(가) ${FACTIONS[1].name}에 합류했다!`,true); } });
-  if(c.waves){ const w=c.waves[S.turn-S.story.start]; if(w&&S.story.wave!==S.turn){ S.story.wave=S.turn; w.forEach(fo=>storySpawn({...fo,troops:scaleN(c,fo.troops)})); toast("적의 증원군이 나타났다!"); } }
+  if(c.waves){ const w=c.waves[S.turn-S.story.start]; if(w&&S.story.wave!==S.turn){ S.story.wave=S.turn; w.forEach(fo=>storySpawn({...fo,troops:foeN(c,fo.troops)})); toast("적의 증원군이 나타났다!"); } }
   if(W.hold && W.hold.some(id=>byId(id).owner!==1)){ S.story.done=true; return storyLose(`${W.hold.map(id=>byId(id).name).filter((x,i)=>byId(W.hold[i]).owner!==1).join(", ")}을(를) 빼앗겼습니다.`); }
   let ok=false;
   if(W.take) ok=W.take.every(id=>byId(id).owner===1);
@@ -3790,7 +3830,7 @@ function showSelect(cur){
     <p class="small" style="margin:0">추천 이유: ${X.diffWhy}</p></div>
     ${MODE==="story"?`<p class="small" style="margin:8px 0 0"><b>「${CAMPAIGN[cur].title}」</b> — ${CAMPAIGN[cur].ch.length}장으로 이어지는 이야기</p>`:""}<div class="opts"><button id="pick" class="primary">${F.name}(으)로 천하에 나선다</button><button id="home">시작 화면으로</button></div>`, b=>{
       b.querySelectorAll(".fcard").forEach(c=>c.onclick=()=>showSelect(+c.dataset.o));
-      b.querySelector("#home").onclick=()=>{ closeModal(); titleShow(); }; b.querySelector("#pick").onclick=()=>{ setPlayer(cur); newGame(); VIEW.w=0; render(); renderLog(); showFacPrologue(0); };
+      b.querySelector("#home").onclick=()=>{ closeModal(); titleShow(); }; b.querySelector("#pick").onclick=()=>{ setPlayer(cur); newGame(); VIEW.w=0; render(); renderLog(); closeModal(); if(MODE==="story"&&!(storyProg()[PICK]||0)) storyStart(0); else showFacPrologue(99); };
     },"選");
 }
 function showFacPrologue(n){
@@ -4034,9 +4074,11 @@ const sfx={
 };
 function toggleSound(){ SFX.on=!SFX.on; try{ localStorage.setItem("chd_sound",SFX.on?"on":"off"); }catch(e){} const b=document.getElementById("btnSnd"); if(b) b.textContent=SFX.on?"♪":"♪̸"; if(SFX.on) sfx.tap(); }
 // ---------------- 저장·이어하기 (이 브라우저에 자동 저장) ----------------
-function saveGame(){ try{ const d=JSON.parse(JSON.stringify(S,(k,v)=>k==="fx"?[]:v)); localStorage.setItem("chd_save_v3",JSON.stringify(d)); }catch(e){} }
-function loadSave(){ try{ const t=localStorage.getItem("chd_save_v3"); if(!t) return null; const d=JSON.parse(t); return d&&d.tiles&&!d.over?d:null; }catch(e){ return null; } }
-function clearSave(){ try{ localStorage.removeItem("chd_save_v3"); }catch(e){} }
+const SAVE_KEY={story:"chd_save_story",free:"chd_save_free"};
+(()=>{ try{ const t=localStorage.getItem("chd_save_v3"); if(!t) return; const d=JSON.parse(t), k=SAVE_KEY[d&&d.story?"story":"free"]; if(!localStorage.getItem(k)) localStorage.setItem(k,t); localStorage.removeItem("chd_save_v3"); }catch(e){} })(); // 예전 저장 옮기기
+function saveGame(){ if(TUT.on) return; try{ const d=JSON.parse(JSON.stringify(S,(k,v)=>k==="fx"?[]:v)); d.at=Date.now(); localStorage.setItem(SAVE_KEY[S.story?"story":"free"],JSON.stringify(d)); }catch(e){} }
+function loadSave(m){ if(!m){ const a=loadSave("story"), b=loadSave("free"); return a&&b?((a.at||0)>=(b.at||0)?a:b):a||b; } try{ const t=localStorage.getItem(SAVE_KEY[m]); if(!t) return null; const d=JSON.parse(t); return d&&d.tiles&&!d.over?d:null; }catch(e){ return null; } }
+function clearSave(){ try{ localStorage.removeItem(SAVE_KEY[S&&S.story?"story":"free"]); }catch(e){} }
 // ---------------- 인트로·시작 화면 ----------------
 let MODE=null; // "story" | "free" : 시작 화면에서 고른 방식
 function embers(cv,n,warm){ // 불티와 연기 먼지
@@ -4102,17 +4144,17 @@ const FS={ can(){ const d=document; return !!(d.fullscreenEnabled||d.webkitFulls
 document.addEventListener("click",e=>{ if(FS.off||FS.on()||!FS.can()||!matchMedia("(pointer:coarse)").matches) return; if(!e.target.closest("#intro,#ttl")||e.target.closest('[data-a="fs"]')) return; FS.enter(); },true);
 ["fullscreenchange","webkitfullscreenchange"].forEach(k=>document.addEventListener(k,()=>{ const b=document.querySelector('#ttl [data-a="fs"]'); if(b) b.textContent=FS.on()?"창으로 보기":"전체 화면"; }));
 function titleShow(sv){
-  document.getElementById("ttl")?.remove(); const v=document.createElement("div"); v.id="ttl"; v.className="show"; if(sv===undefined) sv=loadSave(); const F=sv&&(sv.story&&sv.story.oid===4?{name:"구국 금군"}:BASE_FAC[sv.pick||1]);
+  document.getElementById("ttl")?.remove(); const v=document.createElement("div"); v.id="ttl"; v.className="show"; const SV={story:loadSave("story"),free:loadSave("free")}; sv=loadSave(); if(SV.story&&SV.free){ v.classList.add("two"); sv=(SV.story.at||0)>=(SV.free.at||0)?SV.story:SV.free; } else sv=SV.story||SV.free;
   v.innerHTML=`<main class="ttl-main"><h1 class="ttl-brand"><span class="ko"><img src="art/logo_ko.webp" alt="용이 남긴 전쟁" width="1400" height="278"><small>세 군주, 하나의 천하</small></span><img class="han" src="art/logo_han.webp" alt="" width="342" height="1100"></h1><nav class="ttl-menu pan" aria-label="게임 메뉴">
-   <button type="button" class="ttl-btn is-selected" data-a="cont" ${sv?"":"hidden"}><strong>이어하기</strong><span class="ttl-desc">${sv?F.name:""}, ${sv?sv.story?`스토리 제${sv.story.n+1}장`:"자유 모드":""}, ${sv?`${year(sv.turn)}년차 ${season(sv.turn)}`:""}</span></button>
+   ${["story","free"].map(m=>{ const d=SV[m]; if(!d) return ""; const f=d.story&&d.story.oid===4?{name:"구국 금군"}:BASE_FAC[d.pick||1]; return `<button type="button" class="ttl-btn ${d===sv?"is-selected":""}" data-a="${m==="story"?"contS":"contF"}"><strong>${m==="story"?"스토리 이어하기":"자유 모드 이어하기"}</strong><span class="ttl-desc">${f.name}, ${d.story?(d.story.oid===4?"숨은 결말":`제${d.story.n+1}장`)+", ":""}${year(d.turn)}년차 ${season(d.turn)}</span></button>`; }).join("")}
    <button type="button" class="ttl-btn ${sv?"":"is-selected"}" data-a="story"><strong>스토리 모드</strong><span class="ttl-desc">한 군주의 이야기를 10장에 걸쳐 따라갑니다</span></button>
    <button type="button" class="ttl-btn" data-a="free"><strong>자유 모드</strong><span class="ttl-desc">빈 대륙에서 시작해 나만의 방식으로 천하를 통일합니다</span></button>
-   <div class="ttl-small"><button type="button" data-a="tut">배우기</button><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">시험판 v1.10</footer>`;
+   <div class="ttl-small"><button type="button" data-a="tut">배우기</button><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">시험판 v1.11</footer>`;
   document.body.append(v);
   const bye=()=>{ document.removeEventListener("keydown",tk); v.style.transition="opacity .5s"; v.style.opacity=0; v.style.pointerEvents="none"; setTimeout(()=>v.remove(),520); };
-  const fresh=(m)=>{ const go=()=>{ MODE=m; bye(); closeModal(); clearSave(); newGame(); showPrologueOnce(); }; go(); };
-  const A={cont(){ bye(); MODE=sv.story?"story":"free"; closeModal(); setPlayer(sv.pick||1); fixHidden(sv); S=sv; S.fx=[]; S.selected=null; VIEW.w=0; render(); renderLog(); }, story(){ ask("story"); }, free(){ ask("free"); }, tut(){ if(sv) return ask("tut"); MODE="free"; bye(); closeModal(); start(true); }, intro(){ bye(); introShow(()=>titleShow(sv)); }, fs(){ FS.toggle(); }, snd(){ toggleSound(); const sb=v.querySelector('[data-a="snd"]'); sb.textContent=SFX.on?"소리 켜짐":"소리 꺼짐"; sb.setAttribute("aria-pressed",SFX.on); }};
-  const ask=m=>{ const go=()=>{ if(m==="tut"){ MODE="free"; bye(); closeModal(); start(true); } else fresh(m); }; if(!sv) return go(); const p=v.querySelector(".pan"), keep=p.innerHTML; p.innerHTML=`<button type="button" class="ttl-btn" data-y><strong>새로 시작</strong><span class="ttl-desc">저장된 판이 지워지고 처음부터 시작합니다</span></button><button type="button" class="ttl-btn is-selected" data-n><strong>돌아가기</strong><span class="ttl-desc">저장된 판을 그대로 둡니다</span></button>`; p.querySelector("[data-y]").onclick=go; p.querySelector("[data-n]").onclick=()=>{ p.innerHTML=keep; bind(); }; };
+  const fresh=(m)=>{ const go=()=>{ MODE=m; bye(); closeModal(); newGame(); showPrologueOnce(); }; go(); };
+  const cont=d=>{ bye(); MODE=d.story?"story":"free"; closeModal(); setPlayer(d.pick||1); fixHidden(d); S=d; S.fx=[]; S.selected=null; VIEW.w=0; render(); renderLog(); }; const A={contS(){ cont(SV.story); }, contF(){ cont(SV.free); }, story(){ ask("story"); }, free(){ ask("free"); }, tut(){ if(SV.free) return ask("tut"); MODE="free"; bye(); closeModal(); start(true); }, intro(){ bye(); introShow(()=>titleShow(sv)); }, fs(){ FS.toggle(); }, snd(){ toggleSound(); const sb=v.querySelector('[data-a="snd"]'); sb.textContent=SFX.on?"소리 켜짐":"소리 꺼짐"; sb.setAttribute("aria-pressed",SFX.on); }};
+  const ask=m=>{ const go=()=>{ if(m==="tut"){ MODE="free"; bye(); closeModal(); start(true); } else fresh(m); }; if(!SV[m==="story"?"story":"free"]) return go(); const p=v.querySelector(".pan"), keep=p.innerHTML; p.innerHTML=`<button type="button" class="ttl-btn" data-y><strong>새로 시작</strong><span class="ttl-desc">${m==="story"?"기존 스토리 저장이 지워집니다. 자유 모드 저장은 그대로 남습니다.":"기존 자유 모드 저장이 지워집니다. 스토리 저장은 그대로 남습니다."}</span></button><button type="button" class="ttl-btn is-selected" data-n><strong>돌아가기</strong><span class="ttl-desc">저장된 판을 그대로 둡니다</span></button>`; p.querySelector("[data-y]").onclick=go; p.querySelector("[data-n]").onclick=()=>{ p.innerHTML=keep; bind(); }; };
   const bind=()=>v.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{ if(b.dataset.a!=="snd") sfx.tap(); A[b.dataset.a](); }); bind(); const tk=e=>{}; document.addEventListener("keydown",tk);
 }
 function showPrologueOnce(){ VIEW.w=0; render(); renderLog(); showSelect(PICK); }
