@@ -1285,6 +1285,68 @@ body.betray #app{filter:grayscale(1) contrast(1.1);transition:filter .3s}
 @media(orientation:portrait) and (max-height:680px){#ttl .ttl-brand{width:100%;height:auto}#ttl .ttl-brand .ko{width:248px}#ttl .ttl-brand .han{height:76px}#ttl .ttl-brand small{font-size:13px;margin-top:6px}}
 @media(orientation:landscape) and (max-height:480px){#ttl .ttl-main{width:min(400px,50vw)}#ttl .ttl-brand{width:auto;height:auto}#ttl .ttl-brand .ko{width:290px}#ttl .ttl-brand .han{height:78px}#ttl .ttl-brand small{font-size:13px;margin-top:5px}}
 #ttl .ttl-small{display:flex;width:max-content;max-width:100%;gap:6px}#ttl .ttl-small button{padding:4px 8px}@media(max-width:400px){#ttl .ttl-small{gap:2px;margin-left:6px!important}}
+/* v1.10 지도 안내 배치 (GPT 전략 지도 UX V6.0) */
+#hud{--ui-gap:8px;--ui-edge:12px;position:absolute;inset:0;z-index:5;pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 88px;grid-template-rows:auto auto minmax(0,1fr) auto;gap:var(--ui-gap);padding:var(--ui-edge);box-sizing:border-box;overflow:hidden;font-family:"Gowun Dodum",sans-serif}
+#hud #radial{display:contents}
+#hud :is(#goalcard,#cpbox,#disbar,#btnSide,#toast,#zoom,#advisor,.abar){position:relative!important;inset:auto!important;transform:none!important;min-width:0;min-height:0;max-width:100%;max-height:100%;margin:0;box-sizing:border-box;font-size:14px;line-height:1.4;z-index:20;pointer-events:auto}
+#goalcard{grid-column:1;grid-row:1;align-self:start;justify-self:start;display:grid;grid-template-columns:minmax(0,1fr) auto 72px 48px;grid-template-rows:auto auto auto;gap:5px 6px;width:min(100%,440px);padding:12px;background:#1C201F;border:1px solid #51564D;border-left:3px solid #B43B32;border-radius:3px;box-shadow:0 4px 12px rgba(0,0,0,.2);color:#F0EEE7}
+#goalcard .g-ch{grid-column:1;grid-row:1;min-width:0;color:#C0C5BC;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+#goalcard .g-t{grid-column:1/3;grid-row:2;min-width:0;color:#F3F0E9;font-family:"Song Myung",serif;font-size:22px;font-weight:400;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+#goalcard .g-p{grid-column:2;grid-row:1;color:#DCC99E;font-size:14px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+#goalcard .g-n{grid-column:1/3;grid-row:3;min-width:0;color:#B6D3BD;font-size:14px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+#goalcard button.g-see,#goalcard button.pouch{grid-row:2/4;display:flex;align-items:center;justify-content:center;align-self:center;min-width:44px;min-height:44px;width:100%;margin:0;padding:5px 3px;box-sizing:border-box;background:#303630;border:1px solid #697064;outline:0;border-radius:3px;box-shadow:none;color:#F0EEE7;font-family:"Gowun Dodum",sans-serif;font-size:14px;font-weight:400;line-height:1.2;text-align:center;white-space:normal;word-break:keep-all;cursor:pointer}
+#goalcard button.g-see{grid-column:3}#goalcard button.pouch{grid-column:4;color:#E2CFA0}#goalcard button.pouch:disabled{color:#ADB1A8;cursor:not-allowed}
+#goalcard button.g-see:hover,#goalcard button.pouch:not(:disabled):hover{background:#41483E;border-color:#BBA477}
+#cpbox{grid-column:2;grid-row:1;align-self:start;justify-self:end;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;align-items:center;gap:8px;width:min(100%,248px);padding:12px;background:#1C201F;border:1px solid #51564D;border-radius:3px;box-shadow:0 4px 12px rgba(0,0,0,.18);color:#F0EEE7}
+#cpbox .cp-l{grid-column:1;grid-row:1;font-size:16px;font-weight:700;line-height:1.2;color:#E9E5D8}
+#cpbox .cp-n{grid-column:2;grid-row:1;font-size:21px;font-weight:700;line-height:1.2;color:#E3C78E;font-variant-numeric:tabular-nums;white-space:nowrap}#cpbox .cp-n small{font-size:14px;color:#C0C5BC;font-weight:400}
+#cpbox .cp-p,#mission .cp-p{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;gap:4px;width:100%;min-width:0;margin:0;padding:0;box-sizing:border-box}
+#cpbox .cp-p{grid-column:1/-1;grid-row:2}
+#cpbox .cp-p i,#mission .cp-p i{display:block;width:100%;height:9px;box-sizing:border-box;background:#CBB17D;border:1px solid #CBB17D;border-radius:1px;transform:none}
+#cpbox .cp-p i.e,#mission .cp-p i.e{background:#363B36;border-color:#777B70}
+#cpbox .cp-h{grid-column:1/-1;grid-row:3;min-width:0;color:#C0C5BC;font-size:14px;line-height:1.3;word-break:keep-all}
+#cpbox.zero{border-color:#B43B32;background:#292320}#cpbox.zero .cp-n,#cpbox.zero .cp-h{color:#F3A39A}
+#hud #disbar{grid-column:1;grid-row:2;align-self:start;justify-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:fit-content;min-height:34px;padding:7px 10px;background:rgba(24,29,26,.94);border:0;border-left:2px solid #BBA477;border-radius:2px;color:#E7DCC1;line-height:1.35;word-break:keep-all}
+#hud #disbar span{background:none;border:0;padding:0;font-size:14px;color:inherit}#hud #disbar .om{text-decoration:underline;text-underline-offset:3px}
+#hud #btnSide{grid-column:3;grid-row:1;align-self:start;justify-self:end;display:flex;align-items:center;justify-content:center;width:88px;min-height:44px;padding:5px 6px;background:#252A26;border:1px solid #64695E;outline:0;border-radius:3px;box-shadow:none;color:#E9E5D8;font-family:"Gowun Dodum",sans-serif;font-size:14px;line-height:1.2;text-align:center;word-break:keep-all;cursor:pointer}#hud #btnSide:hover{background:#3D443C}
+#hud #toast{grid-column:2;grid-row:2;align-self:start;justify-self:end;display:block;width:fit-content;min-height:34px;padding:7px 10px;background:#252B25;border:1px solid #767F70;border-radius:3px;color:#F0EEE7;font-size:14px;line-height:1.35;text-align:left;word-break:keep-all;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility .18s ease}#hud #toast.on{opacity:1;visibility:visible}
+#hud #zoom{grid-column:3;grid-row:2/5;align-self:end;justify-self:end;display:flex;flex-direction:column;gap:0;width:44px;padding:0!important;background:#242925;border:1px solid #6D7166;border-radius:3px;overflow:hidden}
+#hud #zoom button{position:relative;display:flex;align-items:center;justify-content:center;width:44px!important;height:44px!important;min-width:44px;min-height:44px;margin:0;padding:0;background:transparent;border:0;outline:0;border-bottom:1px solid #51574E;border-radius:0;box-shadow:none;color:#E9E5D8;font:400 20px/1 "Song Myung",serif;cursor:pointer}#hud #zoom button:last-child{border-bottom:0}#hud #zoom button:hover{background:#41483E}
+#hud #advisor{grid-column:1;grid-row:3;align-self:start;justify-self:start;width:min(300px,100%)!important;height:fit-content;overflow:auto;scrollbar-width:thin}#advisor button{min-height:44px;font-size:14px}
+#hud .abar{grid-column:1/3;grid-row:4;align-self:end;justify-self:center;width:min(100%,640px)!important;max-width:100%!important;padding:9px 10px 10px;background:#1C201F;border:1px solid #666D61;border-radius:4px;box-shadow:0 5px 18px rgba(0,0,0,.28);color:#F0EEE7}
+.abar .ahint{width:100%;margin:0 0 7px;padding:0 2px;box-sizing:border-box;color:#C2C8BB;font-size:14px;line-height:1.4;text-align:left;word-break:keep-all}.abar .ahint b{color:#F0EEE7}
+.abar .arow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;gap:6px;width:100%;min-width:0;margin:0;padding:0}
+#hud .abar button.rb.inbar{position:relative!important;inset:auto!important;transform:none!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;width:100%;height:auto;min-width:0;min-height:84px;margin:0;padding:6px 4px;box-sizing:border-box;background:#30362F;border:1px solid #73796B;outline:0;border-radius:3px;box-shadow:none;color:#F0EEE7;font-family:"Gowun Dodum",sans-serif;font-size:14px;line-height:1.2;text-align:center;overflow:hidden;cursor:pointer;transition:background-color .12s ease,border-color .12s ease}
+#hud .abar button.rb.inbar:hover{background:#444D40;border-color:#C3AC7B}#hud .abar button.rb.inbar:active{background:#555C49}
+#hud .abar .rb.inbar .ch{position:static;display:grid;place-items:center;flex:0 0 auto;width:34px;height:34px;margin:0 auto;border-radius:50%;overflow:hidden;background:#E9E5D8;color:#232923;font-size:20px}
+#hud .abar .rb.inbar .lb{position:static;transform:none;display:block;width:100%;margin:0;padding:0;background:none;border:0;color:#F4F0E8;font-family:inherit;font-size:15px;font-weight:700;line-height:1.25;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+#hud .abar .rb.inbar .sb{position:static;transform:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;width:100%;margin:0;padding:0;background:none;border:0;color:#D5C49E;font-family:inherit;font-size:14px;font-weight:400;line-height:1.2;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;overflow:hidden}
+#hud .abar .rb.inbar.off{background:#252925;border-color:#555B51;opacity:1;filter:none}#hud .abar .rb.inbar.off .ch{filter:grayscale(1);opacity:.6}#hud .abar .rb.inbar.off .lb,#hud .abar .rb.inbar.off .sb{color:#ADB1A8}
+#mission{position:fixed;inset:0;z-index:290;display:none;align-items:center;justify-content:center;width:100%;height:100vh;height:100dvh;box-sizing:border-box;padding:20px;background:rgba(12,15,14,.88);font-family:"Gowun Dodum",sans-serif;overflow:hidden;overscroll-behavior:contain}#mission.show{display:flex}
+#mission .ms{position:relative;width:min(600px,100%);max-height:100%;box-sizing:border-box;padding:28px 32px;background:#E9E5D8;border:0;border-top:3px solid #A33C32;border-radius:3px;box-shadow:0 14px 48px rgba(0,0,0,.35);color:#282D27;overflow:auto;scrollbar-width:thin}
+#mission .ms-k{margin:0 0 9px;color:#8E3931;font-size:14px;font-weight:700;line-height:1.4;letter-spacing:.08em}
+#mission h2{margin:0 0 12px;color:#232923;font-family:"Song Myung",serif;font-size:32px;font-weight:400;line-height:1.3;word-break:keep-all}
+#mission .ms-w{margin:0 0 18px;color:#444A40;font-size:16px;line-height:1.65;word-break:keep-all}
+#mission ol.ms-s{margin:0 0 16px;padding:0 0 0 27px;color:#282D27;font-size:16px;line-height:1.55}#mission ol.ms-s li{margin:0 0 10px;padding:0 0 10px 4px;border-bottom:1px solid #C5C7BB;word-break:keep-all}#mission ol.ms-s li:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}#mission ol.ms-s li::marker{color:#9C3D34;font-weight:700}
+#mission .ms-c{margin:0 0 18px;padding:14px;background:#DADDD1;border-left:3px solid #8A927B;border-radius:2px}#mission .ms-c b{display:block;margin-bottom:8px;font-size:15px}#mission .ms-c .cp-p{max-width:200px;margin-bottom:10px}#mission .ms-c .cp-p i{height:10px;background:#94764E;border-color:#94764E}#mission .ms-c p{margin:0;color:#353D32;font-size:14px;line-height:1.6}
+#mission button.ms-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0;padding:10px;background:#973C32;border:1px solid #973C32;outline:0;border-radius:3px;box-shadow:none;color:#fff;font:400 18px/1.2 "Song Myung",serif;cursor:pointer}#mission button.ms-go:hover{background:#AE473B}
+.goalmark circle{fill:rgba(223,193,129,.08);stroke:#F0CC7D;stroke-width:2.5;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}.goalmark path{fill:#F0CC7D;stroke:#292D24;stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}.goalmark text{fill:#232923;font-family:"Gowun Dodum",sans-serif;font-size:14px;font-weight:700}.goalmark.on circle{stroke-width:6;fill:rgba(240,204,125,.25)}
+ul.how{display:grid;gap:8px;list-style:none;margin:12px 0;padding:12px;background:#E1E3D7;border-left:2px solid #7D8C74;border-radius:2px;counter-reset:how}ul.how li{position:relative;counter-increment:how;margin:0;padding:0 0 0 23px;color:#343B31;font-size:14px;line-height:1.55;word-break:keep-all}ul.how li::before{content:counter(how) ".";position:absolute;top:0;left:0;color:#786343;font-weight:700}
+#btnEnd.ready{background:#B43B32!important;border-color:#E49B8B!important;color:#fff!important;outline:2px solid #D88372;outline-offset:-3px;font-weight:700}#btnEnd.ready:hover{background:#C34B40!important}
+#hud button:focus-visible,#btnEnd:focus-visible{outline:2px solid #F0CC7D!important;outline-offset:-3px}#mission button:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+#top .res .cp{display:none!important}#goalbar{display:none!important}
+@media(min-width:1600px){#hud{--ui-edge:16px;--ui-gap:10px}#goalcard .g-t{font-size:24px}#cpbox{width:min(260px,100%)}#hud .abar{width:min(660px,100%)!important}#hud .abar .rb.inbar .ch{width:38px;height:38px}}
+@media(max-width:1150px){#hud{--ui-edge:8px;--ui-gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 52px}#goalcard{grid-template-columns:minmax(0,1fr) auto 44px 44px;padding:8px;gap:4px}#goalcard .g-t{font-size:19px}#cpbox{padding:9px;gap:6px}#hud #btnSide{width:52px;padding:3px}#hud #advisor{width:min(280px,100%)!important}#hud .abar{width:100%!important}}
+@media(max-width:900px) and (min-height:481px){#hud{--ui-edge:6px;--ui-gap:4px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;grid-template-rows:auto auto auto minmax(0,1fr) auto}#goalcard{grid-column:1/-1;grid-row:1;justify-self:stretch;grid-template-rows:auto auto;width:100%;gap:3px 4px;padding:7px 6px 7px 8px}#goalcard .g-ch{display:none}#goalcard .g-t{grid-column:1;grid-row:1;font-size:18px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#goalcard .g-p{align-self:center}#goalcard .g-n{grid-row:2;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#goalcard button.g-see,#goalcard button.pouch{grid-row:1/3;width:44px;height:44px;padding:3px 1px;line-height:1.15}#cpbox{grid-column:1/3;grid-row:2;align-self:stretch;justify-self:stretch;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto auto;width:100%;gap:5px;padding:7px 8px}#cpbox .cp-l{font-size:14px;white-space:nowrap}#cpbox .cp-n{font-size:18px}#cpbox .cp-h{grid-column:3;grid-row:1;text-align:right;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cpbox .cp-p{gap:3px}#cpbox .cp-p i{height:6px}#hud #disbar{grid-row:3;min-height:32px;padding:5px 6px}#hud #toast{grid-column:2;grid-row:3;min-height:32px;padding:5px 6px}#hud #zoom{grid-row:2/5;align-self:start}#hud #advisor{grid-column:1/3;grid-row:4;width:min(300px,100%)!important}#hud .abar{grid-column:1/-1;grid-row:5;width:100%!important;padding:5px 4px 6px;border-radius:3px}.abar .ahint{margin-bottom:5px;padding:0 3px;line-height:1.3}.abar .arow{gap:3px}#hud .abar button.rb.inbar{min-height:78px;padding:4px 2px;gap:2px}#hud .abar .rb.inbar .ch{width:25px;height:25px;font-size:15px}#hud .abar .rb.inbar .lb{font-size:14px;line-height:1.2}}
+@media(max-width:420px) and (min-height:481px){#hud{--ui-edge:5px}#goalcard{padding:6px 4px 6px 7px}#goalcard .g-t{font-size:17px}#cpbox{padding:6px;gap:4px}#hud .abar{padding:5px 3px}#mission{padding:12px}#mission .ms{padding:19px 16px}#mission h2{font-size:26px}#mission .ms-w,#mission ol.ms-s{font-size:15px}#mission .ms-c{padding:12px}}
+@media(max-height:480px) and (orientation:landscape){#hud{--ui-edge:4px;--ui-gap:4px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 44px}#goalcard{grid-template-rows:auto auto;width:100%;padding:5px 4px;gap:3px}#goalcard .g-ch{display:none}#goalcard .g-t{grid-column:1;grid-row:1;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#goalcard .g-n{grid-row:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#goalcard button.g-see,#goalcard button.pouch{grid-row:1/3;width:44px;height:44px;padding:2px 1px}#cpbox{align-self:stretch;width:100%;padding:5px 6px;gap:3px}#cpbox .cp-l{font-size:14px}#cpbox .cp-n{font-size:17px}#cpbox .cp-p{gap:2px}#cpbox .cp-p i{height:5px}#cpbox .cp-h{display:none}#hud #disbar,#hud #toast{min-height:28px;padding:4px 6px;line-height:1.3}#hud #zoom{grid-row:1/5;align-self:start}#hud #advisor{max-height:100%}#hud .abar{width:100%!important;padding:4px}.abar .ahint{margin-bottom:3px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.abar .arow{gap:4px}#hud .abar button.rb.inbar{min-height:58px;padding:3px 2px;gap:1px}#hud .abar .rb.inbar .ch{width:20px;height:20px;font-size:13px}#hud .abar .rb.inbar .lb{font-size:14px}#hud .abar .rb.inbar .sb{-webkit-line-clamp:1}#mission{padding:6px 12px}#mission .ms{padding:13px 18px}#mission .ms-k{margin-bottom:4px}#mission h2{margin-bottom:6px;font-size:24px}#mission .ms-w{margin-bottom:10px;font-size:14px;line-height:1.45}#mission ol.ms-s{margin-bottom:10px;font-size:14px}#mission ol.ms-s li{margin-bottom:5px;padding-bottom:5px}#mission .ms-c{margin-bottom:10px;padding:8px 10px}#mission button.ms-go{min-height:44px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){#hud *,.goalmark{animation:none!important;transition:none!important}}
+#main:has(#coach:not(.hide)) #btnSide,#main:has(#coach:not(.hide)) #advisor{display:none!important}
+#goalcard:not(:has(.pouch)){grid-template-columns:minmax(0,1fr) auto 72px}
+@media(max-width:1150px){#goalcard:not(:has(.pouch)){grid-template-columns:minmax(0,1fr) auto 44px}#main:has(#coach:not(.hide)) :is(#cpbox,#toast){margin-right:24px!important;width:auto}}
+@media(max-height:480px) and (orientation:landscape){#bottom{display:none!important}#hud:has(.abar) #goalcard,#hud:has(.abar) #disbar{display:none!important}#hud:has(.abar) #cpbox{grid-column:1/3;grid-template-columns:auto auto minmax(0,1fr);width:100%}#hud:has(.abar) #cpbox .cp-p{grid-column:3;grid-row:1}#hud:has(.abar) #toast{grid-column:1/3;justify-self:center}}
+@media(max-height:480px) and (orientation:landscape){#hud:has(.abar) #advisor{display:none!important}#main:has(#hud .abar) #side{height:26px!important;overflow:hidden!important}}
+@media(max-height:480px){#mission .ms{padding-bottom:0}#mission button.ms-go{position:sticky;bottom:0;margin-bottom:10px;box-shadow:0 0 0 10px #E9E5D8}#mission .ms-c .cp-p{display:none}}
 </style>
 
 </head>
@@ -1304,13 +1366,13 @@ body.betray #app{filter:grayscale(1) contrast(1.1);transition:filter .3s}
     <button class="primary" id="btnEnd">턴 종료</button>
   </div>
   <div id="main">
-    <div id="mapwrap"><svg id="map"></svg><div id="clouds"><i style="top:6%;animation-duration:70s;animation-delay:-10s"></i><i style="top:58%;animation-duration:95s;animation-delay:-50s"></i><i style="top:82%;animation-duration:80s;animation-delay:-30s;width:400px"></i></div><div id="weather"></div><div id="capban"></div><div id="radial"></div><div id="toast"></div><div id="disbar"></div><div id="goalbar"></div><div id="advisor"></div><div id="zoom"><button id="btnZin" aria-label="확대">＋</button><button id="btnZout" aria-label="축소">－</button><button id="btnZfit" aria-label="전체 보기">全</button></div></div>
+    <div id="mapwrap"><svg id="map"></svg><div id="clouds"><i style="top:6%;animation-duration:70s;animation-delay:-10s"></i><i style="top:58%;animation-duration:95s;animation-delay:-50s"></i><i style="top:82%;animation-duration:80s;animation-delay:-30s;width:400px"></i></div><div id="weather"></div><div id="capban"></div><div id="goalbar"></div><div id="hud"><div id="goalcard"></div><div id="cpbox"></div><div id="radial"></div><div id="toast" role="status"></div><div id="disbar"></div><div id="advisor"></div><div id="zoom"><button id="btnZin" aria-label="확대">＋</button><button id="btnZout" aria-label="축소">－</button><button id="btnZfit" aria-label="전체 보기">全</button></div></div></div>
     <div id="side"></div>
     <div id="coach" class="hide"></div>
   </div>
   <div id="bottom">
     <div id="log"></div>
-    <div class="small" id="hint">땅을 누르면 행동 낙관이 뜹니다 · 휠/두 손가락 확대 · 끌어서 이동 · Esc 취소</div>
+    <div class="small" id="hint">성·부대·땅을 누르면 아래에 할 일이 뜹니다 · 휠/두 손가락 확대 · 끌어서 이동 · Esc 취소</div>
   </div>
 </div>
 <div id="modal"><div id="box"></div></div>
@@ -2295,7 +2357,7 @@ function hexPts(x,y,s){const p=[];for(let k=0;k<6;k++){const a=Math.PI/180*(60*k
 function fmt(n){return Math.round(n).toLocaleString("ko-KR");}
 function tileName(i){const k=castleAt(i); if(k) return k.name; const [c,r]=cr(i); return `${TERRAIN[S.tiles[i].t].name}(${c},${r})`;}
 
-function render(){ renderTop(); renderMap(); renderSide(); checkChapter(); renderAdvisor(); renderWeather(); storyCheck(); }
+function render(){ renderTop(); renderMap(); renderSide(); checkChapter(); renderAdvisor(); renderWeather(); storyCheck(); renderGoal(); }
 function renderDisbar(){ const el=document.getElementById("disbar"); if(!el) return; const sea=season(S.turn); let h=`<span style="--c:#c6a559" title="${SEASON_RULE[sea]}"><b>${sea}</b> ${SEASON_FX[sea]}</span>`; const o=S.omen; if(o&&feat("disasters")){ const D=DIS[o.type], k=o.k&&S.castles.find(c=>c.id===o.k); h+=`<span class="om" id="omenbtn" role="button" tabindex="0" style="--c:${D.color}">조짐 · ${D.name.replace(/\(.*\)/,"")} · ${o.type==="cold"?"전역":o.f?fname(o.f):k.name} ${omenP(o)}${omenMine(o)?(o.prep[1]?" · 대비함":" · 대비하기 ▸"):""}</span>`; }
   h+=(S.dis||[]).filter(d=>d.type==="cold"||d.region.some(i=>S.tiles[i].owner===1)).map(d=>`<span class="bad" style="--c:${DIS[d.type].color}">${DIS[d.type].ch} ${DIS[d.type].name.replace(/\(.*\)/,"")}${d.name?" · "+d.name:""} (${d.left}턴)${d.lock?" 봉쇄":""}</span>`).join(""); el.innerHTML=h; const b=document.getElementById("omenbtn"); if(b){ b.onclick=()=>showOmen(); b.onkeydown=e=>{ if(e.key==="Enter") showOmen(); }; } }
 const UIICON={}; ["gold","food","troops","cp","order","castle","supply","recruit","build","talent","attack","camp"].forEach(k=>UIICON[k]="art/ui/"+k+".webp"); Object.assign(UIICON,{"s_봄":"art/ui/s_spring.webp","s_여름":"art/ui/s_summer.webp","s_가을":"art/ui/s_autumn.webp","s_겨울":"art/ui/s_winter.webp"}); // GPT 아이콘 시트
@@ -2513,6 +2575,7 @@ function renderMap(){ ensureMap3(); if(MAP3) MAP3.season(season(S.turn));
     h+=`<g class="stamp"><rect x="${x-20}" y="${y-20}" width="40" height="40" rx="4" fill="#B83227" transform="rotate(-8 ${x} ${y})"/><text x="${x}" y="${y+9}" text-anchor="middle" font-size="26" fill="#F2ECE1" class="nm" transform="rotate(-8 ${x} ${y})">${FAC_CH[S.stamp.f]||"勝"}</text></g>`; }
   if(sel){ const i=sel.type==="army"?(army(sel.id)||{}).idx:sel.idx; if(i!=null){ const [x,y]=hexXY(i); h+=`<polygon points="${hexPts(x,y,SZ-2)}" fill="none" stroke="#1F1D1A" stroke-width="3.4" filter="url(#rough)"/>`; } }
   S.fx.filter(f=>f.kind==="me").forEach(f=>{ const [x,y]=hexXY(f.idx); h+=`<g pointer-events="none"><circle class="tring" cx="${x}" cy="${y}" r="${SZ*1.9}" fill="none" stroke="#B83227" stroke-width="4" stroke-dasharray="10 6"/><rect x="${x-74}" y="${y-SZ*2.6}" width="148" height="26" fill="#B83227"/><text x="${x}" y="${y-SZ*2.6+18}" text-anchor="middle" font-size="15" fill="#F2ECE1" class="nm">여기가 나의 본성</text><g class="tarrow"><path d="M${x-9} ${y-SZ*2.6+26} L${x+9} ${y-SZ*2.6+26} L${x} ${y-SZ*1.95} Z" fill="#B83227"/></g></g>`; });
+  h+=goalMarkSvg();
   if(ADV.hint!=null){ const [x,y]=hexXY(ADV.hint); h+=`<g pointer-events="none"><polygon class="hintring" points="${hexPts(x,y,SZ-1)}" fill="rgba(208,175,111,.18)" stroke="#D0AF6F" stroke-width="4"/><g class="tarrow"><path d="M${x-9} ${y-SZ-26} L${x+9} ${y-SZ-26} L${x} ${y-SZ-10} Z" fill="#9D352D"/></g></g>`; }
   if(TUT.on && TUT.target!=null){ const [x,y]=hexXY(TUT.target); h+=`<g pointer-events="none"><polygon class="tring" points="${hexPts(x,y,SZ-1)}" fill="rgba(184,50,39,.12)" stroke="#B83227" stroke-width="4"/><g class="tarrow"><path d="M${x-9} ${y-SZ-26} L${x+9} ${y-SZ-26} L${x} ${y-SZ-10} Z" fill="#B83227"/></g></g>`; }
   S.tiles.forEach((t,i)=>{ const [x,y]=hexXY(i); h+=`<polygon class="hit" data-i="${i}" points="${hexPts(x,y,SZ)}" fill="transparent" style="cursor:pointer"/>`; });
@@ -2613,30 +2676,61 @@ function tileScreen(i){
   const m=svg.getScreenCTM(); const p=pt.matrixTransform(m); const r=wrap.getBoundingClientRect();
   return [p.x-r.left, p.y-r.top, m.a];
 }
-function showBar(items, hint){
+function showBar(items, hint, at){
   items=tutFilter(items);
   if(!items.length){ document.getElementById("radial").innerHTML=""; return; }
   const box=document.getElementById("radial");
   box.innerHTML=`<div class="abar">${hint?`<div class="ahint">${hint}</div>`:""}<div class="arow">${items.map((it,k)=>`<button class="rb inbar${it.off?' off':''}" data-k="${k}" title="${it.tip||''}" style="animation-delay:${k*35}ms"><span class="ch">${chHtml(it.ch)}</span><span class="lb">${it.label}</span>${it.sub?`<span class="sb">${it.sub}</span>`:''}</button>`).join("")}</div></div>`;
   box.querySelectorAll(".rb").forEach(b=>b.onclick=e=>{ e.stopPropagation(); const it=items[+b.dataset.k]; if(it.off){ toast(it.tip||"지금은 할 수 없어요."); return; } hideRadial(); it.act(); });
-  tutMarkButtons(box);
+  tutMarkButtons(box); keepVisible(at!=null?at:S.selected&&S.selected.type==="army"&&army(S.selected.id)?army(S.selected.id).idx:null); renderGoal();
 }
+// ---------------- 목표·명령력 안내 (v1.10) ----------------
+const GTXT={"aim": "적의 성을 빼앗아 천하를 통일하세요.", "cp": "한 턴에 할 수 있는 행동 수입니다. 턴 종료를 누르면 다시 찹니다.", "cph": "이번 턴 남은 행동", "cp0": "턴 종료 필요", "zero": "명령력을 모두 썼습니다. 턴을 종료하세요.", "goalFree": "두 적국을 무너뜨리세요", "steps": {"take": ["내 부대를 누르고 {성} 쪽으로 이동하세요", "{성} 옆에 닿으면 붉은 칸을 눌러 공격하세요", "수비대를 이기면 성을 차지합니다"], "hold": ["부대를 {성}에 두고 자리를 지키세요", "성에서 병사를 모아 수비대를 늘리세요", "남은 턴을 버티면 이깁니다"], "beat": ["내 부대를 누르고 {장수} 쪽으로 이동하세요", "옆에 닿으면 붉은 칸을 눌러 공격하세요", "{장수}의 부대를 무너뜨리면 이깁니다"], "unify": ["성에서 병사를 모아 부대를 키우세요", "가까운 적의 성부터 하나씩 빼앗으세요", "두 나라의 성을 모두 차지하면 이깁니다"]}, "now": {"pick": "움직일 부대를 선택하세요.", "sel": "이동하거나 공격할 곳을 고르세요.", "near": "목표를 공격할 수 있습니다.", "zero2": "공격에는 명령력 2가 필요합니다.", "moved": "성에서 징병이나 건설을 해 보세요.", "zero": "턴 종료 버튼을 누르세요.", "none": "성을 눌러 부대를 모으세요.", "hold": "적을 막으며 성을 지키세요.", "free": "세력을 키우고 성을 차지하세요."}, "how": ["<b>부대</b>를 누르면 이동·공격할 수 있습니다. (이동 1, 공격 2)", "<b>성</b>을 누르면 병력을 모으고 시설을 짓습니다. (1)", "<b>내 땅</b>을 누르면 농지·도로 등을 짓습니다. (1)"], "why": ["수도로 가는 강 건너 나루 청하진을 차지한다.", "황제가 떠난 대륙의 수도 태화경을 점령한다.", "청하진을 빼앗은 검객 설무진을 격파한다.", "사막을 건너 서령의 황사보를 기습 점령한다.", "강이 범람한 틈을 타 중원의 용문진을 노린다.", "적들의 동맹을 깨기 위해 주암진을 점령한다.", "화공 속에서 주암진을 8턴 동안 지켜낸다.", "대패 후 군주가 빠져나갈 적토관을 사수한다.", "옥새를 노린 배신자 철무한을 격파한다.", "남은 두 나라를 멸망시켜 천하를 통일한다.", "번영의 기반이 될 교역항 비취성을 차지한다.", "본성으로 통하는 천험관에서 서령군을 막는다.", "곡창 풍야성에 숨은 천재 유하선을 영입한다.", "가짜 돈으로 상권을 흔든 백무형을 격파한다.", "강을 건너온 북연군에게서 본성 백옥성을 지킨다.", "서령과 비밀 동맹을 맺을 벽해항을 점령한다.", "동남풍을 이용한 화공으로 주암진을 빼앗는다.", "달아나는 북연군을 끝까지 추격해 적토관을 얻는다.", "동맹을 깬 서령군에게서 곡창 풍야성을 지킨다.", "남은 두 나라를 멸망시켜 천하를 통일한다.", "군자금이 될 핵심 광산 금광성을 먼저 차지한다.", "중원 관문 천험관을 시험하며 진영을 유지한다.", "사막을 건너온 북연군에게서 검각채를 지켜낸다.", "대륙의 혼란 속에서 돈줄인 금광성을 사수한다.", "동맹으로 가는 길을 막는 용병 사홍연을 격파한다.", "주암진을 지키는 북연의 책사 고청명을 쓰러뜨린다.", "적토관을 가로막는 기병장 하후린을 격파한다.", "곡창을 차지하기 위해 중원 명장 엄태산을 꺾는다.", "옥새 호송길을 막아서는 사홍연을 다시 격파한다.", "남은 두 나라를 멸망시켜 천하를 통일한다.", "옥새를 백성에게 돌려주려 수도 태화경을 점령한다."]};
+const josaFill=(t,o)=>t.replace(/\{성\}/g,o.k||"목표 성").replace(/\{장수\}/g,o.g||"적장");
+function goalTarget(){ // 지금 장(또는 자유 모드)의 목표 칸
+  const byId=id=>S.castles.find(k=>k.id===id); const near=()=>{ const mine=castlesOf(1)[0]||{idx:(S.armies.find(a=>a.owner===1)||{}).idx}; if(mine.idx==null) return null; const D=pathMap(mine.idx); return S.castles.filter(k=>k.owner>1).sort((a,b)=>(D[a.idx]??999)-(D[b.idx]??999))[0]||null; };
+  if(!S.story){ const k=near(); return {type:"free",idx:k&&k.idx,k:k&&k.name}; }
+  const W=CAMPAIGN[S.story.oid].ch[S.story.n].win;
+  if(W.take){ const k=W.take.map(byId).find(k=>k&&k.owner!==1)||byId(W.take[0]); return {type:"take",idx:k.idx,k:k.name}; }
+  if(W.hold){ const k=byId(W.hold[0]); return {type:"hold",idx:k.idx,k:k.name}; }
+  if(W.beat){ const a=S.armies.find(a=>a.gen!=null&&gen(a.gen).name===W.beat&&a.owner!==1), k=S.castles.find(k=>k.gname===W.beat&&k.owner!==1); const fo=(S.story.foes||[]).find(x=>x.gen===W.beat); const at=fo&&byId(fo.at); return {type:"beat",g:W.beat,idx:a?a.idx:k?k.idx:at?at.idx:null,k:k?k.name:at?at.name:""}; }
+  if(W.survive) return {type:"hold",idx:S.story.camp!=null?S.story.camp:null,k:"진영"};
+  const k=near(); return {type:"unify",idx:k&&k.idx,k:k&&k.name};
+}
+function goalNow(T){ const cp=S.fac[1].cp, A=S.armies.filter(a=>a.owner===1), N=GTXT.now, sel=S.selected&&S.selected.type==="army"&&army(S.selected.id);
+  if(cp<=0) return N.zero; if(!A.length) return N.none;
+  if(T.type!=="hold"&&T.idx!=null&&A.some(a=>!a.moved&&attackTargets(a).includes(T.idx))) return cp>=2?N.near:N.zero2;
+  if(sel&&sel.owner===1&&!sel.moved) return N.sel; if(A.every(a=>a.moved)) return N.moved;
+  return T.type==="hold"?N.hold:T.type==="free"||T.type==="unify"?N.free:N.pick; }
+function goalProg(T){ const W=S.story&&CAMPAIGN[S.story.oid].ch[S.story.n].win; const o=[];
+  if(!W||W.unify) o.push(`남은 적 성 ${S.castles.filter(k=>k.owner>1).length}곳`);
+  else { if(W.turns) o.push(`남은 턴 ${Math.max(0,S.story.start+W.turns-S.turn)}`); if(W.take&&W.take.length>1) o.push(`점령 ${W.take.filter(id=>S.castles.find(k=>k.id===id).owner===1).length}/${W.take.length}`); if(W.beat) o.push(storyBeaten(CAMPAIGN[S.story.oid].ch[S.story.n])?"격파 완료":"격파 전"); }
+  if(S.story&&S.story.fire&&S.turn<S.story.fire.turn) o.push(`화공 ${S.story.fire.turn-S.turn+1}턴 뒤`);
+  return o.join(" · "); }
+let CPZ=-1;
+function renderGoal(){ const g=document.getElementById("goalcard"), c=document.getElementById("cpbox"); if(!g||!c||!S||!S.fac) return;
+  const cp=S.fac[1].cp, mx=Math.max(cp,cpFor(1)), over=S.over;
+  c.style.display=over?"none":""; c.classList.toggle("zero",cp<=0); c.title=GTXT.cp;
+  c.innerHTML=`<span class="cp-l">명령력</span><b class="cp-n">${cp}<small>/${mx}</small></b><span class="cp-p" aria-hidden="true">${"<i></i>".repeat(cp)}${"<i class='e'></i>".repeat(Math.max(0,mx-cp))}</span><span class="cp-h">${cp>0?GTXT.cph:GTXT.cp0}</span>`;
+  document.getElementById("btnEnd").classList.toggle("ready",cp<=0&&!over);
+  if(cp<=0&&CPZ!==S.turn&&!over&&!TUT.on){ CPZ=S.turn; toast(GTXT.zero); }
+  const hide=over||S.guide||TUT.on; g.style.display=hide?"none":""; if(hide) return;
+  const T=goalTarget(), st=S.story&&CAMPAIGN[S.story.oid].ch[S.story.n];
+  const h=`<span class="g-ch">${S.story?(S.story.oid===4?"숨은 결말":`제${S.story.n+1}장`)+" 목표":"목표"}</span><b class="g-t">${st?st.goal:GTXT.goalFree}</b>${goalProg(T)?`<span class="g-p">${goalProg(T)}</span>`:""}<span class="g-n">${goalNow(T)}</span>${T.idx!=null?`<button type="button" class="g-see">위치 보기</button>`:""}${S.story&&S.story.pouch==="sealed"&&st.pouch?`<button type="button" class="pouch" ${pouchReady()?"":"disabled"} title="${st.pouch.desc}">금낭 ${pouchReady()?"열기":"(위기 때)"}</button>`:""}`;
+  if(g.__h!==h){ g.__h=h; g.innerHTML=h; const b=g.querySelector(".g-see"); if(b) b.onclick=()=>goalSee(); const p=g.querySelector(".pouch"); if(p) p.onclick=()=>openPouch(); }
+}
+function goalSee(){ const T=goalTarget(); if(T.idx==null) return; hideRadial(); S.selected=null; render(); const full=SZ*SQ*(W+0.5)+20; if(VIEW.w<full*0.95){ const [x,y]=hexXY(T.idx); clampView(x-VIEW.w/2,y-VIEW.h*0.5); } addFx(T.idx,"goal",3500); renderMap(); }
+function goalMarkSvg(){ if(!S||S.over||S.guide||TUT.on) return ""; const T=goalTarget(); if(T.idx==null) return ""; const [x,y]=hexXY(T.idx), top=y-SZ*1.12, on=S.fx.some(f=>f.kind==="goal"&&f.until>Date.now());
+  return `<g class="goalmark${on?" on":""}" pointer-events="none"><circle cx="${x}" cy="${y}" r="${SZ*1.12}"/><path d="M${x-24} ${top-24}h48v20h-17l-7 9l-7 -9h-17z"/><text x="${x}" y="${top-9}" text-anchor="middle">${T.type==="hold"?"지킬 곳":"목표"}</text></g>`; }
+function keepVisible(i){ if(i==null) return; const bar=document.querySelector(".abar"), wrap=document.getElementById("mapwrap"); if(!bar||VIEW.w>=(SZ*SQ*(W+0.5)+20)*0.95) return;
+  const gc=document.getElementById("goalcard"), cb=document.getElementById("cpbox"); const top=Math.max(0,...[gc,cb].map(e=>e&&e.offsetParent&&getComputedStyle(e).position!=="static"?0:0)); const [px,py,sc]=tileScreen(i); const lim=bar.getBoundingClientRect().top-wrap.getBoundingClientRect().top; const need=py+SZ*sc*1.15-lim; if(need>0&&need<wrap.clientHeight){ clampView(VIEW.x,VIEW.y+need/sc); document.getElementById("map").setAttribute("viewBox",`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`); } }
+function showMission(done){ const T=goalTarget(), st=S.story&&CAMPAIGN[S.story.oid].ch[S.story.n]; let m=document.getElementById("mission"); if(!m){ m=document.createElement("div"); m.id="mission"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-label","이번 목표"); document.body.append(m); }
+  const key=st?(S.story.oid===4?30:(S.story.oid-1)*10+S.story.n):-1; const steps=GTXT.steps[T.type==="free"?"unify":T.type].map(x=>josaFill(x,T)); const cp=cpFor(1);
+  m.innerHTML=`<div class="ms"><div class="ms-k">${st?(S.story.oid===4?"숨은 결말":`제${S.story.n+1}장`)+" 목표":"자유 모드 목표"}</div><h2>${st?st.goal:GTXT.goalFree}</h2><p class="ms-w">${key>=0?GTXT.why[key]:GTXT.aim}</p><ol class="ms-s">${steps.map(x=>`<li>${x}</li>`).join("")}</ol><div class="ms-c"><b>명령력 ${cp}</b><span class="cp-p" aria-hidden="true">${"<i></i>".repeat(cp)}</span><p>${GTXT.cp}</p><p>이동·징병·건설 1 · 공격 2</p></div><button type="button" class="ms-go">시작하기</button></div>`;
+  m.classList.add("show"); const b=m.querySelector(".ms-go"); b.focus({preventScroll:true}); b.onclick=()=>{ m.classList.remove("show"); sfx.tap(); done&&done(); }; }
 let toastT=0; function toast(msg){ const t=document.getElementById("toast"); if(!t) return; t.textContent=msg; t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),2400); }
 function hideRadial(){ const r=document.getElementById("radial"); if(r) r.innerHTML=""; }
-function showRadial(i, items){
-  items=tutFilter(items); sfx.tap();
-  const box=document.getElementById("radial"); if(!items.length){ box.innerHTML=""; return; }
-  const [cx,cy,sc]=tileScreen(i); const wrap=document.getElementById("mapwrap");
-  const n=items.length; const step=n>3?0.78:0.95; const R=Math.max(n>3?104:96, SZ*sc*1.9);
-  const up=cy-R-40>0; const mid=up?-Math.PI/2:Math.PI/2; const start=mid-(n-1)*step/2;
-  box.innerHTML=items.map((it,k)=>{
-    const a=start+k*step; let x=cx+Math.cos(a)*R, y=cy+Math.sin(a)*R;
-    x=Math.max(30,Math.min(wrap.clientWidth-30,x)); y=Math.max(30,Math.min(wrap.clientHeight-40,y));
-    return `<button class="rb${it.off?' off':''}" style="left:${x}px;top:${y}px;animation-delay:${k*35}ms" data-k="${k}" ${it.off?'aria-disabled="true"':''} title="${it.tip||''}"><span class="ch">${chHtml(it.ch)}</span><span class="lb">${it.label}</span>${it.sub?`<span class="sb">${it.sub}</span>`:''}</button>`;
-  }).join("");
-  box.querySelectorAll(".rb").forEach(b=>b.onclick=e=>{ e.stopPropagation(); const it=items[+b.dataset.k]; if(it.off){ toast(it.tip||"지금은 할 수 없어요."); return; } hideRadial(); it.act(); });
-  tutMarkButtons(box);
-}
+function showRadial(i, items, hint){ sfx.tap(); const k=castleAt(i); showBar(items, hint||`<b>${tileName(i)}</b> — ${k?"할 일을 고르세요":"지을 것을 고르세요"} · 하나에 명령력 1`, i); }
 function improveItems(i,cpOk){
   if(!feat("improve")) return Object.keys(IMPROVE).filter(k=>IMPROVE[k].on.includes(S.tiles[i].t)).map(k=>({ch:IMPROVE[k].ch, label:IMPROVE[k].name.split(" ")[0], sub:"제3장", off:true, tip:"땅 개척은 길잡이 제3장에서 열려요", act:()=>{}}));
   const con=connected(1);
@@ -2650,9 +2744,9 @@ function improveItems(i,cpOk){
 function castleItems(k){
   const cp=S.fac[1].cp>=1; const a=armyAt(k.idx);
   const items=[
-    {ch:"兵", label:"징병", sub:`병력 ${fmt(troopsOf(1))}→${fmt(troopsOf(1)+RECRUIT.men+(k.slots.includes("barracks")?150:0))}`, off:!cp||!canPay(1,RECRUIT.gold,RECRUIT.food), tip:!cp?"명령력이 없어요. 턴 종료를 누르면 다시 채워져요":(!canPay(1,RECRUIT.gold,RECRUIT.food)?`금 ${RECRUIT.gold}·식량 ${RECRUIT.food}이 필요해요`:`금 ${RECRUIT.gold}·식량 ${RECRUIT.food}`),
+    {ch:"兵", label:"징병", sub:`+${RECRUIT.men+(k.slots.includes("barracks")?150:0)}명`, off:!cp||!canPay(1,RECRUIT.gold,RECRUIT.food), tip:!cp?"명령력이 없어요. 턴 종료를 누르면 다시 채워져요":(!canPay(1,RECRUIT.gold,RECRUIT.food)?`금 ${RECRUIT.gold}·식량 ${RECRUIT.food}이 필요해요`:`금 ${RECRUIT.gold}·식량 ${RECRUIT.food}`),
       act:()=>{ const m=doRecruit(1,k); if(m){ S.fac[1].cp--; floatText(k.idx,`장정 ${m}명이 깃발 아래 모였다`); log(`${k.name}에서 ${m}명을 징병했다. (민심 -5)`);} render(); if(m) tutEvent("recruit"); }},
-    {ch:"建", label:"건설", sub:`${k.slots.length}/3`, off:!cp||k.slots.length>=3, tip:k.slots.length>=3?"건설 칸이 꽉 찼다":"성 시설 짓기",
+    {ch:"建", label:"건설", sub:`시설 ${k.slots.length}/3`, off:!cp||k.slots.length>=3, tip:k.slots.length>=3?"건설 칸이 꽉 찼다":"성 시설 짓기",
       act:()=>{ S.selected={type:"castle",idx:k.idx}; render(); showRadial(k.idx, Object.keys(BUILDINGS).map(b=>({ch:{farm:"農",market:"市",barracks:"營",wall:"壁"}[b], label:BUILDINGS[b].name, sub:"금 "+bCost(1,b),
         off:!canPay(1,bCost(1,b)), tip:BUILDINGS[b].desc, act:()=>{ if(doBuild(1,k,b)){ S.fac[1].cp--; sfx.build(); addFx(k.idx,"grow",900); floatText(k.idx,`${BUILDINGS[b].name}이 올라갔다`); log(`${k.name}에 ${josa(BUILDINGS[b].name,"을를")} 지었다.`);} render(); }}))); }},
     {ch:"才", label:"인재", sub:"금 "+SEARCH_COST, off:!cp||!canPay(1,SEARCH_COST), tip:"재야 인재 탐색 (55%)",
@@ -2699,12 +2793,12 @@ function setupPanZoom(){
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ hideRadial(); S.selected=null; render(); } });
 }
 let SIDE_OFF=(()=>{ try{ return localStorage.getItem("chd_side")==="off"; }catch(e){ return false; } })();
-function sideState(){ document.body.classList.toggle("side-off",SIDE_OFF&&!S.selected); let b=document.getElementById("btnSide"); if(!b){ b=document.createElement("button"); b.id="btnSide"; b.type="button"; document.getElementById("mapwrap").append(b); b.onclick=()=>{ SIDE_OFF=!SIDE_OFF; try{ localStorage.setItem("chd_side",SIDE_OFF?"off":"on"); }catch(e){} sideState(); }; } b.textContent=SIDE_OFF?"판세 보기":"판세 접기"; }
+function sideState(){ document.body.classList.toggle("side-off",SIDE_OFF&&!S.selected); let b=document.getElementById("btnSide"); if(!b){ b=document.createElement("button"); b.id="btnSide"; b.type="button"; document.getElementById("hud").append(b); b.onclick=()=>{ SIDE_OFF=!SIDE_OFF; try{ localStorage.setItem("chd_side",SIDE_OFF?"off":"on"); }catch(e){} sideState(); }; } b.textContent=SIDE_OFF?"판세 보기":"판세 접기"; }
 function renderSide(){ sideState(); document.body.classList.toggle("nosel",!S.selected); document.documentElement.style.setProperty("--topH",document.getElementById("top").offsetHeight+"px");
   const el=document.getElementById("side"); const sel=S.selected; let h="";
   if(!sel){
     h+=`<h3>${FACTIONS[1].name} · 군주 ${FACTIONS[1].ruler}</h3><p class="muted">${FACTIONS[1].intro}</p>`;
-    if(S.turn<=2) h+=`<p>땅을 누르면 그 둘레에 <b>행동 낙관</b>이 뜹니다. 내 부대를 누르면 갈 수 있는 칸(초록=이동, 금빛 점선=새 땅 점령)과 공격할 칸(붉은 칸)이 보이고, 그 칸을 누르면 행군합니다. 지도에 ＋ 표시가 있는 내 땅은 지금 개척할 수 있는 땅입니다. 내 땅에는 농지(耕)·도로(道)·망루(樓)·채광장(鑛)을 지을 수 있고, 부대는 주둔(屯)해 진지를 칠 수 있습니다. 휠이나 두 손가락으로 확대, 끌어서 지도를 옮깁니다.</p>`;
+    if(S.turn<=3) h+=`<ul class="how">${GTXT.how.map(x=>`<li>${x}</li>`).join("")}</ul>`;
     h+=`<h3>세력 현황</h3>`;
     for(const f of [1,2,3]){ const al=S.fac[f].alive; h+=`<div class="row"><span style="color:${FACTIONS[f].color};font-weight:700">■ ${FACTIONS[f].name}</span><span>${al?`성 ${castlesOf(f).length} · 병력 ${fmt(troopsOf(f))}`:"멸망"}</span></div>`; }
     h+=`<p class="small">승리: 다른 두 세력을 모두 멸망시키면 천하 통일입니다. 성을 모두 잃으면 패배입니다.</p>`;
@@ -3059,7 +3153,7 @@ function applyFx(e,c,atStart){ const fx=S.story.fx; const byGen=nm=>S.armies.fin
 function storyBegin(c){
   storySpawnDue(c);
   for(const f of [1,2,3]){ S.fac[f].alive=castlesOf(f).length>0||S.armies.some(a=>a.owner===f); S.fac[f].cp=cpFor(f); }
-  render(); showMine(); toast("목표: "+c.goal); saveGame();
+  render(); showMine(); saveGame(); showMission(()=>showMine());
 }
 function storySpawnDue(c){ // 지연이 끝난 적 부대를 전장에 내보냄
   for(const fo of S.story.foes){ if(fo.spawned) continue; if((fo.delay||0)>S.turn-S.story.start) continue; fo.spawned=true; if(fo.gone) continue;
@@ -3712,7 +3806,7 @@ function showFacPrologue(n){
     <div class="opts"><button id="guide" class="primary">길잡이 모드로 시작 — 책사가 곁에서 돕고, 기능이 장(章)마다 하나씩 열립니다 (추천)</button>${MODE==="free"?"":`<button id="story" class="primary">📜 스토리 모드 — 「${CAMPAIGN[PICK].title}」 10장 캠페인</button>`}<button id="tut">따라 하며 배우기 (조작 연습 8단계)</button><button id="go">모든 기능으로 바로 시작 (숙련자)</button></div>`, b=>{
       const begin=t=>{closeModal(); log(`${year(1)}년차 봄, ${josa(F.ruler,"이가")} ${F.name}의 깃발을 들었다.`,true); render(); showMine(); if(t) tutStart();};
       b.querySelector("#guide").onclick=()=>{ S.guide=true; S.chapter=1; begin(false); setTimeout(()=>modal(`<div class="small" style="color:#9D352D">길잡이 모드</div><h2>${CHAPTERS[1].t}</h2><p class="muted">${CHAPTERS[1].sub}</p><div class="ag" style="margin:8px 0"><b>목표</b> ${CHAPTERS[1].goal}</div><p class="small">왼쪽 위 <b>${advisor().name}</b>의 붉은 버튼(▶)을 누르면 지금 할 일을 지도에 표시해 줍니다.</p><div class="opts"><button id="ok" class="primary">시작한다</button></div>`, bb=>bb.querySelector("#ok").onclick=()=>{closeModal(); render();}, "章"),400); };
-      b.querySelector("#tut").onclick=()=>{ S.guide=false; S.chapter=5; begin(true); }; { const st=b.querySelector("#story"); if(st) st.onclick=()=>{ closeModal(); storyMenu(); }; } b.querySelector("#go").onclick=()=>{ S.guide=false; S.chapter=5; begin(false); }; });
+      b.querySelector("#tut").onclick=()=>{ S.guide=false; S.chapter=5; begin(true); }; { const st=b.querySelector("#story"); if(st) st.onclick=()=>{ closeModal(); storyMenu(); }; } b.querySelector("#go").onclick=()=>{ S.guide=false; S.chapter=5; begin(false); showMission(()=>showMine()); }; });
 }
 function finish(kind){
   if(S.story&&!S.story.done){ S.story.done=true; if(kind==='lose') return storyLose('모든 성을 잃었습니다.'); if(kind==='unify') return storyWin(); }
@@ -3869,7 +3963,7 @@ function tutPlainTile(){ // 철풍성 옆, 부대 없는 내 평야
 }
 function tutCapture(){ const a=S.armies.find(x=>x.owner===1); if(!a) return null; const rs=reach(a); for(const [i,v] of rs) if(v.capture) return i; return null; }
 const TUT_STEPS=[
-  {t:"게임 배우기", seal:"學", tgt:()=>{const k=castlesOf(1)[0]; return k&&k.idx;}, p:["당신은 <b>{나}({字})</b>입니다. 빛나는 <b>{본성}</b>이 내 본성이고, {색} 담채로 물든 땅과 <b>我</b> 도장이 찍힌 성이 내 것이에요. {적}입니다.","한 세력만 남을 때까지 천하를 다툽니다.","맨 위 숫자가 나라 살림이에요. <b>금</b>으로 짓고, <b>식량</b>으로 군대를 먹이고, <b>명령력</b>으로 한 턴에 할 수 있는 일의 수가 정해집니다."], next:true, glow:"#res"},
+  {t:"게임 배우기", seal:"學", tgt:()=>{const k=castlesOf(1)[0]; return k&&k.idx;}, p:["당신은 <b>{나}({字})</b>입니다. 빛나는 <b>{본성}</b>이 내 본성이고, {색} 담채로 물든 땅과 <b>我</b> 도장이 찍힌 성이 내 것이에요. {적}입니다.","한 세력만 남을 때까지 천하를 다툽니다.","맨 위 숫자가 나라 살림이에요. <b>금</b>으로 짓고 <b>식량</b>으로 군대를 먹입니다. 지도 위 <b>명령력</b>은 한 턴에 할 수 있는 행동 수예요. 턴 종료를 누르면 다시 찹니다."], next:true, glow:"#res"},
   {t:"① 부대 고르기", seal:"軍", p:["붉은 고리로 빛나는 곳이 {군주}의 부대(800명)입니다. 부대 아래 나오는 버튼은 지금은 누르지 마세요."], doText:"빛나는 부대를 누르세요", tgt:()=>{const a=S.armies.find(x=>x.owner===1); return a&&a.idx;}, wait:"selectArmy"},
   {t:"② 행군해서 땅 차지하기", seal:"進", p:["<b>초록 칸</b>은 내 땅으로 이동, <b>금빛 점선 칸</b>은 주인 없는 땅이에요. 금빛 칸으로 가면 그 땅에 깃발을 꽂습니다. 휴대폰은 한 번 누르면 길이 보이고, 한 번 더 누르면 출발해요.","이동·점령은 명령력 1점을 씁니다."], doText:"빛나는 금빛 점선 칸을 누르세요", tgt:tutCapture, wait:"move"},
   {t:"③ 땅 개척하기", seal:"耕", p:["내 땅을 누르면 그 둘레에 <b>개척 낙관</b>이 펼쳐집니다.","耕 농지(식량↑) · 道 도로(빨리 이동) · 樓 망루(방어·경보) · 鑛 채광장(금↑). 공사는 다음 턴에 끝나요."], doText:"빛나는 내 땅을 누른 뒤 <b>耕 농지</b>를 누르세요", tgt:tutPlainTile, btn:"耕", wait:"improve"},
@@ -4013,7 +4107,7 @@ function titleShow(sv){
    <button type="button" class="ttl-btn is-selected" data-a="cont" ${sv?"":"hidden"}><strong>이어하기</strong><span class="ttl-desc">${sv?F.name:""}, ${sv?sv.story?`스토리 제${sv.story.n+1}장`:"자유 모드":""}, ${sv?`${year(sv.turn)}년차 ${season(sv.turn)}`:""}</span></button>
    <button type="button" class="ttl-btn ${sv?"":"is-selected"}" data-a="story"><strong>스토리 모드</strong><span class="ttl-desc">한 군주의 이야기를 10장에 걸쳐 따라갑니다</span></button>
    <button type="button" class="ttl-btn" data-a="free"><strong>자유 모드</strong><span class="ttl-desc">빈 대륙에서 시작해 나만의 방식으로 천하를 통일합니다</span></button>
-   <div class="ttl-small"><button type="button" data-a="tut">배우기</button><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">시험판 v1.9.2</footer>`;
+   <div class="ttl-small"><button type="button" data-a="tut">배우기</button><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">시험판 v1.10</footer>`;
   document.body.append(v);
   const bye=()=>{ document.removeEventListener("keydown",tk); v.style.transition="opacity .5s"; v.style.opacity=0; v.style.pointerEvents="none"; setTimeout(()=>v.remove(),520); };
   const fresh=(m)=>{ const go=()=>{ MODE=m; bye(); closeModal(); clearSave(); newGame(); showPrologueOnce(); }; go(); };
