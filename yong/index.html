@@ -1505,6 +1505,12 @@ body.mo #tac .bt-presets button{width:auto!important;min-width:60px!important;he
 body.mo #tac .bt-start{width:auto!important;min-width:100px!important;height:44px!important;min-height:44px!important;margin:0 0 0 2px!important;padding:0 12px!important;font-family:"Song Myung",serif!important;font-size:16px!important;white-space:nowrap!important;border-radius:4px!important}
 body.mo #tac .bt-main:has(.bt-deploy) ~ .bt-footer :is(.bt-actions,.bt-unit-card,.bt-hint){display:none!important}
 }
+/* 온전한 인물 */
+#scene{--sc-portrait:min(400px,calc(100dvh - 350px))}
+#scene .who{width:calc(var(--sc-portrait)*1.6)!important;max-width:none!important;height:var(--sc-portrait)!important;max-height:none!important}
+@media(min-width:1700px) and (min-height:900px){#scene{--sc-portrait:min(660px,54vh)}}
+@media(max-width:600px) and (orientation:portrait){#scene{--sc-portrait:min(240px,34dvh)}}
+@media(max-height:480px) and (orientation:landscape){#scene{--sc-portrait:170px}}
 </style>
 
 </head>
@@ -4317,7 +4323,7 @@ function titleShow(sv){
    ${["story","free"].map(m=>{ const d=SV[m]; if(!d) return ""; const f=d.story&&d.story.oid===4?{name:"구국 금군"}:BASE_FAC[d.pick||1]; return `<button type="button" class="ttl-btn ${d===sv?"is-selected":""}" data-a="${m==="story"?"contS":"contF"}"><strong>${m==="story"?"스토리 이어하기":"자유 모드 이어하기"}</strong><span class="ttl-desc">${f.name}, ${d.story?(d.story.oid===4?"숨은 결말":`제${d.story.n+1}장`)+", ":""}${year(d.turn)}년차 ${season(d.turn)}</span></button>`; }).join("")}
    <button type="button" class="ttl-btn ${sv?"":"is-selected"}" data-a="story"><strong>스토리 모드</strong><span class="ttl-desc">한 군주의 이야기를 10장에 걸쳐 따라갑니다</span></button>
    <button type="button" class="ttl-btn" data-a="free"><strong>자유 모드</strong><span class="ttl-desc">빈 대륙에서 시작해 나만의 방식으로 천하를 통일합니다</span></button>
-   <div class="ttl-small"><button type="button" data-a="tut">배우기</button><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">시험판 v1.12</footer>`;
+   <div class="ttl-small"><button type="button" data-a="tut">배우기</button><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">시험판 v1.12.1</footer>`;
   document.body.append(v);
   const bye=()=>{ document.removeEventListener("keydown",tk); v.style.transition="opacity .5s"; v.style.opacity=0; v.style.pointerEvents="none"; setTimeout(()=>v.remove(),520); };
   const fresh=(m)=>{ const go=()=>{ MODE=m; bye(); closeModal(); newGame(); showPrologueOnce(); }; go(); };
