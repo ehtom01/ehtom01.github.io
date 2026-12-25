@@ -224,7 +224,7 @@ class Sim{
  // ---- 적 판단 (1초마다)
  // 옆길 기습: 성 뒤로 빠져나가(3초) 상류를 돌아 강가 길로 달려 내려온다(7초). 순간이동하지 않는다
  sally(dt){ const u=this.get("R3"); if(u.hid&&u.rout){ u.hid=false; u.out=true; } if(u.gone||u.rout||(!u.hid&&this.live("L").some(e=>e.x>8.9||e.climb))){ this.sT=0; return; }
-  if(!u.hid){ if(this.t<this.sT) return; u.hid=true; u.ord=null; u.path=null; this.sW=this.t; this.sP=[[u.x,u.z],[11.55,2.4],[11.35,.2],[11.35,-1.9],[11.32,-3.6],[12.2,-5.2],[12.7,-6.4]]; this.say("sallyOut"); }
+  if(!u.hid){ if(this.t<this.sT) return; u.hid=true; u.ord=null; u.path=null; this.sW=this.t; this.sP=[[u.x,u.z],[11.55,2.4],[11.35,.2],[11.35,-1.9],[11.3,-3.6],[11.45,-4.65],[12.3,-5.15],[12.7,-6.4]]; this.say("sallyOut"); }
   const run=(P,k)=>{ let L=0; const D=[]; for(let i=1;i<P.length;i++) L+=D[i]=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]); let d=L*Math.max(0,Math.min(1,k)); for(let i=1;i<P.length;i++){ if(d<=D[i]||i===P.length-1){ const q=Math.min(1,d/D[i]), x=P[i-1][0]+(P[i][0]-P[i-1][0])*q, z=P[i-1][1]+(P[i][1]-P[i-1][1])*q; u.fa=Math.atan2(-(P[i][1]-P[i-1][1]),P[i][0]-P[i-1][0]); u.x=x; u.z=z; return; } d-=D[i]; } };
   const a=this.t-this.sW; u.moving=true; u.act=null; u.tgt=null; if(a<4){ u.away=false; run(this.sP,a/4); return; } if(a<4.6){ u.away=true; return; }
   if(u.away){ u.away=false; this.say("sallyWarn",{x:5.0,z:-.6}); this.show(); } run([[5.35,-8.2],[5.25,-3.5],[5.0,-.3]],(a-4.6)/6.4); u.near=u.z>-2.2;
