@@ -2308,7 +2308,7 @@ function doMove(a,to){
     o.troops+=a.troops; if(o.gen==null && a.gen!=null){const g=gen(a.gen); a.gen=null; assign(g,o);} else if(a.gen!=null){gen(a.gen).army=null;}
     S.armies=S.armies.filter(x=>x!==a); o.moved=true;
   } else {
-    a.face=hexXY(to)[0]<hexXY(a.idx)[0]?-1:1; a.animFrom=a.idx; a.march=Date.now()+1100; a.idx=to; a.moved=true; a.fort=false;
+    a.face=hexXY(to)[0]<hexXY(a.idx)[0]?-1:1; a.animFrom=a.idx; a.march=Date.now()+2100; a.idx=to; a.moved=true; a.fort=false;
     if(r.capture) S.tiles[to].owner=a.owner; way.forEach(q=>{ if(!castleAt(q)&&!armyAt(q)) S.tiles[q].owner=a.owner; });
   }
   return true;
@@ -2867,7 +2867,7 @@ function renderMap(){ ensureMap3(); if(MAP3) { MAP3.season(season(S.turn)); MAP3
    .float{animation:fl 2.2s ease-out both}@keyframes fl{0%{opacity:0;transform:translateY(6px)}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
    .alarm{animation:al 1.2s ease-out 3 both;transform-box:fill-box;transform-origin:center}@keyframes al{from{transform:scale(.3);opacity:.9}to{transform:scale(1.6);opacity:0}}
    .clash{animation:cl .7s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes cl{0%{transform:scale(.2);opacity:0}40%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:0}}
-   .army{transition:transform 1s cubic-bezier(.45,.05,.4,1)}
+   .army{transition:transform 2s cubic-bezier(.35,.1,.55,1)}
    .dust{animation:dust .6s ease-out infinite;opacity:0}
    @keyframes dust{0%{opacity:.35;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-6px,-6px) scale(1.6)}}
    .nm{font-family:"Noto Serif KR",serif}.num{font-family:"Gowun Dodum",sans-serif;font-weight:700}</style></defs>`;
@@ -4607,7 +4607,7 @@ function showHelp(){
   <li><b>민심</b>: 점령 직후 35. 징병하면 -5. 20 미만이면 반란이 날 수 있습니다.</li>
   <li><b>충성</b>: 금이 바닥나면 모든 장수 충성 -8. 탐욕 장수는 금이 300 미만일 때, 야심가는 공적 3 이상일 때 충성이 떨어집니다. 30 미만이면 배신할 수 있습니다.</li>
   <li><b>승리</b>: ${S.story?"왼쪽 위에 적힌 이번 장의 목표를 이루면 이깁니다. 자유 모드에서는 ":""}한 세력만 남을 때까지 싸웁니다. 다른 두 세력을 모두 멸망시키면 천하 통일, 내 성을 모두 잃으면 패배.</li></ul>
-  <p class="small">시험판 v1.22 · 기획: GPT · 이야기: Gemini · 제작: Claude</p><div class="opts"><button id="ok">닫기</button></div>`, b=>b.querySelector("#ok").onclick=closeModal);
+  <p class="small">시험판 v1.23 · 기획: GPT · 이야기: Gemini · 제작: Claude</p><div class="opts"><button id="ok">닫기</button></div>`, b=>b.querySelector("#ok").onclick=closeModal);
 }
 
 // ---------------- 초보 길잡이: 장(章) 구성·책사 대사 (글: Gemini, 규칙: Claude) ----------------
@@ -4901,7 +4901,7 @@ function titleShow(sv){
    ${["story","free"].map(m=>{ const d=SV[m]; if(!d) return ""; const f=d.story&&d.story.oid===4?{name:"구국 금군"}:BASE_FAC[d.pick||1]; return `<button type="button" class="ttl-btn ${d===sv?"is-selected":""}" data-a="${m==="story"?"contS":"contF"}"><strong>${m==="story"?"스토리 이어하기":"자유 모드 이어하기"}</strong><span class="ttl-desc">${f.name}, ${d.story?(d.story.oid===4?"숨은 결말":`제${d.story.n+1}장`)+", ":""}${year(d.turn)}년차 ${season(d.turn)}</span></button>`; }).join("")}
    <button type="button" class="ttl-btn ${sv?"":"is-selected"}" data-a="story"><strong>스토리 모드</strong><span class="ttl-desc">한 군주의 이야기를 10장에 걸쳐 따라갑니다</span></button>
    <button type="button" class="ttl-btn" data-a="free"><strong>자유 모드</strong><span class="ttl-desc">빈 대륙에서 시작해 나만의 방식으로 천하를 통일합니다</span></button>
-   <div class="ttl-small"><button type="button" data-a="tut">배우기</button><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">시험판 v1.22</footer>`;
+   <div class="ttl-small"><button type="button" data-a="tut">배우기</button><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">시험판 v1.23</footer>`;
   document.body.append(v);
   const bye=()=>{ document.removeEventListener("keydown",tk); v.style.transition="opacity .5s"; v.style.opacity=0; v.style.pointerEvents="none"; setTimeout(()=>v.remove(),520); };
   const fresh=(m)=>{ const go=()=>{ MODE=m; bye(); closeModal(); newGame(); showPrologueOnce(); }; go(); };

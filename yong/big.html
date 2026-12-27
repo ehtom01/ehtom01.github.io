@@ -1793,7 +1793,7 @@ body.mo #hud #goalcard.open{max-height:min(60dvh,340px)!important}body.mo #goalc
   <div class="ctl"><button class="sk">건너뛰기</button><span class="pg"></span><button class="nx"><span class="lb">다음</span><i>次</i></button></div></div></div>
 <svg width="0" height="0" style="position:absolute"><filter id="tear" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
-<script src="big3d.js?v=4"></script>
+<script src="big3d.js?v=5"></script>
 <script>
 /* =====================================================================
    용이 남긴 전쟁(옛 이름 천하분열) 시험판
@@ -2313,7 +2313,7 @@ function doMove(a,to){
     o.troops+=a.troops; if(o.gen==null && a.gen!=null){const g=gen(a.gen); a.gen=null; assign(g,o);} else if(a.gen!=null){gen(a.gen).army=null;}
     S.armies=S.armies.filter(x=>x!==a); o.moved=true;
   } else {
-    a.face=hexXY(to)[0]<hexXY(a.idx)[0]?-1:1; a.animFrom=a.idx; a.march=Date.now()+1100; a.idx=to; a.moved=true; a.fort=false;
+    a.face=hexXY(to)[0]<hexXY(a.idx)[0]?-1:1; a.animFrom=a.idx; a.march=Date.now()+2100; a.idx=to; a.moved=true; a.fort=false;
     if(r.capture) S.tiles[to].owner=a.owner; way.forEach(q=>{ if(!castleAt(q)&&!armyAt(q)) S.tiles[q].owner=a.owner; });
   }
   return true;
@@ -2872,7 +2872,7 @@ function renderMap(){ ensureMap3(); if(MAP3) { MAP3.season(season(S.turn)); MAP3
    .float{animation:fl 2.2s ease-out both}@keyframes fl{0%{opacity:0;transform:translateY(6px)}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
    .alarm{animation:al 1.2s ease-out 3 both;transform-box:fill-box;transform-origin:center}@keyframes al{from{transform:scale(.3);opacity:.9}to{transform:scale(1.6);opacity:0}}
    .clash{animation:cl .7s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes cl{0%{transform:scale(.2);opacity:0}40%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:0}}
-   .army{transition:transform 1s cubic-bezier(.45,.05,.4,1)}
+   .army{transition:transform 2s cubic-bezier(.35,.1,.55,1)}
    .dust{animation:dust .6s ease-out infinite;opacity:0}
    @keyframes dust{0%{opacity:.35;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-6px,-6px) scale(1.6)}}
    .nm{font-family:"Noto Serif KR",serif}.num{font-family:"Gowun Dodum",sans-serif;font-weight:700}</style></defs>`;
@@ -4609,7 +4609,7 @@ function showHelp(){
   <li><b>민심</b>: 점령 직후 35. 징병하면 -5. 20 미만이면 반란이 날 수 있습니다.</li>
   <li><b>충성</b>: 금이 바닥나면 모든 장수 충성 -8. 탐욕 장수는 금이 300 미만일 때, 야심가는 공적 3 이상일 때 충성이 떨어집니다. 30 미만이면 배신할 수 있습니다.</li>
   <li><b>승리</b>: ${S.story?"왼쪽 위에 적힌 이번 장의 목표를 이루면 이깁니다. 자유 모드에서는 ":""}한 세력만 남을 때까지 싸웁니다. 다른 두 세력을 모두 멸망시키면 천하 통일, 내 성을 모두 잃으면 패배.</li></ul>
-  <p class="small">넓은 지도 시험판 0.2 · 기획: GPT · 이야기: Gemini · 제작: Claude</p><div class="opts"><button id="ok">닫기</button></div>`, b=>b.querySelector("#ok").onclick=closeModal);
+  <p class="small">넓은 지도 시험판 0.3 · 기획: GPT · 이야기: Gemini · 제작: Claude</p><div class="opts"><button id="ok">닫기</button></div>`, b=>b.querySelector("#ok").onclick=closeModal);
 }
 
 // ---------------- 초보 길잡이: 장(章) 구성·책사 대사 (글: Gemini, 규칙: Claude) ----------------
@@ -4903,7 +4903,7 @@ function titleShow(sv){
    ${["story","free"].map(m=>{ const d=SV[m]; if(!d) return ""; const f=d.story&&d.story.oid===4?{name:"구국 금군"}:BASE_FAC[d.pick||1]; return `<button type="button" class="ttl-btn ${d===sv?"is-selected":""}" data-a="${m==="story"?"contS":"contF"}"><strong>${m==="story"?"스토리 이어하기":"이어하기"}</strong><span class="ttl-desc">${f.name}, ${d.story?(d.story.oid===4?"숨은 결말":`제${d.story.n+1}장`)+", ":""}${year(d.turn)}년차 ${season(d.turn)}</span></button>`; }).join("")}
    
    <button type="button" class="ttl-btn ${sv?"":"is-selected"}" data-a="free"><strong>새로 시작</strong><span class="ttl-desc">안개에 덮인 넓은 대륙을 찾아다니며 천하를 통일합니다</span></button>
-   <div class="ttl-small"><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">넓은 지도 시험판 0.2</footer>`;
+   <div class="ttl-small"><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">넓은 지도 시험판 0.3</footer>`;
   document.body.append(v);
   const bye=()=>{ document.removeEventListener("keydown",tk); v.style.transition="opacity .5s"; v.style.opacity=0; v.style.pointerEvents="none"; setTimeout(()=>v.remove(),520); };
   const fresh=(m)=>{ const go=()=>{ MODE=m; bye(); closeModal(); newGame(); showPrologueOnce(); }; go(); };
@@ -4944,6 +4944,7 @@ function bigIndex(){ S.siteIx={}; S.sites.forEach((s,n)=>S.siteIx[s.i]=n); }
 function reveal(i,R){ const [c,r]=cr(i); let n=0; for(let y=Math.max(0,r-R);y<=Math.min(H-1,r+R);y++) for(let x=Math.max(0,c-R-1);x<=Math.min(W-1,c+R+1);x++){ const j=idx(x,y); if(!S.seen[j]&&hexDist(i,j)<=R){ S.seen[j]=1; n++; } } if(n) SEENV++; return n; }
 let SEENV=1;
 function bigSee(){ S.castles.forEach(k=>{ if(k.owner===1) reveal(k.idx,8); }); S.sites.forEach(s=>{ if(s.k==="beacon"&&s.own===1) reveal(s.i,8); else if(s.own===1) reveal(s.i,4); }); S.armies.forEach(a=>{ if(a.owner===1) reveal(a.idx,6); }); }
+{ const ci0=canImprove; canImprove=function(f,i,t,c){ return siteAt(i)?false:ci0(f,i,t,c); }; const ii0=improveItems; improveItems=function(i,ok){ return siteAt(i)?[]:ii0(i,ok); }; }
 // ---- 이동: 한 턴 6칸, 큰길 10칸 ----
 const relicOf=a=>a.gen!=null&&gen(a.gen)?gen(a.gen).relic:null;
 const mpMax=a=>6+ab(a.owner,"move")+(relicOf(a)===2?1:0);
@@ -4972,7 +4973,7 @@ pathMap=function(goal){ const ice=iced(), key=goal+(ice?"i":""); if(PMAP[key]) r
 connected=function(f){ const set=new Set(), q=[]; S.castles.forEach(k=>{ if(k.owner===f){ set.add(k.idx); q.push(k.idx); } }); for(let h=0;h<q.length;h++) for(const n of neighbors(q[h])) if(!set.has(n)&&S.tiles[n].owner===f&&!TERRAIN[S.tiles[n].t].block){ set.add(n); q.push(n); } return set; };
 doMove=function(a,to){ const m=mpNow(a), r=reach(a), v=r.get(to), par=reach.par; if(!v) return false; const way=[to]; while(way[0]!==a.idx&&way.length<60) way.unshift(par.get(way[0])); const from=a.idx, o=armyAt(to); way.slice(1).forEach(q=>{ const u=armyAt(q); if(!castleAt(q)&&(!u||u.owner===a.owner)) S.tiles[q].owner=a.owner; if(a.owner===1) reveal(q,6); });
   if(o&&o!==a&&o.owner===a.owner){ const kg=a.gen!=null?gen(a.gen):null; o.troops+=a.troops; o.hurt=(o.hurt||0)+(a.hurt||0); a.gen=null; if(kg){ kg.army=null; if(o.gen==null) assign(kg,o); } S.armies=S.armies.filter(x=>x!==a); o.mpl=Math.min(mpNow(o),m-v.cost); o.moved=o.mpl<.6; SEENV++; return true; }
-  const p=way.map(hexXY); a.face=p[p.length-1][0]<p[0][0]?-1:1; a.mv={t0:Date.now(),dur:Math.max(420,150*(way.length-1)),p}; a.march=a.mv.t0+a.mv.dur; a.idx=to; a.mpl=Math.max(0,m-v.cost); a.moved=a.mpl<.6; a.fort=false; a.dest=a.dest===to?null:a.dest; SEENV++; return from!==to; };
+  const p=way.map(hexXY); a.face=p[p.length-1][0]<p[0][0]?-1:1; a.mv={t0:Date.now(),dur:Math.min(4200,Math.max(700,470*(way.length-1))),p}; a.march=a.mv.t0+a.mv.dur; a.idx=to; a.mpl=Math.max(0,m-v.cost); a.moved=a.mpl<.6; a.fort=false; a.dest=a.dest===to?null:a.dest; SEENV++; return from!==to; };
 // ---- 들르기 ----
 function visit(a,done){ const s=siteAt(a.idx), fin=()=>done&&done(); if(!s||!siteOpen(s,a.owner)) return fin(); const f=a.owner, me=f===1, F=S.fac[f], g=a.gen!=null?gen(a.gen):null, tx=BTX.tx[s.k]; const say=(eff,opts,body)=>{ if(!me||S.simAll) return fin(); sfx.capture(); modal(`<div class="sitebox">${siteImg(s.k,230)}<div><div class="small" style="color:#9D352D">${tx[0]}</div><h2>${s.nm}</h2><p>${body||tx[3]}</p>${eff?`<p class="siteeff">${eff}</p>`:""}</div></div><div class="opts">${(opts||[["확인"]]).map((o,n)=>`<button data-n="${n}" class="${n?"":"primary"}" ${o[2]?"disabled":""}>${o[0]}</button>`).join("")}</div>`,b=>b.querySelectorAll("[data-n]").forEach(x=>x.onclick=()=>{ closeModal(); const o=(opts||[["확인"]])[+x.dataset.n]; o[1]&&o[1](); render(); fin(); })); };
   if(["mine","gran","beacon","ranch"].includes(s.k)){ const prev=s.own; s.own=f; if(prev===1&&!me){ S.pendingLost=(S.pendingLost||[]).concat(`${s.nm}(${tx[0]})`); log(`${josa(fname(f),"이가")} 우리 ${josa(s.nm,"을를")} 빼앗았다.`,true); } if(me){ reveal(s.i,s.k==="beacon"?8:5); log(`${josa(s.nm,"을를")} 차지했다. (${siteEff(s)})`); } return say(siteEff(s)); }
@@ -5047,7 +5048,7 @@ function vis(fn){ const [x0,y0,x1,y1]=VW; const r0=Math.max(0,Math.floor((y0-SZ-
 const inV=i=>{ if(!S.seen[i]) return false; const [x,y]=hexXY(i); return x>VW[0]-90&&x<VW[2]+90&&y>VW[1]-90&&y<VW[3]+120; };
 function setVW(){ const m=.45; VW=[VIEW.x-VIEW.w*m,VIEW.y-VIEW.h*m,VIEW.x+VIEW.w*(1+m),VIEW.y+VIEW.h*(1+m)]; const sv=document.getElementById("map"); if(sv.clientWidth){ const a=sv.clientWidth/sv.clientHeight, vw=Math.max(VIEW.w,VIEW.h*a), vh=vw/a, cx=VIEW.x+VIEW.w/2, cy=VIEW.y+VIEW.h/2; VW=[cx-vw*(.5+m),cy-vh*(.5+m),cx+vw*(.5+m),cy+vh*(.5+m)]; VW.vw=vw; VW.vh=vh; } }
 function viewMoved(){ labelScale(); const cx=VIEW.x+VIEW.w/2, cy=VIEW.y+VIEW.h/2, w=(VW.vw||VIEW.w)/2, h=(VW.vh||VIEW.h)/2; const sv=document.getElementById("map"), a=sv.clientWidth/Math.max(1,sv.clientHeight), vw=Math.max(VIEW.w,VIEW.h*a)/2, vh=vw/a; if(cx-vw<VW[0]||cy-vh<VW[1]||cx+vw>VW[2]||cy+vh>VW[3]||vw<w*.55){ if(!viewMoved.q){ viewMoved.q=1; requestAnimationFrame(()=>{ viewMoved.q=0; if(!document.getElementById("tac").classList.contains("show")) renderMap(); }); } } drawMini(); }
-function siteSvg(){ let h=""; for(const s of S.sites){ if(!inV(s.i)) continue; const [x,y]=hexXY(s.i), g=armyAt(s.i), sg=g&&g.sg, dim=!siteOpen(s,1)&&s.own!==1; const col=s.own?FACTIONS[s.own].color:null; const w=Math.max(70,s.nm.length*13+16), Y=y+SZ*.60; h+=`<g class="lbl sitelb" style="transform-origin:${x}px ${Y}px" opacity="${dim?.55:1}"><rect x="${x-w/2}" y="${Y}" width="${w}" height="19" rx="2" fill="#17150f" fill-opacity=".82" stroke="${sg?"#a5392c":"#8d7747"}" stroke-width=".9"/>${col?`<rect x="${x-w/2}" y="${Y}" width="5" height="19" fill="${col}"/>`:""}<text x="${x+(col?2:0)}" y="${Y+13.8}" text-anchor="middle" font-size="12.5" class="nm" fill="#efe3c6">${s.nm}</text>${sg?`<g><rect x="${x-24}" y="${Y+20}" width="48" height="16" fill="#7e241b" stroke="#17150f" stroke-width=".8"/><text x="${x}" y="${Y+32}" text-anchor="middle" font-size="11.5" class="num" fill="#fff0dc">적 ${fmt(g.troops)}</text></g>`:""}</g>`; } return h; }
+function siteSvg(){ let h=""; for(const s of S.sites){ if(!inV(s.i)) continue; const [x,y]=hexXY(s.i), g=armyAt(s.i), sg=g&&g.sg, dim=!siteOpen(s,1)&&s.own!==1; const col=s.own?FACTIONS[s.own].color:null; const w=Math.max(70,s.nm.length*13+16), Y=y+SZ*({cart:.36,field:.44}[s.k]||.56); h+=`<g class="lbl sitelb" style="transform-origin:${x}px ${Y}px" opacity="${dim?.55:1}"><rect x="${x-w/2}" y="${Y}" width="${w}" height="19" rx="2" fill="#17150f" fill-opacity=".82" stroke="${sg?"#a5392c":"#8d7747"}" stroke-width=".9"/>${col?`<rect x="${x-w/2}" y="${Y}" width="5" height="19" fill="${col}"/>`:""}<text x="${x+(col?2:0)}" y="${Y+13.8}" text-anchor="middle" font-size="12.5" class="nm" fill="#efe3c6">${s.nm}</text>${sg?`<g><rect x="${x-24}" y="${Y+20}" width="48" height="16" fill="#7e241b" stroke="#17150f" stroke-width=".8"/><text x="${x}" y="${Y+32}" text-anchor="middle" font-size="11.5" class="num" fill="#fff0dc">적 ${fmt(g.troops)}</text></g>`:""}</g>`; } return h; }
 const ensureMap30=ensureMap3; ensureMap3=function(){ const had=MAP3; ensureMap30(); if(MAP3&&!had){ MAP3.onView=viewMoved; MAP3.S0=null; } if(MAP3){ if(MAP3.S0!==S.seen){ MAP3.S0=S.seen; MAP3.fog(S.seen,true); MAP3.sv=SEENV; } else if(MAP3.sv!==SEENV){ MAP3.sv=SEENV; MAP3.fog(S.seen,false); } MAP3.sites(S.sites.filter(s=>S.seen[s.i]).map(s=>[s.i,s.k,!["mine","gran","beacon","ranch","ferry"].includes(s.k)&&!siteOpen(s,1)?1:0])); } };
 const renderMap0=renderMap; renderMap=function(){ if(VIEW.w) setVW(); else { VW=[0,0,1e6,1e6]; VIEW.first=1; } if(VIEW.first){ delete VIEW.first; const v=castlesOf(1)[0]; const sv=document.getElementById("map"), Wp=SZ*SQ*(W+.5)+20, cw=sv.clientWidth||1200, chh=sv.clientHeight||800; VIEW.w=(cw<700?8:13.5)*SZ*SQ; VIEW.h=VIEW.w*chh/cw; if(v){ const [x,y]=hexXY(v.idx); clampView(x-VIEW.w*.45,y-VIEW.h*.45); } setVW(); }
   renderMap0(); const now=Date.now(); S.armies.forEach(a=>{ const m=a.mv; if(!m) return; const q=now-m.t0; if(q>=m.dur){ a.mv=null; return; } const g=document.querySelector(`#map .army[data-id="${a.id}"]`); if(!g) return; const e=m.p[m.p.length-1]; g.style.transition="none"; try{ const an=g.animate(m.p.map(p=>({transform:`translate(${p[0]-e[0]}px,${p[1]-e[1]}px)`})),{duration:m.dur,easing:"linear"}); an.currentTime=q; }catch(_){} }); };
