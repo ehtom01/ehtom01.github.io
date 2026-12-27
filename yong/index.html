@@ -1756,7 +1756,7 @@ body.mo #hud #goalcard.open{max-height:min(60dvh,340px)!important}body.mo #goalc
 #tac.hq .bt-dmg{z-index:8}
 </style>
 
-</head>
+<style>@media(min-width:1300px) and (max-width:1480px){#top .res>span{padding:2px 8px}#top .res .ic{width:24px;height:24px}#top button{padding-left:9px!important;padding-right:9px!important}}</style><style>@media(max-height:860px) and (min-width:821px){#box .duel .pp{max-height:76px}#box .duel{margin:0!important}#box h2{margin-top:0!important}#box:has(.duel){padding:14px 26px!important;max-height:94vh}#box:has(.duel) td,#box:has(.duel) th{padding-top:3px!important;padding-bottom:3px!important}#box:has(.duel) .opts button{padding-top:7px!important;padding-bottom:7px!important}}</style></head>
 <body>
 <div id="boot" role="status" aria-label="불러오는 중"><img fetchpriority="high" src="art/logo_ko.webp" alt="용이 남긴 전쟁" width="1400" height="278"><i></i><p></p></div>
 <script>window.__bootT=setTimeout(function(){var b=document.getElementById("boot");if(!b||b.classList.contains("off"))return;b.querySelector("p").innerHTML='인터넷이 느려 시간이 걸리고 있어요<br><button type="button" onclick="location.reload()">다시 불러오기</button>';},15000);</script>
@@ -3290,7 +3290,7 @@ function renderSide(){ sideState(); document.body.classList.toggle("nosel",!S.se
     if(S.turn<=3) h+=`<ul class="how">${GTXT.how.map(x=>`<li>${x}</li>`).join("")}</ul>`;
     h+=`<h3>세력 현황</h3>`;
     for(const f of [1,2,3]){ const al=S.fac[f].alive; h+=`<div class="row"><span style="font-weight:700"><i style="font-style:normal;color:${FACTIONS[f].color}">■</i> ${FACTIONS[f].name}</span><span>${al?`성 ${castlesOf(f).length} · 병력 ${fmt(troopsOf(f))}`:"멸망"}</span></div>`; }
-    h+=`<p class="small">승리: 다른 두 세력을 모두 멸망시키면 천하 통일입니다. 성을 모두 잃으면 패배입니다.</p>`;
+    { const c0=S.story&&CAMPAIGN[S.story.oid].ch[S.story.n]; h+=c0?`<p class="small">이번 장의 승리: ${c0.goal}</p>`:`<p class="small">승리: 다른 두 세력을 모두 멸망시키면 천하 통일입니다. 성을 모두 잃으면 패배입니다.</p>`; }
   } else if(sel.type==="army"){
     const a=army(sel.id); if(!a){S.selected=null; return renderSide();}
     const g=a.gen!=null?gen(a.gen):null; const own=a.owner===1;
@@ -3351,7 +3351,7 @@ function genCard(g){
   return `<div class="gen">${pf?`<div class="pf" style="background-image:url('${pf}')"></div>`:""}<div><div class="nm">${g.name} ${g.ruler?'<span class="tag">군주</span>':""}${g.traits.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
   <div>통솔 ${g.tong} · 무력 ${g.mu} · 지력 ${g.ji} · 정치 ${g.jeong}</div>
   <div>충성 <span class="${g.loy<35?'loy-low':''}">${g.loy}</span> · 공적 ${g.merit}</div>
-  <div class="small">${g.desc}</div>${GEN_BIO[g.name]?`<div class="small" style="color:#6b5d48;margin-top:2px">열전 — ${GEN_BIO[g.name]}</div>`:""}</div></div>`;
+  <div class="small">${g.desc}</div>${GEN_BIO[g.name]&&!S.story?`<div class="small" style="color:#6b5d48;margin-top:2px">열전 — ${GEN_BIO[g.name]}</div>`:""}</div></div>`;
 }
 function renderLog(){ const el=document.getElementById("log"); if(!el) return; el.onclick=()=>el.classList.toggle("open"); el.innerHTML=S.log.slice(-40).map(l=>`<div class="${l.c?'c':''}${/배신|함락당|잃었|패배|역병|가뭄|홍수|황재|혹한|반란/.test(l.s)?' bad':''}">${l.s}</div>`).join(""); el.scrollTop=el.scrollHeight; }
 
@@ -3782,7 +3782,7 @@ function tuneOf(){ const k=S&&S.story&&S.story.oid+"-"+(S.story.n+1); return S&&
 function foeN(c,n){ const t=tuneOf(); return scaleN(c,n*(t.f||1)); }
 function scaleN(c,n){ return Math.round(n*(c.sc||1)/10)*10; }
 const STORY_KEYS=()=>S&&S.story?CAMPAIGN[S.story.oid]:CAMPAIGN[PICK];
-function hiddenFac(){ FACTIONS[1]={...FACTIONS[1],name:"구국 금군",ruler:"황보윤",oid:0,ch:"義",color:"#6E6352",desc:"옥새를 지키는 옛 금군과 재야 영웅들의 연합."}; FAC_CH[1]="義"; }
+function hiddenFac(){ FACTIONS[1]={...FACTIONS[1],name:"구국 금군",ruler:"황보윤",oid:0,ch:"義",color:"#6E6352",desc:"옥새를 지키는 옛 금군과 재야 영웅들의 연합.",intro:"옥새를 지키는 옛 금군과 재야 영웅들의 연합입니다."}; FAC_CH[1]="義"; }
 function fixHidden(d){ if(d&&d.story&&d.story.oid===4) hiddenFac(); }
 function storyStart(n,hidden){
   if(hidden) setPlayer(1); else if(FACTIONS[1].oid===0) setPlayer(PICK);
@@ -3821,7 +3821,7 @@ function storyStart(n,hidden){
   const pre14=v14Start(c,n);
   VIEW.w=0; render(); renderLog();
   log(`스토리 「${C.title}」 제${n+1}장 — ${c.t}`,true);
-  playScene(`${hidden?"숨은 결말":"제"+(n+1)+"장"}${c.ev?" · 연표 ["+c.ev+"]":""}`, c.t, pre14.concat(c.pre), ()=>{ if(V14()) planPick14(c); else if(c.plans&&c.plans.length) planPick(c); else storyBegin(c); });
+  playScene(`${hidden?"숨은 결말":"제"+(n+1)+"장"}`, c.t, pre14.concat(c.pre), ()=>{ if(V14()) planPick14(c); else if(c.plans&&c.plans.length) planPick(c); else storyBegin(c); });
 }
 function fxList(e,c){ const out=[]; for(const k in e){ const v=e[k];
   if(FX_TXT[k]&&typeof v==="number") out.push(`${FX_TXT[k]} ${v>0?"+":""}${["gold","food","troops"].includes(k)?scaleN(c,v):v+(["atk","def"].includes(k)?"%":"")}`);
@@ -3982,7 +3982,7 @@ function playScene(sub,title,lines,done){
     const tx2=v.querySelector(".tx"); tx2.style.fontSize=""; tx2.textContent=tx; for(let z=parseInt(getComputedStyle(tx2).fontSize)-1;z>=14&&tx2.scrollHeight>tx2.clientHeight+1;z--) tx2.style.fontSize=z+"px"; tx2.textContent=""; let k=0; clearInterval(v._ti); v._ti=setInterval(()=>{ k+=2; tx2.textContent=tx.slice(0,k); if(k>=tx.length) clearInterval(v._ti); },22);
     v._full=()=>{ clearInterval(v._ti); tx2.textContent=tx; };
     sfx.tap&&sfx.tap(); };
-  v.querySelector(".box").onclick=()=>{ const tx2=v.querySelector(".tx"); if(i>=0&&tx2.textContent.length<lines[i][1].length){ v._full(); return; } step(); };
+  v.querySelector(".box").onclick=()=>{ if(i>=lines.length) return; const tx2=v.querySelector(".tx"); if(i>=0&&tx2.textContent.length<lines[i][1].length){ v._full(); return; } step(); };
   v.querySelector(".skip").onclick=e=>{ e.stopPropagation(); i=lines.length-1; clearInterval(v._ti); step(); };
   step();
 }
@@ -4174,7 +4174,7 @@ function placeSiegeDef(){ const tw=[[8,2],[8,5],[8,1],[8,6]], sp=[[9,3],[9,4],[9
 function tacStart(a,ti,done,opts){
   opts=opts||{}; const D=defenseInfo(a,ti); const ag=a.gen!=null?gen(a.gen):null; const siege=!!D.k; const aO=FACTIONS[a.owner].oid, dO=D.owner?FACTIONS[D.owner].oid:0;
   B={a, ti, D, ag, dg:D.g, siege, aO, dO, round:1, maxR:V14()?QR:siege?15:12, gate:siege?(V14()?Math.max(0,QG-(D.k.gateHit?1:0)):4):0, q:V14(), mine:a.owner===1?"L":D.owner===1?"R":null, hit1:{}, used:{}, tacs:{}, pure:{}, done, over:false, log:"", cells:{}, stacks:[], fast:!!opts.fast,
-     cmd:{L:3,R:3}, cd:{L:{},R:{}}, skillRound:{L:0,R:0}, ctrl:{L:opts.ctrlL||"human", R:opts.ctrlR||"ai"}, unsup:connected(a.owner).has(a.idx)?1:0.85,
+     cmd:{L:3,R:3}, cd:{L:{},R:{}}, skillRound:{L:0,R:0}, ctrl:{L:opts.ctrlL||"human", R:opts.ctrlR||"ai"}, unsup:connected(a.owner).has(a.idx)?1:0.75,
      stat:{L:{rear:0,flank:0,zoc:0,charge:0,rout:0,gate:0},R:{rear:0,flank:0,zoc:0,charge:0,rout:0,gate:0}}, wav:{L:false,R:false}, cuts:0, phase:"deploy", sel:null, pick:null};
   const avg=sd=>{ const l=B.stacks.filter(s=>s.side===sd&&s.n>0), t=l.reduce((q,s)=>q+s.n,0); return t?Math.round(l.reduce((q,s)=>q+s.n*s.mo,0)/t):0; };
   B.morale={ get L(){ return avg("L"); }, get R(){ return avg("R"); } };
@@ -4591,14 +4591,14 @@ function showChron(){ modal(`<h2>연대기</h2><ul>${S.chron.map(c=>`<li class="
 function showHelp(){
   modal(`<h2>도움말</h2><ul class="small">
   <li><b>부대 선택</b>: 내 부대를 누르면 이동할 수 있는 칸(초록=내 땅, 금빛 점선=새로 점령)과 공격할 칸(붉은 칸)이 표시됩니다. 칸에 마우스를 올리면(휴대폰은 한 번 누르면) 가는 길과 비용이 보이고, 누르면(휴대폰은 한 번 더) 출발합니다. 오른쪽 클릭으로 선택 해제.</li>
-  <li><b>이동</b>: 부대마다 한 턴에 한 번, 이동력 2 (평야·광산 1, 숲·구릉 2, 산 통과 불가). 내 땅을 지나 한 칸 밖의 빈 땅을 점령할 수 있습니다.</li>
-  <li><b>전투</b>: 옆 칸의 적 부대나 성을 공격합니다. 작전 — 전면 공격, 포위전(성만), 우회 공격(장수 지력), 철수.</li>
+  <li><b>이동</b>: 부대마다 한 턴에 한 번, 이동력 3 (평야·광산 1, 숲·구릉 2, 산 통과 불가). 내 땅을 지나 한 칸 밖의 빈 땅을 점령할 수 있습니다.</li>
+  <li><b>전투</b>: 옆 칸의 적 부대나 성을 공격합니다. 직접 지휘하거나, 자동 전투로 결과만 볼 수 있습니다.</li>
   <li><b>보급</b>: 성과 이어지지 않은 땅(잿빛 안개와 斷 표시)은 생산하지 않고, 그 위의 부대는 전투력이 0.75배가 됩니다.</li>
   <li><b>계절</b>: 가을 수확 식량 ×1.5, 겨울 식량 생산 ×0.6·군량 소모 ×1.4.</li>
   <li><b>민심</b>: 점령 직후 35. 징병하면 -5. 20 미만이면 반란이 날 수 있습니다.</li>
   <li><b>충성</b>: 금이 바닥나면 모든 장수 충성 -8. 탐욕 장수는 금이 300 미만일 때, 야심가는 공적 3 이상일 때 충성이 떨어집니다. 30 미만이면 배신할 수 있습니다.</li>
-  <li><b>승리</b>: 한 세력만 남을 때까지 싸웁니다. 다른 두 세력을 모두 멸망시키면 천하 통일, 내 성을 모두 잃으면 패배.</li></ul>
-  <p class="small">시험판 v0.4 · 기획: GPT · 이야기: Gemini · 제작: Claude</p><div class="opts"><button id="ok">닫기</button></div>`, b=>b.querySelector("#ok").onclick=closeModal);
+  <li><b>승리</b>: ${S.story?"왼쪽 위에 적힌 이번 장의 목표를 이루면 이깁니다. 자유 모드에서는 ":""}한 세력만 남을 때까지 싸웁니다. 다른 두 세력을 모두 멸망시키면 천하 통일, 내 성을 모두 잃으면 패배.</li></ul>
+  <p class="small">시험판 v1.21 · 기획: GPT · 이야기: Gemini · 제작: Claude</p><div class="opts"><button id="ok">닫기</button></div>`, b=>b.querySelector("#ok").onclick=closeModal);
 }
 
 // ---------------- 초보 길잡이: 장(章) 구성·책사 대사 (글: Gemini, 규칙: Claude) ----------------
@@ -4892,7 +4892,7 @@ function titleShow(sv){
    ${["story","free"].map(m=>{ const d=SV[m]; if(!d) return ""; const f=d.story&&d.story.oid===4?{name:"구국 금군"}:BASE_FAC[d.pick||1]; return `<button type="button" class="ttl-btn ${d===sv?"is-selected":""}" data-a="${m==="story"?"contS":"contF"}"><strong>${m==="story"?"스토리 이어하기":"자유 모드 이어하기"}</strong><span class="ttl-desc">${f.name}, ${d.story?(d.story.oid===4?"숨은 결말":`제${d.story.n+1}장`)+", ":""}${year(d.turn)}년차 ${season(d.turn)}</span></button>`; }).join("")}
    <button type="button" class="ttl-btn ${sv?"":"is-selected"}" data-a="story"><strong>스토리 모드</strong><span class="ttl-desc">한 군주의 이야기를 10장에 걸쳐 따라갑니다</span></button>
    <button type="button" class="ttl-btn" data-a="free"><strong>자유 모드</strong><span class="ttl-desc">빈 대륙에서 시작해 나만의 방식으로 천하를 통일합니다</span></button>
-   <div class="ttl-small"><button type="button" data-a="tut">배우기</button><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">시험판 v1.20</footer>`;
+   <div class="ttl-small"><button type="button" data-a="tut">배우기</button><button type="button" data-a="intro">인트로 보기</button><button type="button" data-a="snd" aria-pressed="${SFX.on}">${SFX.on?"소리 켜짐":"소리 꺼짐"}</button><button type="button" data-a="fs" ${FS.can()?"":"hidden"}>${FS.on()?"창으로 보기":"전체 화면"}</button></div></nav></main><footer class="ttl-version">시험판 v1.21</footer>`;
   document.body.append(v);
   const bye=()=>{ document.removeEventListener("keydown",tk); v.style.transition="opacity .5s"; v.style.opacity=0; v.style.pointerEvents="none"; setTimeout(()=>v.remove(),520); };
   const fresh=(m)=>{ const go=()=>{ MODE=m; bye(); closeModal(); newGame(); showPrologueOnce(); }; go(); };
